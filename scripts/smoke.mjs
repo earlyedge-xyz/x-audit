@@ -26,7 +26,7 @@ async function audit(target, competitor, fwdIp = ip) {
 const home = await fetch(`${BASE}/`);
 const homeHtml = await home.text();
 check("GET / → 200", home.status === 200, `got ${home.status}`);
-check("landing has inputs and suggestion chips", homeHtml.includes("targetHandle") && homeHtml.includes("@pendle_fi"));
+check("landing has inputs and suggestion chips", homeHtml.includes("targetHandle") && homeHtml.includes("pendle_fi"));
 
 const bad = await audit("not a handle!!", "orca_so");
 check("invalid handle → 400 INVALID_INPUT", bad.status === 400 && bad.body?.error?.code === "INVALID_INPUT", JSON.stringify(bad));
