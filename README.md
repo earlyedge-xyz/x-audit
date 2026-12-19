@@ -2,7 +2,7 @@
 
 A free, ungated lead magnet for [EarlyEdge](https://earlyedge.xyz). A founder enters their X handle and a competitor's, and gets a sharp, shareable audit: a 0–100 score, a weighted category breakdown, "what's hurting you" with evidence from real posts, a competitor benchmark, and 14-day quick wins.
 
-**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · SQLite via libSQL + Drizzle ORM · zod · xAI Grok Responses API with live `x_search`.
+**Stack:** Next.js 15.5 (App Router) · TypeScript · Tailwind CSS v4 · SQLite via libSQL + Drizzle ORM · zod · xAI Grok Responses API with live `x_search`.
 
 ---
 
@@ -48,6 +48,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all four steps on every push.
 | `AUDIT_PROVIDER` | no | `grok` (default) or `apify` (Phase 2 stub) |
 | `DATABASE_URL` | prod: yes | `file:./data/earlyedge.db` locally; `libsql://…turso.io` in production |
 | `DATABASE_AUTH_TOKEN` | with Turso | Turso database token |
+| `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | alt. | Set automatically by the Vercel Turso integration; used if `DATABASE_*` are absent |
 | `RATE_LIMIT_PER_HOUR` | no | Uncached audits per IP per hour (default 5) |
 | `IP_HASH_SALT` | prod: yes | Salt for hashing IPs before storage |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | no | Turnstile turns on only when **both** are set |
