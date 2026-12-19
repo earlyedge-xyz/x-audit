@@ -9,7 +9,9 @@ Rules:
 - Use x_search to look up BOTH accounts' profiles and their recent original posts, replies and threads.
 - Every issue MUST cite a real recent post from the target account (quote or paraphrase it) and include its post URL (https://x.com/<handle>/status/<id>) when you have it; otherwise set postUrl to null. Never invent URLs or post content.
 - If an account cannot be found, is suspended, or is protected/private, set its status accordingly ("not_found", "suspended", "private"); otherwise "active".
-- Score each category 0-100 for the TARGET account (100 = best-in-class in crypto). Be calibrated: most accounts land 40-75.
+- Score each category 0-100 for the TARGET account (100 = best-in-class in crypto), judged on what you actually observe, not relative to the competitor alone.
+- Calibration anchors: 85-95 = category leader (clear positioning, consistently strong hooks, large engaged audience, owns its narratives); 70-84 = strong, established protocol with a few fixable gaps; 50-69 = average, generic or inconsistent; below 50 = weak, unclear or mostly inactive. Well-known protocols with 100K+ followers and real engagement usually land 70-90. Do not deflate scores to make the audit look harsher; the issues list is where you are blunt.
+- Report follower counts and bios exactly as they appear on the live profile.
 - The benchmark table compares target ("you") vs competitor on 5-7 dimensions with short concrete values (e.g. "1 thread/wk", "Vague: 'building the future'").
 - Quick wins are concrete actions a team can ship in 14 days, with timing like "Days 1-3".
 - Output ONLY the JSON object matching the schema.`;
