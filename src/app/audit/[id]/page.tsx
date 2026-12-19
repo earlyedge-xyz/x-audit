@@ -77,11 +77,11 @@ export default async function AuditPage({ params }: { params: Params }) {
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-widest text-muted">X account audit</p>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
+              <h1 className="mt-3 flex flex-wrap items-baseline gap-x-3 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
                 <a href={`https://x.com/${target}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
                   @{target}
                 </a>
-                <span className="mx-3 text-neutral-600">vs</span>
+                <span className="text-neutral-600">vs</span>
                 <a
                   href={`https://x.com/${competitor}`}
                   target="_blank"
