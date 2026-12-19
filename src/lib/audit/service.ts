@@ -39,8 +39,15 @@ export async function runAudit(params: RunAuditParams, repo: AuditRepository = g
   const targetKey = target.toLowerCase();
   const competitorKey = competitor.toLowerCase();
 
+  const provider = getAuditProvider();
+
   // 1. 24h cache — cache hits are free and don't count toward the rate limit.
-  const cached = await repo.findRecentAudit(targetKey, competitorKey, new Date(Date.now() - CACHE_TTL_MS));
+  const cached = await repo.findRecentAudit(
+    targetKey,
+    competitorKey,
+    new Date(Date.now() - CACHE_TTL_MS),
+    provider.name,
+  );
   if (cached) {
     await repo.logRequest({
       auditId: cached.id,
@@ -64,7 +71,6 @@ export async function runAudit(params: RunAuditParams, repo: AuditRepository = g
   }
 
   // 3. Provider call.
-  const provider = getAuditProvider();
   try {
     const result = await provider.runAudit({ targetHandle: target, competitorHandle: competitor });
     const { categories, overallScore } = scoreCategories(result.audit.categories);
