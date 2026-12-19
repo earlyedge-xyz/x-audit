@@ -9,7 +9,9 @@ import * as schema from "./schema";
 export type Database = LibSQLDatabase<typeof schema>;
 
 function resolveDatabaseUrl(): string {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  // TURSO_* names are what the Vercel Turso integration injects.
+  const configured = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL;
+  if (configured) return configured;
   // Serverless filesystems are read-only except /tmp. This fallback is EPHEMERAL —
   // set DATABASE_URL to a Turso/libSQL URL in production.
   if (process.env.VERCEL || process.env.K_SERVICE) {
@@ -29,7 +31,7 @@ function init(): DbState {
     const filePath = url.slice("file:".length);
     mkdirSync(path.dirname(path.resolve(filePath)), { recursive: true });
   }
-  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
+  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined });
   const db = drizzle(client, { schema });
   // Apply pending Drizzle migrations once per process (idempotent).
   const ready = migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") }).catch((err) => {
