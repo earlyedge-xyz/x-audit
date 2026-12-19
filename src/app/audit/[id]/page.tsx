@@ -66,12 +66,24 @@ export default async function AuditPage({ params }: { params: Params }) {
   const target = r.target.handle;
   const competitor = r.competitor.handle;
   const generated = new Date(r.generatedAt);
+  const isSample = r.provider === "mock";
 
   return (
     <div className="min-h-screen pb-40">
       <SiteHeader right={<CopyLinkButton />} />
 
       <main className="mx-auto w-full max-w-6xl px-5">
+        {isSample && (
+          <div
+            role="note"
+            className="mt-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 text-sm text-amber-100"
+          >
+            <strong className="font-semibold text-amber-300">Sample report, not real data.</strong> Live X analysis
+            isn&apos;t switched on yet, so the scores, follower counts, bios and posts below are placeholders. They
+            say nothing about @{target} or @{competitor}.
+          </div>
+        )}
+
         {/* Header */}
         <section className="grid-bg mt-4 rounded-3xl border border-line bg-panel p-6 sm:p-10">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
@@ -98,7 +110,7 @@ export default async function AuditPage({ params }: { params: Params }) {
                   {generated.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" })} UTC
                 </time>
                 <span className="rounded border border-line px-1.5 py-0.5 uppercase tracking-wider">
-                  {r.metricsMode === "exact" ? "Exact metrics" : "Qualitative · live X search"}
+                  {isSample ? "Sample data" : r.metricsMode === "exact" ? "Exact metrics" : "Qualitative · live X search"}
                 </span>
               </div>
             </div>
