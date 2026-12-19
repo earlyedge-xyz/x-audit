@@ -31,7 +31,13 @@ export interface AuditRepository {
   createAudit(audit: StoredAudit): Promise<void>;
   getAuditById(id: string): Promise<StoredAudit | null>;
   /** Most recent audit for a normalised pair created at or after `since`. */
-  findRecentAudit(targetHandle: string, competitorHandle: string, since: Date): Promise<StoredAudit | null>;
+  /** Most recent audit for this pair made by `provider` (so sample reports never stand in for live ones). */
+  findRecentAudit(
+    targetHandle: string,
+    competitorHandle: string,
+    since: Date,
+    provider: string,
+  ): Promise<StoredAudit | null>;
   logRequest(entry: AuditRequestLog): Promise<void>;
   /** Uncached audits (that hit the provider) from this IP since `since`. */
   countUncachedRequestsSince(ipHash: string, since: Date): Promise<number>;

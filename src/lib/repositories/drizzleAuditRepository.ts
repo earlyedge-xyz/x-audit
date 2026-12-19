@@ -40,7 +40,12 @@ export class DrizzleAuditRepository implements AuditRepository {
     return rows[0] ? toStored(rows[0]) : null;
   }
 
-  async findRecentAudit(targetHandle: string, competitorHandle: string, since: Date): Promise<StoredAudit | null> {
+  async findRecentAudit(
+    targetHandle: string,
+    competitorHandle: string,
+    since: Date,
+    provider: string,
+  ): Promise<StoredAudit | null> {
     const db = await getDb();
     const rows = await db
       .select()
@@ -50,6 +55,7 @@ export class DrizzleAuditRepository implements AuditRepository {
           eq(audits.targetHandle, targetHandle),
           eq(audits.competitorHandle, competitorHandle),
           gte(audits.createdAt, since),
+          eq(audits.provider, provider),
         ),
       )
       .orderBy(desc(audits.createdAt))
