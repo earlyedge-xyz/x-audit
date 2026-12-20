@@ -1,12 +1,12 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { AuditError } from "@/lib/audit/errors";
-import { runAudit } from "@/lib/audit/service";
+import { runPipeline, startAudit } from "@/lib/audit/v2/pipeline";
 import { getClientIp, hashIp } from "@/lib/security/ip";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-// Live X search + reasoning can take a while; allow up to 5 minutes on Vercel.
+// The response returns in ~1 s; the measured pipeline keeps running in after() up to this limit.
 export const maxDuration = 300;
 
 function errorResponse(err: AuditError) {
@@ -30,11 +30,12 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const result = await runAudit({
+    const result = await startAudit({
       targetHandle: body.targetHandle as string,
       competitorHandle: body.competitorHandle as string,
       ipHash: hashIp(ip),
     });
+    if (!result.cached) after(() => runPipeline(result.id));
     return NextResponse.json(result, { status: 200 });
   } catch (err) {
     if (err instanceof AuditError) return errorResponse(err);
