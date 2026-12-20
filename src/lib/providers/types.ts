@@ -1,4 +1,4 @@
-import type { ExactMetrics, MetricsMode, ProviderAudit } from "@/lib/audit/schema";
+import type { ExactMetrics, MetricsMode, ProviderAudit, Verification } from "@/lib/audit/schema";
 
 export interface AuditRequestInput {
   /** Cleaned handles (no @, original casing). */
@@ -15,6 +15,8 @@ export interface ProviderResult {
   sources: string[];
   /** Model / actor identifier, for provenance. */
   model: string | null;
+  /** What the provider could confirm against live data; null when not applicable (e.g. sample mode). */
+  verification?: Verification | null;
 }
 
 /**
