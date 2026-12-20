@@ -6,7 +6,7 @@ const SEVERITY: Record<Issue["severity"], string> = {
   low: "border-line text-muted",
 };
 
-export function IssueCards({ issues }: { issues: Issue[] }) {
+export function IssueCards({ issues, flagUnlinked = false }: { issues: Issue[]; flagUnlinked?: boolean }) {
   return (
     <ol className="grid gap-4">
       {issues.map((issue, i) => (
@@ -33,6 +33,11 @@ export function IssueCards({ issues }: { issues: Issue[] }) {
                 >
                   View post on X ↗
                 </a>
+              )}
+              {!issue.postUrl && flagUnlinked && (
+                <p className="mt-3 inline-block rounded border border-line px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+                  No post link · pattern, not one post
+                </p>
               )}
             </div>
             <div className="rounded-xl border border-accent/30 bg-accent/5 p-4">
