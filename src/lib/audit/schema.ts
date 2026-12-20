@@ -105,6 +105,19 @@ export const ScoredCategorySchema = CategoryScoreSchema.extend({
 });
 export type ScoredCategory = z.infer<typeof ScoredCategorySchema>;
 
+/** What the server could confirm about a live audit (absent on sample and older reports). */
+export const VerificationSchema = z.object({
+  /** Number of X searches Grok actually ran. */
+  xSearchCalls: z.number().int().nonnegative(),
+  /** False when Grok fetched no profiles, so bios and follower counts were blanked. */
+  profilesVerified: z.boolean(),
+  /** Issues whose post link matched a post Grok actually fetched. */
+  linkedIssues: z.number().int().nonnegative(),
+  /** Issues whose post link was removed because it wasn't among fetched posts. */
+  removedLinks: z.number().int().nonnegative(),
+});
+export type Verification = z.infer<typeof VerificationSchema>;
+
 /** The stored, rendered report. */
 export const AuditReportSchema = ProviderAuditSchema.omit({ categories: true }).extend({
   schemaVersion: z.literal(1),
@@ -117,6 +130,7 @@ export const AuditReportSchema = ProviderAuditSchema.omit({ categories: true }).
   categories: z.array(ScoredCategorySchema).length(4),
   exactMetrics: ExactMetricsSchema.nullable(),
   sources: z.array(z.string()),
+  verification: VerificationSchema.nullable().optional(),
 });
 export type AuditReport = z.infer<typeof AuditReportSchema>;
 

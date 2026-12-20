@@ -88,6 +88,7 @@ export async function runAudit(params: RunAuditParams, repo: AuditRepository = g
       generatedAt: new Date().toISOString(),
       exactMetrics: provider.mode === "exact" ? result.exactMetrics : null,
       sources: result.sources,
+      verification: result.verification ?? null,
     });
 
     const id = newId();
