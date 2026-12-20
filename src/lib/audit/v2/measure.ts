@@ -55,7 +55,16 @@ async function loadAccounts(handles: string[], repo: AuditRepository, now: Date)
   }
   if (!missing.length) return out;
   if (!(await canSpend(repo, "audit", AUDIT_MAX_CHARGE_USD, now))) throw new BudgetExhaustedError();
-  const fetched = await fetchAccounts(missing, { repo, purpose: "audit", postsPerAccount: 100, repliesPerAccount: 50, maxChargeUsd: AUDIT_MAX_CHARGE_USD, now });
+  const fetched = await fetchAccounts(missing, {
+    repo,
+    purpose: "audit",
+    // Reposts share the per-account cap, so allow room for them on top of 100 own posts.
+    postsPerAccount: 150,
+    repliesPerAccount: 50,
+    maxChargeUsd: AUDIT_MAX_CHARGE_USD,
+    now,
+    includeReposts: true,
+  });
   for (const h of missing) {
     const d = fetched.get(normalizeHandle(h));
     if (!d) continue;

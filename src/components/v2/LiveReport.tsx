@@ -33,7 +33,7 @@ export interface LiveState {
 }
 
 const POLL_MS = 2500;
-const NOT_ENOUGH = "Not enough recent posts to measure. We need at least one original post with a view count from the last 30 days.";
+const NOT_ENOUGH = "Not enough recent posts to measure. We found no original posts with a view count from the last 30 days. If that's unexpected, check the handle is spelled right and the account is public.";
 
 function SampleBanner({ target, competitor }: { target: string; competitor: string }) {
   return (

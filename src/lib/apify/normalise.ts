@@ -40,7 +40,7 @@ function usernameOf(item: Obj): string | null {
 function kindOf(item: Obj): PostKind {
   if (item.isRetweet === true || item.isRepost === true || isObj(item.retweetedTweet) || isObj(item.retweeted_tweet)) return "repost";
   if (item.isReply === true || str(item.inReplyToId) || str(item.inReplyToStatusId)) return "reply";
-  if (item.isQuote === true || isObj(item.quotedTweet) || isObj(item.quoted_tweet)) return "quote";
+  if (item.isQuote === true || item.isQuoteStatus === true || isObj(item.quotedTweet) || isObj(item.quoted_tweet)) return "quote";
   return "post";
 }
 

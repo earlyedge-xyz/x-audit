@@ -8,7 +8,7 @@ function fakeRepo() {
   const usage: unknown[] = [];
   return { usage, repo: { recordApifyUsage: async (e: unknown) => void usage.push(e) } as unknown as AuditRepository };
 }
-const opts = (repo: AuditRepository) => ({ repo, purpose: "audit" as const, postsPerAccount: 100, repliesPerAccount: 50, maxChargeUsd: 0.25, now: NOW });
+const opts = (repo: AuditRepository) => ({ repo, purpose: "audit" as const, postsPerAccount: 100, repliesPerAccount: 50, maxChargeUsd: 0.25, now: NOW, includeReposts: true });
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -17,9 +17,12 @@ afterEach(() => {
 
 describe("buildInput", () => {
   it("asks for 30 days of the accounts' own timelines", () => {
-    expect(buildInput(["Kamino"], "profileTweets", 100, NOW)).toMatchObject({
+    expect(buildInput(["Kamino"], "posts", 100, NOW, true)).toEqual({
       twitterHandles: ["Kamino"], mode: "profileTweets", since: "2026-11-20", queryType: "Latest", maxItemsPerTarget: 100, fieldStyle: "camelCase",
+      tweetTypes: { excludeReplies: true }, "include:nativeretweets": true,
     });
+    expect(buildInput(["Kamino"], "posts", 30, NOW)).not.toHaveProperty("include:nativeretweets");
+    expect(buildInput(["Kamino"], "replies", 50, NOW)).toMatchObject({ mode: "profileReplies", tweetTypes: { replies: true } });
   });
 });
 
@@ -75,6 +78,13 @@ describe("fetchAccounts", () => {
     const err = await fetchAccounts(["bad"], { ...opts(fakeRepo().repo), repliesPerAccount: 0 }).catch((e) => e);
     expect(err).toBeInstanceOf(AccountNotFoundError);
     expect(err).toMatchObject({ handle: "bad", reason: "suspended" });
+  });
+
+  it("leaves repost share unknown when reposts weren't requested", async () => {
+    process.env.APIFY_TOKEN = "t";
+    vi.stubGlobal("fetch", async () => new Response(JSON.stringify(sample), { status: 201 }));
+    const out = await fetchAccounts(["KaminoFinance"], { ...opts(fakeRepo().repo), repliesPerAccount: 0, includeReposts: false });
+    expect(out.get("kaminofinance")!.repostCount).toBeNull();
   });
 
   it("returns an empty account (not an error) when a handle has no recent items", async () => {

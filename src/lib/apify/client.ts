@@ -27,18 +27,27 @@ const TIMEOUT_MS = 90_000;
 const WINDOW_DAYS = 30;
 
 /**
- * Actor input. Own posts come from mode "profileTweets"; replies from a second run in
- * mode APIFY_REPLIES_MODE (default "profileReplies"). If the actor rejects that input, reply
- * numbers are marked unknown instead of zero. Check against the actor's input schema.
+ * Actor input (checked against xquik/x-tweet-scraper's input schema, build 1.12.460):
+ * - "posts": mode profileTweets with replies excluded. Native reposts are excluded by the
+ *   actor unless asked for; audits ask for them only to count them (repost share).
+ * - "replies": mode profileReplies returns posts and replies, so tweetTypes.replies keeps replies only.
  */
-export function buildInput(handles: string[], mode: string, maxItemsPerTarget: number, now: Date): Record<string, unknown> {
+export function buildInput(
+  handles: string[],
+  kind: "posts" | "replies",
+  maxItemsPerTarget: number,
+  now: Date,
+  includeReposts = false,
+): Record<string, unknown> {
   return {
     twitterHandles: handles,
-    mode,
+    mode: kind === "posts" ? "profileTweets" : process.env.APIFY_REPLIES_MODE || "profileReplies",
     since: new Date(now.getTime() - WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10),
     queryType: "Latest",
     maxItemsPerTarget,
     fieldStyle: "camelCase",
+    tweetTypes: kind === "posts" ? { excludeReplies: true } : { replies: true },
+    ...(kind === "posts" && includeReposts ? { "include:nativeretweets": true } : {}),
   };
 }
 
@@ -85,6 +94,8 @@ export interface FetchOptions {
   repliesPerAccount: number;
   maxChargeUsd: number;
   now: Date;
+  /** Fetch reposts too, only to count them (repost share). Without it repostCount is null (unknown). */
+  includeReposts?: boolean;
 }
 
 /** Fetches 30 days of own posts (and optionally replies) for each handle. Keys are lowercase handles. */
@@ -96,11 +107,11 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
       .catch((err) => console.error("[apify] failed to record usage", err));
 
   const wantReplies = o.repliesPerAccount > 0;
-  const repliesMode = process.env.APIFY_REPLIES_MODE || "profileReplies";
+  const includeReposts = Boolean(o.includeReposts);
   const [postsRun, repliesRun] = await Promise.all([
-    runActor(buildInput(handles, "profileTweets", o.postsPerAccount, o.now), o.maxChargeUsd),
+    runActor(buildInput(handles, "posts", o.postsPerAccount, o.now, includeReposts), o.maxChargeUsd),
     wantReplies
-      ? runActor(buildInput(handles, repliesMode, o.repliesPerAccount, o.now), o.maxChargeUsd).catch((err) => {
+      ? runActor(buildInput(handles, "replies", o.repliesPerAccount, o.now), o.maxChargeUsd).catch((err) => {
           console.warn(`[apify] replies fetch failed, reply numbers will be unknown: ${(err as Error).message}`);
           return null;
         })
@@ -123,7 +134,7 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
       profile: g.profile ?? { handle: h, displayName: null, bio: null, followers: null, avatarUrl: null },
       posts: g.posts,
       replies: g.replies,
-      repostCount: g.repostCount,
+      repostCount: includeReposts ? g.repostCount : null,
       fetchedAt,
       repliesFetched: wantReplies ? repliesRun !== null : false,
     });

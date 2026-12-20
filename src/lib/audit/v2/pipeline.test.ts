@@ -106,7 +106,7 @@ describe("runPipeline", () => {
     expect(r.grade).toBe("C+");
     expect(a.overallScore).toBe(70);
     expect(mocks.fetchAccounts).toHaveBeenCalledTimes(1);
-    expect(mocks.fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "audit", postsPerAccount: 100, repliesPerAccount: 50 });
+    expect(mocks.fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "audit", postsPerAccount: 150, repliesPerAccount: 50, includeReposts: true });
     expect(repo.snapshots.map((s) => s.handle).sort()).toEqual(["kamino", "orca_so"]);
   });
 

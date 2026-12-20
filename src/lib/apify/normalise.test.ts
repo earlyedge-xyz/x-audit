@@ -39,6 +39,11 @@ describe("normaliseItems", () => {
     expect(m.get("nobody_here")).toEqual({ profile: null, posts: [], replies: [], repostCount: 0 });
   });
 
+  it("reads the actor's isQuoteStatus flag", () => {
+    const m = normaliseItems([{ id: "5", createdAt: "2026-12-01T00:00:00Z", isQuoteStatus: true, author: { username: "q" } }], ["q"]);
+    expect(m.get("q")!.posts[0].kind).toBe("quote");
+  });
+
   it("ignores junk items", () => {
     const m = normaliseItems([null, 5, { foo: 1 }, { id: "1", author: { userName: "x" } }], ["x"]);
     expect(m.get("x")!.posts).toEqual([]);
