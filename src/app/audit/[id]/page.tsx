@@ -67,6 +67,7 @@ export default async function AuditPage({ params }: { params: Params }) {
   const competitor = r.competitor.handle;
   const generated = new Date(r.generatedAt);
   const isSample = r.provider === "mock";
+  const unverifiedProfiles = r.verification ? !r.verification.profilesVerified : false;
 
   return (
     <div className="min-h-screen pb-40">
@@ -123,8 +124,18 @@ export default async function AuditPage({ params }: { params: Params }) {
                 <dt className="font-mono text-[11px] uppercase tracking-widest text-muted">{i === 0 ? "You" : "Competitor"}</dt>
                 <dd className="mt-1">
                   <span className="font-semibold">{p.displayName ?? `@${p.handle}`}</span>
-                  {p.followersApprox && <span className="ml-2 text-muted">{p.followersApprox} followers</span>}
-                  {p.bio && <p className="mt-1 text-neutral-400">&ldquo;{p.bio}&rdquo;</p>}
+                  {p.followersApprox ? (
+                    <span className="ml-2 text-muted">{p.followersApprox} followers</span>
+                  ) : (
+                    unverifiedProfiles && <span className="ml-2 text-muted">Followers: not verified</span>
+                  )}
+                  {p.bio ? (
+                    <p className="mt-1 text-neutral-400">&ldquo;{p.bio}&rdquo;</p>
+                  ) : (
+                    unverifiedProfiles && (
+                      <p className="mt-1 text-neutral-500 italic">Bio couldn&apos;t be verified from live X data.</p>
+                    )
+                  )}
                   {p.postingPattern && <p className="mt-1 text-neutral-500">{p.postingPattern}</p>}
                 </dd>
               </div>
@@ -137,7 +148,7 @@ export default async function AuditPage({ params }: { params: Params }) {
         </Section>
 
         <Section id="issues" eyebrow="What's hurting you" title={`${r.issues.length} things costing you reach`}>
-          <IssueCards issues={r.issues} />
+          <IssueCards issues={r.issues} flagUnlinked={Boolean(r.verification)} />
         </Section>
 
         <Section id="benchmark" eyebrow="Competitor benchmark" title={`You vs @${competitor}`}>
