@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { validateHandle } from "@/lib/audit/handles";
 import { Turnstile } from "./Turnstile";
 
@@ -17,18 +17,7 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState(0);
   const [turnstileKey, setTurnstileKey] = useState(0);
-
-  const competitorClean = competitor.replace(/^@+/, "").trim() || "competitor";
-  const steps = ["Fetching profiles…", "Reviewing recent posts…", `Benchmarking against @${competitorClean}…`, "Scoring & building report…"];
-
-  useEffect(() => {
-    if (!loading) return;
-    setStep(0);
-    const id = setInterval(() => setStep((s) => Math.min(s + 1, 3)), 20000);
-    return () => clearInterval(id);
-  }, [loading]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -72,7 +61,6 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
         setTurnstileKey((k) => k + 1);
         return;
       }
-      setStep(3);
       router.push(`/audit/${data.id}`);
     } catch {
       setError("Network error. Check your connection and try again.");
@@ -86,29 +74,10 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
         <p className="font-mono text-xs uppercase tracking-widest text-muted">
           Auditing @{target} vs @{competitor}
         </p>
-        <ol className="mt-6 space-y-4">
-          {steps.map((label, i) => {
-            const state = i < step ? "done" : i === step ? "active" : "todo";
-            return (
-              <li key={label} className="flex items-center gap-3">
-                <span
-                  className={
-                    "grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-[11px] " +
-                    (state === "done"
-                      ? "border-accent bg-accent text-accent-ink"
-                      : state === "active"
-                        ? "animate-pulse border-accent text-accent"
-                        : "border-line text-neutral-600")
-                  }
-                >
-                  {state === "done" ? "✓" : i + 1}
-                </span>
-                <span className={state === "todo" ? "text-neutral-600" : "text-neutral-100"}>{label}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="mt-6 text-sm text-muted">Live audits usually take 1–3 minutes while we read both accounts on X. Keep this tab open.</p>
+        <p className="mt-4 flex items-center gap-2 text-neutral-100">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden />
+          Opening your report. It fills in live as we read your posts.
+        </p>
       </div>
     );
   }
@@ -205,7 +174,7 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
         >
           Run my free audit →
         </button>
-        <p className="text-center text-xs text-muted">No email. No signup. A shareable report in about a minute.</p>
+        <p className="text-center text-xs text-muted">No email. No signup. Your numbers appear in seconds; the full analysis in about a minute.</p>
       </div>
     </form>
   );

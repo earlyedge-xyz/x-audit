@@ -1,8 +1,8 @@
 # EarlyEdge X Audit
 
-A free, ungated lead magnet for [EarlyEdge](https://earlyedge.xyz). A founder enters their X handle and a competitor's, and gets a sharp, shareable audit: a 0–100 score, a weighted category breakdown, "what's hurting you" with evidence from real posts, a competitor benchmark, and 14-day quick wins.
+A free, ungated lead magnet for [EarlyEdge](https://earlyedge.xyz). A founder enters their X handle and a competitor's, and gets a shareable audit that builds itself live from their own posts: measured views per post, lost reach against the top quarter of similar projects, a peer ranking, a views chart, what-if sliders, gaps with the real posts behind them, before/after rewrites, a topic map, a 0–100 score and 14-day quick wins.
 
-**Stack:** Next.js 15.5 (App Router) · TypeScript · Tailwind CSS v4 · SQLite via libSQL + Drizzle ORM · zod · xAI Grok Responses API with live `x_search`.
+**Stack:** Next.js 15.5 (App Router) · TypeScript · Tailwind CSS v4 · SQLite via libSQL + Drizzle ORM · zod · Vitest · Apify (`xquik/x-tweet-scraper`) for measured post data · xAI Grok Responses API for analysis.
 
 ---
 
@@ -25,13 +25,14 @@ In mock mode you can test the error UX with these handles: `suspended_test`, `pr
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run build
 # end-to-end (mock) against a running server:
 MOCK_AUDIT=true MOCK_AUDIT_DELAY_MS=0 npm start &
 BASE_URL=http://localhost:3000 SMOKE_RATE_LIMIT=1 npm run smoke
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs all four steps on every push.
+GitHub Actions (`.github/workflows/ci.yml`) runs all of these on every push.
 
 ---
 
@@ -44,8 +45,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all four steps on every push.
 | `XAI_BASE_URL` | no | Defaults to `https://api.x.ai/v1` |
 | `AUDIT_LOOKBACK_DAYS` | no | Days of posts to review (default 30) |
 | `MOCK_AUDIT` | no | `true` returns a realistic sample report and makes no xAI calls |
-| `MOCK_AUDIT_DELAY_MS` | no | Fake latency in mock mode (default 2500) |
-| `AUDIT_PROVIDER` | no | `grok` (default) or `apify` (Phase 2 stub) |
+| `MOCK_AUDIT_DELAY_MS` | no | Fake latency per phase in mock mode (default 1500) |
 | `DATABASE_URL` | prod: yes | `file:./data/earlyedge.db` locally; `libsql://…turso.io` in production |
 | `DATABASE_AUTH_TOKEN` | with Turso | Turso database token |
 | `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | alt. | Set automatically by the Vercel Turso integration; used if `DATABASE_*` are absent |
@@ -54,7 +54,12 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all four steps on every push.
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | no | Turnstile turns on only when **both** are set |
 | `NEXT_PUBLIC_CTA_URL` | no | "Book a call" link (default `https://earlyedge.xyz`) |
 | `NEXT_PUBLIC_SITE_URL` | no | Absolute URL, used for metadata |
-| `APIFY_TOKEN` | Phase 2 | Apify API token |
+| `APIFY_TOKEN` | yes (unless mock) | Apify API token (Apify Console → Settings → API & Integrations). Without it, audits fall back to the Grok-only report. |
+| `CRON_SECRET` | yes | Protects `/api/cron/refresh-peers`. Vercel sends it automatically to cron jobs. |
+| `APIFY_MONTHLY_BUDGET_USD` | no | Monthly Apify spend cap (default 5, the free plan) |
+| `APIFY_REFRESH_RESERVE_USD` | no | Part of the budget kept back for the weekly peer refresh (default 2) |
+| `APIFY_REPLIES_MODE` | no | Actor mode used to fetch replies (default `profileReplies`) |
+| `APIFY_ACTOR_ID` | no | Defaults to `xquik~x-tweet-scraper` |
 
 `NEXT_PUBLIC_*` values and the Turnstile toggle are read at build time, so redeploy after changing them.
 
@@ -93,41 +98,62 @@ This uses the included `Dockerfile`, which builds with `NEXT_OUTPUT=standalone`.
 
 ---
 
-## Architecture
+## Architecture (v2: measured pipeline)
 
 ```
 src/
   app/
-    page.tsx                  landing page (form, chips, Turnstile, progress UI)
-    audit/[id]/page.tsx       shareable report (server-rendered)
-    api/audit/route.ts        POST /api/audit
+    page.tsx                          landing page
+    audit/[id]/page.tsx               report: v1 layout for old reports, LiveReport for v2
+    api/audit/route.ts                POST: fast checks, create row, run pipeline in after()
+    api/audit/[id]/status/route.ts    GET: polled by the live page
+    api/audit/[id]/retry/route.ts     POST: re-run only the analysis of a failed audit
+    api/cron/refresh-peers/route.ts   weekly peer refresh (vercel.json)
+  components/v2/                      live report sections (chart, sliders, gaps, rewrites, topic map…)
   lib/
-    audit/
-      schema.ts               zod schemas: ProviderAudit (strict JSON to Grok) + AuditReport (stored)
-      scoring.ts              weighted points, overall score, grade, post-URL sanitising
-      service.ts              pipeline: validate → 24h cache → rate limit → provider → persist → log
-      handles.ts, errors.ts
-    providers/
-      types.ts                AuditDataProvider interface (mode: "qualitative" | "exact")
-      grok.ts                 GrokXSearchProvider: Responses API + x_search + json_schema
-      mock.ts                 MockAuditProvider (MOCK_AUDIT=true)
-      apify.ts                ApifyDataProvider stub + computeExactMetrics()
-    repositories/             AuditRepository interface + Drizzle implementation
-    db/                       Drizzle schema + libSQL client (auto-migrates)
-    security/                 IP hashing, DB-backed rate limit, Turnstile
-drizzle/                      SQL migrations
+    metrics/                          pure maths: per-account metrics, benchmark, lost reach, rank, gap sizes, projections
+    apify/                            Apify client, item normaliser, monthly budget
+    peers/                            taxonomy, seed list (peers.seed.json), classifier, peer selection, refresh
+    audit/v2/                         report schema, measure, analyse (Grok, no search), pipeline, sample data
+    providers/                        v1 Grok x_search provider (used as the fallback) + v1 mock
+    repositories/                     AuditRepository interface + Drizzle implementation
 ```
 
-**Request flow (`POST /api/audit`):**
-1. Verify Turnstile, if enabled.
-2. Normalise handles: strip `@` and x.com URLs, trim, validate, lowercase for the cache key.
-3. Check the **24-hour cache** for the same `(target, competitor)` pair. On a hit, return that report id immediately. Cache hits are logged and don't count toward the rate limit.
-4. Apply the **rate limit**: 5 uncached audits per IP-hash per hour, counted in the database so it works across serverless instances. Failed provider calls count too, because they cost credits.
-5. Call the provider. Grok's output is parsed and validated with zod, and malformed output gets **one retry**. Private, suspended or not-found accounts return a 422 with a clear message.
-6. Compute the overall score and grade on the server from the four category scores, so the model's arithmetic is never trusted. Drop any post URL that isn't a real `x.com/<handle>/status/<id>` link.
-7. Save the report and log the request (`audit_requests`: handles, score, cached flag, status, IP hash, timestamp).
+**Flow:**
+1. `POST /api/audit` validates handles, checks the 24 h cache (complete v2 reports only), returns the id of a matching audit already running (double submits), applies the rate limit (5 uncached per IP per hour), creates the row with `status: fetching` and responds in about a second. The form redirects straight to the report.
+2. In `after()`: Apify pulls 30 days of own posts (max 100) and replies (max 50) for both accounts, reusing audit snapshots under 24 h old. Reposts are counted, never used for reach. Metrics, classification (chain + category), peer group, benchmark, lost reach, rank and gap sizes are computed and saved (`measured`).
+3. Grok receives only those measured posts (no X search) and returns gaps, rewrites, topics, category scores and quick wins. Post ids it cites that weren't in the data are dropped. Score and grade are computed on the server. Status becomes `complete`.
+4. The report page polls `/api/audit/[id]/status` every 2.5 s and fills in sections as they arrive. Rows stuck for 5 minutes show as failed. A failed analysis keeps the measured sections and offers a retry.
+5. If Apify is unavailable or the monthly audit budget is used up, the v1 Grok `x_search` report is produced instead and labelled.
 
-**Scoring:** Grok scores each category 0–100. Points equal score × weight, with weights of 25 / 30 / 25 / 20, and the overall score is the sum of the points.
+**Lost reach** = max(0, benchmark − your median views per post) × your posts in the last 30 days. Benchmark = 75th percentile of curated peers' median views (needs 3 peers; with 3–4 it says "based on N peers"; with fewer, the competitor stands in and is labelled).
+
+**Apify budget:** spend is logged per month in `apify_usage`. Audits and peer discovery stop at budget − refresh reserve; the weekly refresh may use the whole budget. Every run sets `maxTotalChargeUsd`.
+
+### Peers
+
+The seed list (`src/lib/peers/peers.seed.json`, ~100 projects by chain and category) is loaded by the first cron run. Accounts that return nothing are deactivated by the refresh. Review the list:
+
+```sql
+SELECT handle, chain, category, curated, active, source FROM tracked_accounts ORDER BY chain, category, handle;
+```
+
+Fix a tag or drop an account: `UPDATE tracked_accounts SET category = 'dex' WHERE handle = 'orca_so';` / `UPDATE tracked_accounts SET active = 0 WHERE handle = '...';`
+
+Peers suggested by Grok (when a group has fewer than 5) are stored as `source = 'discovered', curated = 0, active = 0`. They appear only in that founder's report. To approve one so it counts for everyone and joins the weekly refresh:
+
+```sql
+SELECT handle, chain, category, datetime(added_at/1000,'unixepoch') FROM tracked_accounts WHERE source = 'discovered' AND curated = 0;
+UPDATE tracked_accounts SET curated = 1, active = 1 WHERE handle = 'somehandle';
+```
+
+Run the refresh by hand (e.g. right after deploying):
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://x-audit-phi.vercel.app/api/cron/refresh-peers
+```
+
+Apify spend this month: `SELECT purpose, SUM(cost_usd), SUM(rows) FROM apify_usage WHERE month = strftime('%Y-%m','now') GROUP BY purpose;`
 
 ### Seeing who's auditing themselves
 
@@ -147,17 +173,3 @@ All storage goes through `AuditRepository` (`src/lib/repositories/types.ts`). To
 The UI, API and providers stay the same.
 
 ---
-
-## Phase 2: exact metrics with `ApifyDataProvider`
-
-Phase 1 is **qualitative**: Grok reads live X data through `x_search` and judges the content. Phase 2 adds **exact** tweet metrics with no UI or schema migration:
-
-1. Implement `ApifyDataProvider.runAudit()` in `src/lib/providers/apify.ts`:
-   - Run an Apify X scraper actor for both handles to get the profile and last N tweets, then map the results to `ScrapedProfile` / `ScrapedTweet`.
-   - Throw `accountUnavailableError(...)` if an account is protected, suspended or missing.
-   - Use `computeExactMetrics()` to get followers, posts per week, average likes, reposts, replies and views, engagement rate, and reply share.
-   - Send the scraped tweets to Grok, without `x_search`, to write the qualitative sections, so the evidence cites real post URLs and the benchmark uses exact numbers.
-   - Return `{ audit, exactMetrics, sources, model }`. The provider has `mode = "exact"`.
-2. Set `AUDIT_PROVIDER=apify` and `APIFY_TOKEN`.
-
-The stored `AuditReport` already has `metricsMode` and a nullable `exactMetrics` field. The report page renders `ExactMetricsPanel` only when `metricsMode === "exact"`, so Phase 1 reports keep rendering unchanged.
