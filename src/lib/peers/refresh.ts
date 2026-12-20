@@ -1,0 +1,83 @@
+import "server-only";
+import { canSpend } from "@/lib/apify/budget";
+import { ApifyUnavailableError, fetchAccounts } from "@/lib/apify/client";
+import { computeAccountMetrics } from "@/lib/metrics/account";
+import type { AuditRepository } from "@/lib/repositories/types";
+import { ensureSeeded } from "./seed";
+
+const BATCH = 25;
+const POSTS_PER_PEER = 30;
+const MAX_CHARGE_PER_BATCH_USD = 0.3;
+/** Stop starting new batches after this long (cron function limit is 300 s). */
+const TIME_BUDGET_MS = 200_000;
+
+export interface RefreshResult {
+  seeded: number;
+  refreshed: number;
+  deactivated: string[];
+  skipped: "budget" | "apify" | null;
+  pending: number;
+}
+
+/**
+ * Weekly peer refresh: seed missing accounts, then fetch ~30 recent own posts per active
+ * tracked account and save snapshots. Accounts that return nothing at all (missing, renamed
+ * or silent for 30 days) are deactivated so they stop counting as peers.
+ */
+export async function refreshPeers(repo: AuditRepository, now = new Date()): Promise<RefreshResult> {
+  const started = Date.now();
+  const seeded = await ensureSeeded(repo);
+  const active = await repo.listTrackedAccounts({ active: true, curated: true });
+  const result: RefreshResult = { seeded, refreshed: 0, deactivated: [], skipped: null, pending: 0 };
+
+  for (let i = 0; i < active.length; i += BATCH) {
+    const batch = active.slice(i, i + BATCH).map((a) => a.handle);
+    if (Date.now() - started > TIME_BUDGET_MS) {
+      result.pending = active.length - i;
+      break;
+    }
+    if (!(await canSpend(repo, "peer-refresh", MAX_CHARGE_PER_BATCH_USD, now))) {
+      result.skipped = "budget";
+      result.pending = active.length - i;
+      break;
+    }
+    let data;
+    try {
+      data = await fetchAccounts(batch, {
+        repo,
+        purpose: "peer-refresh",
+        postsPerAccount: POSTS_PER_PEER,
+        repliesPerAccount: 0,
+        maxChargeUsd: MAX_CHARGE_PER_BATCH_USD,
+        now,
+      });
+    } catch (err) {
+      if (err instanceof ApifyUnavailableError) {
+        console.error(`[refresh] Apify unavailable: ${err.message}`);
+        result.skipped = "apify";
+        result.pending = active.length - i;
+        break;
+      }
+      // One bad handle (e.g. suspended) shouldn't stop the batch: retry one by one.
+      data = new Map();
+      for (const h of batch) {
+        try {
+          const one = await fetchAccounts([h], { repo, purpose: "peer-refresh", postsPerAccount: POSTS_PER_PEER, repliesPerAccount: 0, maxChargeUsd: 0.05, now });
+          for (const [k, v] of one) data.set(k, v);
+        } catch {
+          result.deactivated.push(h);
+        }
+      }
+    }
+    for (const [handle, d] of data) {
+      if (!d.posts.length && d.repostCount === 0 && d.profile.followers == null) {
+        result.deactivated.push(handle);
+        continue;
+      }
+      await repo.saveSnapshot(handle, "peer-refresh", d, computeAccountMetrics(d, now));
+      result.refreshed++;
+    }
+  }
+  await repo.setTrackedActive(result.deactivated, false);
+  return result;
+}
