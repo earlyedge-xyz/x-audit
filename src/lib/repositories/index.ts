@@ -10,4 +10,4 @@ export function getAuditRepository(): AuditRepository {
   return repo;
 }
 
-export type { AuditRepository, StoredAudit, AuditRequestLog } from "./types";
+export type * from "./types";

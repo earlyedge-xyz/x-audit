@@ -105,6 +105,10 @@ export async function runAudit(params: RunAuditParams, repo: AuditRepository = g
       provider: report.provider,
       report,
       createdAt: new Date(),
+      status: "complete",
+      stageError: null,
+      updatedAt: new Date(),
+      pipeline: "v1",
     });
     await repo.logRequest({
       auditId: id,
