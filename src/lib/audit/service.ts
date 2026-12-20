@@ -77,6 +77,9 @@ export async function runAudit(params: RunAuditParams, repo: AuditRepository = g
 
     const report: AuditReport = AuditReportSchema.parse({
       ...result.audit,
+      // Always show the handles the user typed (models sometimes return them with an extra "@").
+      target: { ...result.audit.target, handle: target },
+      competitor: { ...result.audit.competitor, handle: competitor },
       issues: result.audit.issues.map((i) => ({ ...i, postUrl: sanitizePostUrl(i.postUrl) })),
       categories,
       overallScore,
