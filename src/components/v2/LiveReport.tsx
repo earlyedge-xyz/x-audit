@@ -12,11 +12,13 @@ import { V1Report, Section } from "@/components/report/V1Report";
 import type { AuditStatus } from "@/lib/repositories/types";
 import type { AuditV2Report } from "@/lib/audit/v2/schema";
 import { AnalysisPlaceholder } from "./AnalysisPlaceholder";
-import { CostSection } from "./CostSection";
+import { Comparisons } from "./Comparisons";
+import { CostBanner, RhythmCalculator } from "./CostSection";
 import { sectionState } from "./copy";
 import { ErrorPanel } from "./ErrorPanel";
 import { GapList } from "./GapList";
-import { HeroStats } from "./HeroStats";
+import { Icon } from "./Icon";
+import { MeasuredIssues } from "./MeasuredIssues";
 import { PeerTable } from "./PeerTable";
 import { PostCard } from "./PostCard";
 import { postLookup } from "./postLookup";
@@ -70,6 +72,21 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
     };
   }, [id, done]);
 
+  // A link to a section inside the folded "all the data" block opens it first.
+  useEffect(() => {
+    const open = () => {
+      const el = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+      const box = el?.closest("details");
+      if (el && box && !box.open) {
+        box.open = true;
+        el.scrollIntoView();
+      }
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
   const r = state.report;
   const m = r.measured;
   const a = r.analysis;
@@ -122,7 +139,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
               </h1>
               {a ? <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-200">{a.summary}</p> : null}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {m?.rank && state7 !== "ready" && (
+                {m?.rank && (
                   <span className="rounded-full border border-accent/50 px-3 py-1 font-mono text-xs text-accent">
                     #{m.rank.rank} of {m.rank.of} {m.scopeLabel}
                   </span>
@@ -135,8 +152,6 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
             </div>
             {r.overallScore != null && r.grade ? <ScoreRing score={r.overallScore} grade={r.grade} responsive /> : null}
           </div>
-          {m && state7 === "ready" && <HeroStats m={m} />}
-          <ProfileCards target={target} competitor={competitor} measured={m} />
         </section>
 
         {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} turnstileSiteKey={turnstileSiteKey} />}
@@ -163,60 +178,92 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
           <>
             <SectionNav
               items={[
-                { id: "cost", label: "Cost" },
-                { id: "chart", label: "Every post" },
-                { id: "peers", label: "Peers" },
-                { id: "gaps", label: "Gaps" },
+                { id: "issues", label: "Main issues" },
+                { id: "versus", label: `vs @${competitor}` },
                 { id: "rewrites", label: "Rewrites" },
-                { id: "topics", label: "Topics" },
-                ...(a && r.categories
-                  ? [
-                      { id: "breakdown", label: "Score" },
-                      { id: "quick-wins", label: "Quick wins" },
-                    ]
-                  : []),
+                ...(a ? [{ id: "quick-wins", label: "Quick wins" }] : []),
+                { id: "data", label: "All the data" },
               ]}
             />
-            <Section id="cost" eyebrow="What it's costing you" title="Reach you're missing">
-              {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <CostSection m={m} />}
-            </Section>
 
-            <Section id="chart" eyebrow="Your last 30 days" title="Views on every post">
-              {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <ViewsChart m={m} />}
-              {!a && (best || worst) && (
-                <div className="mt-4 grid gap-3 md:grid-cols-2">
-                  {best && <PostCard post={best} handle={m.target.profile.handle} tag="your best" highlight="best" />}
-                  {worst && worst.id !== best?.id && <PostCard post={worst} handle={m.target.profile.handle} tag="your worst" highlight="worst" />}
+            <Section id="issues" eyebrow="Main issues" title={a ? `What's holding @${target} back` : "What's holding you back"}>
+              {state7 === "empty" ? (
+                <p className="text-neutral-400">{NOT_ENOUGH}</p>
+              ) : (
+                <div className="grid gap-4">
+                  <CostBanner m={m} />
+                  {a ? (
+                    <GapList gaps={a.gaps} sizes={m.gapSizes} posts={posts} />
+                  ) : (
+                    <>
+                      <MeasuredIssues m={m} />
+                      {!analysisFailed && <AnalysisPlaceholder label="Reading your posts to explain why, with a fix for each…" />}
+                    </>
+                  )}
                 </div>
               )}
             </Section>
 
-            <Section id="peers" eyebrow="Peer ranking" title="Where you stand">
-              <PeerTable m={m} />
-            </Section>
-
-            <Section id="gaps" eyebrow="Gaps" title={a ? `${a.gaps.length} gaps costing you reach` : "Gaps"}>
-              {a ? <GapList gaps={a.gaps} sizes={m.gapSizes} posts={posts} /> : !analysisFailed && <AnalysisPlaceholder label="Finding your gaps…" />}
+            <Section id="versus" eyebrow={`You vs @${competitor}`} title="The 3 numbers that stand out">
+              {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <Comparisons m={m} />}
             </Section>
 
             <Section id="rewrites" eyebrow="Before / after" title="Your weakest posts, rewritten">
               {a ? <Rewrites rewrites={a.rewrites} posts={posts} /> : !analysisFailed && <AnalysisPlaceholder label="Rewriting your weakest posts…" />}
             </Section>
 
-            <Section id="topics" eyebrow="Topic map" title="Who owns which conversation">
-              {a ? <TopicMap topics={a.topics} posts={posts} competitor={competitor} /> : !analysisFailed && <AnalysisPlaceholder label="Mapping topics…" />}
-            </Section>
-
-            {a && r.categories && (
-              <>
-                <Section id="breakdown" eyebrow="Score breakdown" title="Where your points went">
-                  <CategoryBreakdown categories={r.categories} />
-                </Section>
-                <Section id="quick-wins" eyebrow="14-day quick wins" title="Ship these in the next two weeks">
-                  <QuickWins wins={a.quickWins} />
-                </Section>
-              </>
+            {a && (
+              <Section id="quick-wins" eyebrow="14-day quick wins" title="Ship these in the next two weeks">
+                <QuickWins wins={a.quickWins} />
+              </Section>
             )}
+
+            <details id="data" className="group mt-14 scroll-mt-20 rounded-2xl border border-line bg-panel">
+              <summary className="flex min-h-11 list-none items-center justify-between gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block text-lg font-semibold">
+                    <span className="group-open:hidden">See all the data</span>
+                    <span className="hidden group-open:inline">Hide the data</span>
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">Profiles, reach calculator, views on every post, peer ranking, topic map{r.categories ? ", score breakdown" : ""}</span>
+                </span>
+                <Icon name="chevron" className="h-5 w-5 text-muted transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div className="border-t border-line px-5 pb-8 sm:px-6">
+                <Section id="accounts" eyebrow="The two accounts" title="Profiles">
+                  <ProfileCards target={target} competitor={competitor} measured={m} />
+                </Section>
+                {state7 !== "empty" && (
+                  <Section id="calculator" eyebrow="What if" title="Change your rhythm, see the views">
+                    <RhythmCalculator m={m} />
+                  </Section>
+                )}
+
+                <Section id="chart" eyebrow="Your last 30 days" title="Views on every post">
+                  {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <ViewsChart m={m} />}
+                  {(best || worst) && (
+                    <div className="mt-4 grid gap-3 md:grid-cols-2">
+                      {best && <PostCard post={best} handle={m.target.profile.handle} tag="your best" highlight="best" />}
+                      {worst && worst.id !== best?.id && <PostCard post={worst} handle={m.target.profile.handle} tag="your worst" highlight="worst" />}
+                    </div>
+                  )}
+                </Section>
+
+                <Section id="peers" eyebrow="Peer ranking" title="Where you stand">
+                  <PeerTable m={m} />
+                </Section>
+
+                <Section id="topics" eyebrow="Topic map" title="Who owns which conversation">
+                  {a ? <TopicMap topics={a.topics} posts={posts} competitor={competitor} /> : !analysisFailed && <AnalysisPlaceholder label="Mapping topics…" />}
+                </Section>
+
+                {a && r.categories && (
+                  <Section id="breakdown" eyebrow="Score breakdown" title="Where your points went">
+                    <CategoryBreakdown categories={r.categories} />
+                  </Section>
+                )}
+              </div>
+            </details>
           </>
         )}
 

@@ -58,42 +58,10 @@ export function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
-export interface HeroStat {
-  label: string;
-  value: string;
-  compare: string;
-  tone: "good" | "bad" | "neutral";
-}
-
-type HeroInput = {
-  target: { metrics: { medianViews: number | null; postsPerWeek: number } };
-  competitor: { profile: { handle: string }; metrics: { medianViews: number | null; postsPerWeek: number } };
-  lostReach: LostReach | null;
-  rank: { rank: number; of: number } | null;
-  scopeLabel: string;
+/** One-line description of each measured gap, given the shortfall in percent. */
+export const GAP_COPY: Record<string, (pct: number) => string> = {
+  hooks: (p) => `Your typical post gets ${p}% fewer views than your own best quarter of posts.`,
+  cadence: (p) => `You post ${p}% less often than the peer median.`,
+  replies: (p) => `You reply ${p}% less than the peer median.`,
+  repostCrowding: (p) => `${p}% of your feed is reposts, which earn you no views of your own.`,
 };
-
-const vs = (a: number | null, b: number | null): HeroStat["tone"] => (a == null || b == null ? "neutral" : a >= b ? "good" : "bad");
-
-/** The four numbers at the top of the report: what it costs, then you vs the competitor, then your rank. */
-export function heroStats(m: HeroInput): HeroStat[] {
-  const t = m.target.metrics;
-  const c = m.competitor.metrics;
-  const ch = `@${m.competitor.profile.handle}`;
-  const l = m.lostReach;
-  return [
-    l == null
-      ? { label: "Views missing / month", value: "–", compare: "No benchmark yet", tone: "neutral" }
-      : l.leading
-        ? { label: "Views missing / month", value: "You lead", compare: `~${formatViews(l.targetMedian)} vs ~${formatViews(l.benchmark)} benchmark`, tone: "good" }
-        : { label: "Views missing / month", value: `~${formatViews(l.perMonth)}`, compare: `vs ~${formatViews(l.benchmark)} / post benchmark`, tone: "bad" },
-    {
-      label: "Median views / post",
-      value: t.medianViews == null ? "n/a" : formatViews(t.medianViews),
-      compare: `${ch} ${c.medianViews == null ? "n/a" : formatViews(c.medianViews)}`,
-      tone: vs(t.medianViews, c.medianViews),
-    },
-    { label: "Posts / week", value: t.postsPerWeek.toFixed(1), compare: `${ch} ${c.postsPerWeek.toFixed(1)}`, tone: vs(t.postsPerWeek, c.postsPerWeek) },
-    { label: "Peer rank", value: m.rank ? `#${m.rank.rank} of ${m.rank.of}` : "–", compare: m.scopeLabel, tone: "neutral" },
-  ];
-}

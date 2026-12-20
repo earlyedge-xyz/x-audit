@@ -37,7 +37,7 @@ function Card({ label, handle, section }: { label: string; handle: string; secti
 
 export function ProfileCards({ target, competitor, measured }: { target: string; competitor: string; measured: { target: AccountSection; competitor: AccountSection } | null }) {
   return (
-    <dl className="mt-8 grid gap-3 border-t border-line pt-6 text-sm sm:grid-cols-2">
+    <dl className="grid gap-3 text-sm sm:grid-cols-2">
       <Card label="You" handle={target} section={measured?.target ?? null} />
       <Card label="Competitor" handle={competitor} section={measured?.competitor ?? null} />
     </dl>
