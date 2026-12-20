@@ -1,5 +1,6 @@
 import type { ScrapedPost } from "@/lib/metrics/types";
 import { formatViews, shortDate } from "./copy";
+import { Icon } from "./Icon";
 
 export function PostCard({ post, handle, tag, highlight }: { post: ScrapedPost; handle: string; tag?: string; highlight?: "best" | "worst" }) {
   return (
@@ -9,7 +10,7 @@ export function PostCard({ post, handle, tag, highlight }: { post: ScrapedPost; 
         (highlight === "best" ? "border-accent/60" : highlight === "worst" ? "border-danger/50" : "border-line")
       }
     >
-      <header className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted">
+      <header className="flex items-center justify-between gap-2 font-mono text-xs text-muted">
         <span>
           @{handle} · {shortDate(post.createdAt)}
         </span>
@@ -22,8 +23,14 @@ export function PostCard({ post, handle, tag, highlight }: { post: ScrapedPost; 
         </span>
         <span>{formatViews(post.likes)} likes</span>
         <span>{formatViews(post.replies)} replies</span>
-        <a href={post.url} target="_blank" rel="noopener noreferrer" className="ml-auto text-accent hover:underline">
-          View on X ↗
+        <a
+          href={post.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="-my-2 -mr-2 ml-auto inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-accent hover:underline"
+        >
+          View on X <Icon name="external" />
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </footer>
     </article>

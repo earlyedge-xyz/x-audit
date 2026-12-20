@@ -16,12 +16,14 @@ import { CostSection } from "./CostSection";
 import { sectionState } from "./copy";
 import { ErrorPanel } from "./ErrorPanel";
 import { GapList } from "./GapList";
+import { HeroStats } from "./HeroStats";
 import { PeerTable } from "./PeerTable";
 import { PostCard } from "./PostCard";
 import { postLookup } from "./postLookup";
 import { ProfileCards } from "./ProfileCards";
 import { ProgressLine } from "./ProgressLine";
 import { Rewrites } from "./Rewrites";
+import { SectionNav } from "./SectionNav";
 import { SwitchCompetitor } from "./SwitchCompetitor";
 import { TopicMap } from "./TopicMap";
 import { ViewsChart } from "./ViewsChart";
@@ -109,30 +111,31 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
       <main className="mx-auto w-full max-w-6xl px-5">
         {r.sample && <SampleBanner target={target} competitor={competitor} />}
 
-        <section className="grid-bg mt-4 rounded-3xl border border-line bg-panel p-6 sm:p-10">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <section className="grid-bg mt-4 rounded-3xl border border-line bg-panel p-5 sm:p-10">
+          <div className="flex flex-row items-start justify-between gap-4 md:items-center md:gap-8">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-widest text-muted">X account audit · last 30 days</p>
               <h1 className="mt-3 flex flex-wrap items-baseline gap-x-3 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
                 <a href={`https://x.com/${target}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">@{target}</a>
-                <span className="text-neutral-600">vs</span>
+                <span className="text-neutral-500">vs</span>
                 <a href={`https://x.com/${competitor}`} target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-accent">@{competitor}</a>
               </h1>
               {a ? <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-200">{a.summary}</p> : null}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {m?.rank && (
+                {m?.rank && state7 !== "ready" && (
                   <span className="rounded-full border border-accent/50 px-3 py-1 font-mono text-xs text-accent">
                     #{m.rank.rank} of {m.rank.of} {m.scopeLabel}
                   </span>
                 )}
-                <span className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+                <span className="rounded border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
                   {r.sample ? "Sample data" : "Measured from X"}
                 </span>
               </div>
               <ProgressLine status={state.status} postsFound={m ? m.target.metrics.posts30d : null} />
             </div>
-            {r.overallScore != null && r.grade ? <ScoreRing score={r.overallScore} grade={r.grade} /> : null}
+            {r.overallScore != null && r.grade ? <ScoreRing score={r.overallScore} grade={r.grade} responsive /> : null}
           </div>
+          {m && state7 === "ready" && <HeroStats m={m} />}
           <ProfileCards target={target} competitor={competitor} measured={m} />
         </section>
 
@@ -142,7 +145,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-warn/40 bg-warn/10 p-5 sm:flex-row sm:items-center sm:justify-between" role="alert">
             <p className="text-neutral-100">{state.stageError}</p>
             <div>
-              <button type="button" onClick={retry} disabled={retrying} className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink disabled:opacity-60">
+              <button type="button" onClick={retry} disabled={retrying} className="min-h-11 cursor-pointer rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
                 {retrying ? "Retrying…" : "Retry the analysis"}
               </button>
               {retryError && <p className="mt-1 text-sm text-danger">{retryError}</p>}
@@ -158,6 +161,22 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
 
         {m && (
           <>
+            <SectionNav
+              items={[
+                { id: "cost", label: "Cost" },
+                { id: "chart", label: "Every post" },
+                { id: "peers", label: "Peers" },
+                { id: "gaps", label: "Gaps" },
+                { id: "rewrites", label: "Rewrites" },
+                { id: "topics", label: "Topics" },
+                ...(a && r.categories
+                  ? [
+                      { id: "breakdown", label: "Score" },
+                      { id: "quick-wins", label: "Quick wins" },
+                    ]
+                  : []),
+              ]}
+            />
             <Section id="cost" eyebrow="What it's costing you" title="Reach you're missing">
               {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <CostSection m={m} />}
             </Section>
@@ -172,7 +191,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
               )}
             </Section>
 
-            <Section id="peers" eyebrow="Where you stand" title="Where you stand">
+            <Section id="peers" eyebrow="Peer ranking" title="Where you stand">
               <PeerTable m={m} />
             </Section>
 
@@ -210,14 +229,14 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
             </div>
             <div className="flex gap-3">
               <CopyLinkButton />
-              <Link href="/" className="rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-neutral-500">
+              <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-neutral-500">
                 Run another audit
               </Link>
             </div>
           </div>
         </div>
 
-        <p className="mt-8 text-xs text-neutral-600">
+        <p className="mt-8 text-xs text-neutral-400">
           Numbers are measured from public X posts (original posts only; reposts excluded). Written analysis is AI-generated from those posts.
         </p>
       </main>

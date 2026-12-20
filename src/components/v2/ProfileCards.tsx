@@ -6,7 +6,7 @@ function Card({ label, handle, section }: { label: string; handle: string; secti
   const m = section?.metrics;
   return (
     <div className="rounded-xl border border-line bg-ink/60 p-4">
-      <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{label}</p>
+      <p className="font-mono text-xs uppercase tracking-widest text-muted">{label}</p>
       <div className="mt-2 flex items-center gap-3">
         {p?.avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -24,7 +24,7 @@ function Card({ label, handle, section }: { label: string; handle: string; secti
           </p>
         </div>
       </div>
-      {p?.bio && <p className="mt-2 text-sm text-neutral-400">&ldquo;{p.bio}&rdquo;</p>}
+      {p?.bio && <p className="mt-2 line-clamp-2 text-sm text-neutral-400">&ldquo;{p.bio}&rdquo;</p>}
       {m && (
         <p className="mt-2 font-mono text-xs text-neutral-400">
           {m.postsCapped ? `${m.posts30d}+` : m.posts30d} posts in 30 days · {m.medianViews == null ? "views n/a" : `${formatViews(m.medianViews)} median views`}

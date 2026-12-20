@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/v2/Icon";
 
 export function SiteHeader({ right }: { right?: React.ReactNode }) {
   const cta = process.env.NEXT_PUBLIC_CTA_URL || "https://earlyedge.xyz";
@@ -15,9 +16,9 @@ export function SiteHeader({ right }: { right?: React.ReactNode }) {
           href={cta}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full border border-line px-4 py-2 text-sm text-neutral-200 transition hover:border-neutral-500 sm:inline-block"
+          className="hidden min-h-11 items-center gap-1 rounded-full border border-line px-4 py-2 text-sm text-neutral-200 transition hover:border-neutral-500 sm:inline-flex"
         >
-          earlyedge.xyz ↗
+          earlyedge.xyz <Icon name="external" />
         </a>
       </div>
     </header>

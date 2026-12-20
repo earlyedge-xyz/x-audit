@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { benchmarkLabel, costHeadline, formatViews, sectionState } from "./copy";
+import { benchmarkLabel, costHeadline, formatViews, heroStats, sectionState } from "./copy";
 import type { AuditV2Report } from "@/lib/audit/v2/schema";
 
 describe("formatViews", () => {
@@ -46,4 +46,32 @@ describe("sectionState", () => {
   it("pending without measured data", () => expect(sectionState(r(null))).toBe("pending"));
   it("metrics: empty account", () => expect(sectionState(r({ target: { metrics: { posts30d: 0, medianViews: null } } }))).toBe("empty"));
   it("ready with posts", () => expect(sectionState(r({ target: { metrics: { posts30d: 3, medianViews: 10 } } }))).toBe("ready"));
+});
+
+describe("heroStats", () => {
+  const base = {
+    target: { metrics: { medianViews: 3000, postsPerWeek: 4.9 } },
+    competitor: { profile: { handle: "orca_so" }, metrics: { medianViews: 10800, postsPerWeek: 11.9 } },
+    lostReach: lost,
+    rank: { rank: 9, of: 10 },
+    scopeLabel: "Solana lending & credit projects",
+  };
+  it("leads with views missing, then compares with the competitor", () => {
+    const s = heroStats(base);
+    expect(s.map((x) => x.label)).toEqual(["Views missing / month", "Median views / post", "Posts / week", "Peer rank"]);
+    expect(s[0]).toMatchObject({ value: "~355K", tone: "bad" });
+    expect(s[1]).toMatchObject({ value: "3K", compare: "@orca_so 10.8K", tone: "bad" });
+    expect(s[2]).toMatchObject({ value: "4.9", compare: "@orca_so 11.9", tone: "bad" });
+    expect(s[3]).toMatchObject({ value: "#9 of 10", compare: "Solana lending & credit projects" });
+  });
+  it("says when you lead and when numbers are unknown", () => {
+    const s = heroStats({ ...base, lostReach: { ...lost, perMonth: 0, leading: true }, rank: null, target: { metrics: { medianViews: null, postsPerWeek: 12 } } });
+    expect(s[0]).toMatchObject({ value: "You lead", tone: "good" });
+    expect(s[1]).toMatchObject({ value: "n/a", tone: "neutral" });
+    expect(s[2].tone).toBe("good");
+    expect(s[3].value).toBe("–");
+  });
+  it("has no views-missing figure without a benchmark", () => {
+    expect(heroStats({ ...base, lostReach: null })[0]).toMatchObject({ value: "–", compare: "No benchmark yet", tone: "neutral" });
+  });
 });

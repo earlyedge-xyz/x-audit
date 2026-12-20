@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
 import { benchmarkLabel, formatViews, shortDate } from "./copy";
+import { Icon } from "./Icon";
 
 /** Validated for the dark surface (#121212): lightness band, CVD and contrast checks pass. */
 const COLORS = { you: "#84a91c", them: "#6f9cf5" };
@@ -90,7 +91,7 @@ export function ViewsChart({ m }: { m: MeasuredSection }) {
                 <td className="py-1 pr-3">@{d.handle}</td>
                 <td className="py-1 pr-3">{shortDate(d.date)}</td>
                 <td className="py-1 pr-3 text-right tabular-nums">{formatViews(d.views)}</td>
-                <td className="py-1"><a href={d.url} target="_blank" rel="noopener noreferrer" className="text-accent">post ↗</a></td>
+                <td className="py-1"><a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-accent hover:underline">post <Icon name="external" className="h-3 w-3" /></a></td>
               </tr>
             ))}
           </tbody>
