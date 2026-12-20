@@ -1,6 +1,5 @@
 import "server-only";
 import { AuditError } from "@/lib/audit/errors";
-import { ApifyDataProvider } from "./apify";
 import { GrokXSearchProvider } from "./grok";
 import { MockAuditProvider } from "./mock";
 import type { AuditDataProvider } from "./types";
@@ -14,13 +13,6 @@ export function getAuditProvider(): AuditDataProvider {
   if (isMockMode()) {
     const delay = Number(process.env.MOCK_AUDIT_DELAY_MS ?? 2500);
     return new MockAuditProvider(Number.isFinite(delay) ? delay : 2500);
-  }
-
-  const which = (process.env.AUDIT_PROVIDER ?? "grok").toLowerCase();
-  if (which === "apify") {
-    const token = process.env.APIFY_TOKEN;
-    if (!token) throw new AuditError("CONFIG_ERROR", "The audit engine isn't configured yet.");
-    return new ApifyDataProvider({ token });
   }
 
   const apiKey = process.env.XAI_API_KEY;

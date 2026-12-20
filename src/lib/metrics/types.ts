@@ -32,6 +32,8 @@ export interface AccountData {
   /** Reposts seen in the window (counted only; their views belong to someone else). */
   repostCount: number | null;
   fetchedAt: string;
+  /** false when the replies fetch failed, so reply numbers are unknown rather than zero. */
+  repliesFetched?: boolean;
 }
 
 export interface AccountMetrics {
