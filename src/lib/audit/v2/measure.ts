@@ -18,7 +18,8 @@ export class BudgetExhaustedError extends Error {
 }
 
 const SNAPSHOT_REUSE_MS = 24 * 60 * 60 * 1000;
-export const AUDIT_MAX_CHARGE_USD = 0.25;
+/** Hard cap per actor run; an audit makes two runs (posts, replies). */
+export const AUDIT_MAX_CHARGE_USD = 0.15;
 const WINDOW_MS = 30 * 86_400_000;
 const MAX_TEXT = 600;
 
@@ -54,7 +55,7 @@ async function loadAccounts(handles: string[], repo: AuditRepository, now: Date)
     else missing.push(h);
   }
   if (!missing.length) return out;
-  if (!(await canSpend(repo, "audit", AUDIT_MAX_CHARGE_USD, now))) throw new BudgetExhaustedError();
+  if (!(await canSpend(repo, "audit", AUDIT_MAX_CHARGE_USD * 2, now))) throw new BudgetExhaustedError();
   const fetched = await fetchAccounts(missing, {
     repo,
     purpose: "audit",
@@ -130,7 +131,8 @@ export async function measure(target: string, competitor: string, repo: AuditRep
   const tData = accounts.get(normalizeHandle(target))!;
   const cData = accounts.get(normalizeHandle(competitor))!;
   const classification = await classifyAccount(tData, repo);
-  const { peers, scope } = await selectPeers(repo, classification, [target, competitor]);
+  // Only the target is excluded: a competitor that is itself a curated peer counts in the benchmark.
+  const { peers, scope } = await selectPeers(repo, classification, [target]);
   const measured = assembleMeasured({
     target: toAccountSection(tData, now),
     competitor: toAccountSection(cData, now),

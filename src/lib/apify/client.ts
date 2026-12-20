@@ -3,7 +3,7 @@ import { normalizeHandle } from "@/lib/audit/handles";
 import type { AccountData } from "@/lib/metrics/types";
 import type { ApifyPurpose, AuditRepository } from "@/lib/repositories/types";
 import { estimateCostUsd, monthKey } from "./budget";
-import { findUnavailable, normaliseItems } from "./normalise";
+import { coverage, findUnavailable, normaliseItems } from "./normalise";
 
 export class ApifyUnavailableError extends Error {
   constructor(message: string, opts?: { cause?: unknown }) {
@@ -58,28 +58,29 @@ async function runActor(input: Record<string, unknown>, maxChargeUsd: number): P
   if (!token) throw new ApifyUnavailableError("APIFY_TOKEN is not set");
   const url =
     `https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dataset-items` +
-    `?token=${encodeURIComponent(token)}&maxTotalChargeUsd=${maxChargeUsd}&timeout=${Math.floor(TIMEOUT_MS / 1000) - 5}`;
+    `?maxTotalChargeUsd=${maxChargeUsd}&timeout=${Math.floor(TIMEOUT_MS / 1000) - 5}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let res: Response;
   try {
     res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      // Token in a header, not the URL, so it can't end up in proxy or access logs.
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify(input),
       signal: controller.signal,
       cache: "no-store",
     });
   } catch (err) {
-    throw new ApifyUnavailableError(`Apify request failed: ${(err as Error).message}`, { cause: err });
+    // The run may still have charged up to its cap (e.g. a timeout): count the cap as spent.
+    throw Object.assign(new ApifyUnavailableError(`Apify request failed: ${(err as Error).message}`, { cause: err }), { chargedUsd: maxChargeUsd });
   } finally {
     clearTimeout(timer);
   }
   if (!res.ok) {
     const detail = (await res.text().catch(() => "")).slice(0, 300);
-    const e = new ApifyUnavailableError(`Apify HTTP ${res.status}: ${detail}`);
-    (e as ApifyUnavailableError & { status?: number }).status = res.status;
-    throw e;
+    // 4xx means the run never started (bad input, no credit); 5xx may have charged up to the cap.
+    throw Object.assign(new ApifyUnavailableError(`Apify HTTP ${res.status}: ${detail}`), { status: res.status, chargedUsd: res.status >= 500 ? maxChargeUsd : 0 });
   }
   const data = (await res.json().catch(() => null)) as unknown;
   if (!Array.isArray(data)) throw new ApifyUnavailableError("Apify returned no dataset items");
@@ -105,18 +106,31 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
     o.repo
       .recordApifyUsage({ month: monthKey(o.now), purpose: o.purpose, rows: r.items.length, costUsd: r.costUsd })
       .catch((err) => console.error("[apify] failed to record usage", err));
+  const recordFailure = async (err: unknown) => {
+    const charged = (err as { chargedUsd?: number })?.chargedUsd ?? 0;
+    if (charged > 0) await record({ items: [], costUsd: charged });
+  };
 
   const wantReplies = o.repliesPerAccount > 0;
   const includeReposts = Boolean(o.includeReposts);
-  const [postsRun, repliesRun] = await Promise.all([
-    runActor(buildInput(handles, "posts", o.postsPerAccount, o.now, includeReposts), o.maxChargeUsd),
+  const [postsResult, repliesRun] = await Promise.all([
+    runActor(buildInput(handles, "posts", o.postsPerAccount, o.now, includeReposts), o.maxChargeUsd).catch(async (err) => {
+      await recordFailure(err);
+      return err as Error;
+    }),
     wantReplies
-      ? runActor(buildInput(handles, "replies", o.repliesPerAccount, o.now), o.maxChargeUsd).catch((err) => {
+      ? runActor(buildInput(handles, "replies", o.repliesPerAccount, o.now), o.maxChargeUsd).catch(async (err) => {
+          await recordFailure(err);
           console.warn(`[apify] replies fetch failed, reply numbers will be unknown: ${(err as Error).message}`);
           return null;
         })
       : Promise.resolve(null),
   ]);
+  if (postsResult instanceof Error) {
+    if (repliesRun) await record(repliesRun);
+    throw postsResult;
+  }
+  const postsRun = postsResult;
   await record(postsRun);
   if (repliesRun) await record(repliesRun);
 
@@ -125,6 +139,7 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
   if (unavailable) throw new AccountNotFoundError(handles.find((h) => normalizeHandle(h) === unavailable.handle) ?? unavailable.handle, unavailable.reason);
 
   const grouped = normaliseItems(allItems, handles);
+  const covered = coverage(postsRun.items, handles);
   const fetchedAt = o.now.toISOString();
   const out = new Map<string, AccountData>();
   for (const h of handles) {
@@ -137,6 +152,8 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
       repostCount: includeReposts ? g.repostCount : null,
       fetchedAt,
       repliesFetched: wantReplies ? repliesRun !== null : false,
+      postsCapped: (covered.get(k)?.count ?? 0) >= o.postsPerAccount,
+      postsCoveredFrom: covered.get(k)?.oldest ?? null,
     });
   }
   return out;

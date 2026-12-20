@@ -32,8 +32,12 @@ export interface AccountData {
   /** Reposts seen in the window (counted only; their views belong to someone else). */
   repostCount: number | null;
   fetchedAt: string;
-  /** false when the replies fetch failed, so reply numbers are unknown rather than zero. */
+  /** false when replies weren't fetched (or the fetch failed): reply numbers are unknown, not zero. */
   repliesFetched?: boolean;
+  /** true when the posts fetch hit its per-account cap, so it may not reach back the full 30 days. */
+  postsCapped?: boolean;
+  /** When capped: date of the oldest item fetched (the start of the span actually covered). */
+  postsCoveredFrom?: string | null;
 }
 
 export interface AccountMetrics {
@@ -46,8 +50,11 @@ export interface AccountMetrics {
   worstPostId: string | null;
   medianLikes: number | null;
   engagementPerView: number | null;
-  replies30d: number;
-  repliesPerDay: number;
+  /** null when replies weren't fetched. */
+  replies30d: number | null;
+  repliesPerDay: number | null;
   medianReplyViews: number | null;
   repostShare: number | null;
+  /** true when the fetch cap was hit: posts30d is a lower bound and postsPerWeek uses the span covered. */
+  postsCapped: boolean;
 }

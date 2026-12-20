@@ -65,6 +65,8 @@ describe("startAudit", () => {
     const a = await startAudit(params, repo);
     const b = await startAudit({ ...params, targetHandle: "kamino" }, repo);
     expect(b.id).toBe(a.id);
+    expect(a.inFlight).toBeUndefined();
+    expect(b.inFlight).toBe(true);
     expect(repo.audits.size).toBe(1);
     expect((await repo.getAuditById(a.id))?.status).toBe("fetching");
   });
@@ -158,7 +160,7 @@ describe("runPipeline", () => {
     expect(a.grade).toBe("C+");
   });
 
-  it("measures an account with no recent posts without crashing", async () => {
+  it("an account with no recent posts fails cleanly, with no model-written score", async () => {
     mocks.fetchAccounts.mockImplementation(async (handles: string[]) => {
       const m = accounts(handles);
       m.set("kamino", makeData("Kamino", [], { repliesFetched: true }));
@@ -166,8 +168,34 @@ describe("runPipeline", () => {
     });
     const { id } = await startAudit(params, repo);
     await runPipeline(id, repo);
+    const a = (await repo.getAuditById(id))!;
+    expect(a.status).toBe("failed");
+    expect(a.stageError).toContain("no original posts from @Kamino");
+    expect(mocks.grokJson.mock.calls.some((c) => c[0].schemaName === "analysis")).toBe(false);
+  });
+
+  it("a handle that returns nothing at all is reported as not found", async () => {
+    mocks.fetchAccounts.mockImplementation(async (handles: string[]) => {
+      const m = accounts(handles);
+      m.set("orca_so", { ...makeData("orca_so"), profile: { handle: "orca_so", displayName: null, bio: null, followers: null, avatarUrl: null } });
+      return m;
+    });
+    const { id } = await startAudit(params, repo);
+    await runPipeline(id, repo);
+    const a = (await repo.getAuditById(id))!;
+    expect(a.status).toBe("failed");
+    expect(a.stageError).toContain("couldn't find any posts from @orca_so");
+  });
+
+  it("counts a competitor that is a curated peer in the benchmark", async () => {
+    for (const h of ["orca_so", "peer_a", "peer_b"]) {
+      await repo.upsertTrackedAccount({ handle: h, displayName: h, chain: "solana", category: "lending-credit", curated: true, active: true, source: "seed", addedAt: new Date() });
+      await repo.saveSnapshot(h, "peer-refresh", accounts([h]).get(h)!, (await import("@/lib/metrics/account")).computeAccountMetrics(accounts([h]).get(h)!, new Date()));
+    }
+    const { id } = await startAudit(params, repo);
+    await runPipeline(id, repo);
     const r = (await repo.getAuditById(id))!.report as import("./schema").AuditV2Report;
-    expect(r.measured?.target.metrics.posts30d).toBe(0);
-    expect(r.measured?.lostReach).toBeNull();
+    expect(r.measured?.benchmark.basis).toBe("peers");
+    expect(r.measured?.benchmark.handles).toContain("orca_so");
   });
 });

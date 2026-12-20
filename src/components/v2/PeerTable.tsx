@@ -7,11 +7,12 @@ export function PeerTable({ m }: { m: MeasuredSection }) {
   const rows: Row[] = [
     { handle: m.target.profile.handle, name: m.target.profile.displayName, median: m.target.metrics.medianViews, perWeek: m.target.metrics.postsPerWeek, you: true },
     { handle: m.competitor.profile.handle, name: m.competitor.profile.displayName, median: m.competitor.metrics.medianViews, perWeek: m.competitor.metrics.postsPerWeek, competitor: true },
-    ...m.peers.list.map((p) => ({ handle: p.handle, name: p.displayName, median: p.medianViews, perWeek: p.postsPerWeek })),
+    ...m.peers.list.filter((p) => p.handle.toLowerCase() !== m.competitor.profile.handle.toLowerCase()).map((p) => ({ handle: p.handle, name: p.displayName, median: p.medianViews, perWeek: p.postsPerWeek })),
     ...m.peers.suggested.map((p) => ({ handle: p.handle, name: p.displayName, median: p.medianViews, perWeek: p.postsPerWeek, suggested: true })),
   ].sort((a, b) => (b.median ?? -1) - (a.median ?? -1));
   // Number only the accounts the rank is computed over (you + peers), so it matches the badge.
-  const ranked = (r: Row) => !r.competitor && (!r.suggested || Boolean(m.benchmark.includesSuggested));
+  const competitorIsPeer = m.peers.list.some((p) => p.handle.toLowerCase() === m.competitor.profile.handle.toLowerCase());
+  const ranked = (r: Row) => (!r.competitor || competitorIsPeer) && (!r.suggested || Boolean(m.benchmark.includesSuggested));
   let n = 0;
   const numbers = rows.map((r) => (ranked(r) && r.median != null ? ++n : null));
 

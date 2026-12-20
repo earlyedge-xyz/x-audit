@@ -30,6 +30,19 @@ describe("refreshPeers", () => {
     expect(fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "peer-refresh", postsPerAccount: 30, repliesPerAccount: 0 });
   });
 
+  it("does not deactivate healthy peers when Apify fails mid-way", async () => {
+    const repo = new MemoryRepo();
+    const { ApifyUnavailableError } = await import("@/lib/apify/client");
+    fetchAccounts.mockImplementation(async (handles: string[]) => {
+      if (handles.length > 1) throw new Error("one bad handle in the batch");
+      throw new ApifyUnavailableError("502");
+    });
+    const r = await refreshPeers(repo);
+    expect(r.deactivated).toEqual([]);
+    expect(r.skipped).toBe("apify");
+    expect([...repo.tracked.values()].every((a) => a.active)).toBe(true);
+  });
+
   it("stops when the budget is used up", async () => {
     const repo = new MemoryRepo();
     await repo.recordApifyUsage({ month: new Date().toISOString().slice(0, 7), purpose: "audit", rows: 1, costUsd: 4.9 });

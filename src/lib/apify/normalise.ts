@@ -118,6 +118,20 @@ export function normaliseItems(items: unknown[], handles: string[]): Map<string,
   return out;
 }
 
+/** Per handle: how many items the run returned (all kinds) and the oldest item's date. */
+export function coverage(items: unknown[], handles: string[]): Map<string, { count: number; oldest: string | null }> {
+  const out = new Map(handles.map((h) => [normalizeHandle(h), { count: 0, oldest: null as string | null }]));
+  for (const item of items) {
+    if (!isObj(item)) continue;
+    const c = out.get((usernameOf(item) ?? "").toLowerCase());
+    if (!c) continue;
+    c.count++;
+    const at = toIso(pick(item, "createdAt", "created_at"));
+    if (at && (!c.oldest || at < c.oldest)) c.oldest = at;
+  }
+  return out;
+}
+
 export type Unavailability = { handle: string; reason: "not_found" | "private" | "suspended" };
 
 /** Reads explicit "no such account" style items the actor returns for a target. */

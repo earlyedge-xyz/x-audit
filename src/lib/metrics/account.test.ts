@@ -67,6 +67,21 @@ describe("computeAccountMetrics", () => {
     expect(computeAccountMetrics(data(own, [], null), NOW).repostShare).toBeNull();
   });
 
+  it("leaves reply numbers unknown when replies weren't fetched", () => {
+    const m = computeAccountMetrics({ ...data([post("1", 100, 1)]), repliesFetched: false }, NOW);
+    expect(m.repliesPerDay).toBeNull();
+    expect(m.replies30d).toBeNull();
+    expect(m.medianReplyViews).toBeNull();
+  });
+
+  it("measures rhythm over the span covered when the fetch was capped", () => {
+    const posts = Array.from({ length: 30 }, (_, i) => post(`c${i}`, 100, i * 0.3));
+    const m = computeAccountMetrics({ ...data(posts), postsCapped: true, postsCoveredFrom: daysAgo(10) }, NOW);
+    expect(m.postsCapped).toBe(true);
+    expect(m.posts30d).toBe(30);
+    expect(m.postsPerWeek).toBeCloseTo(21, 5);
+  });
+
   it("engagementPerView over posts with known views", () => {
     const m = computeAccountMetrics(data([post("1", 100, 1), post("2", null, 1)]), NOW);
     expect(m.engagementPerView).toBeCloseTo(13 / 100, 10);

@@ -58,15 +58,24 @@ export async function grokJson(o: {
       cache: "no-store",
     });
   } catch (err) {
+    clearTimeout(timer);
     throw new GrokError(`Grok request failed: ${(err as Error).message}`, { cause: err });
+  }
+  let body: ResponsesOutput;
+  try {
+    // The timeout also covers reading the body, not just the headers.
+    if (!res.ok) {
+      const detail = (await res.text().catch(() => "")).slice(0, 300);
+      throw new GrokError(`Grok HTTP ${res.status}: ${detail}`);
+    }
+    body = (await res.json()) as ResponsesOutput;
+  } catch (err) {
+    if (err instanceof GrokError) throw err;
+    throw new GrokError(`Grok response failed: ${(err as Error).message}`, { cause: err });
   } finally {
     clearTimeout(timer);
   }
-  if (!res.ok) {
-    const detail = (await res.text().catch(() => "")).slice(0, 300);
-    throw new GrokError(`Grok HTTP ${res.status}: ${detail}`);
-  }
-  const text = outputText((await res.json()) as ResponsesOutput)
+  const text = outputText(body)
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/```\s*$/, "");

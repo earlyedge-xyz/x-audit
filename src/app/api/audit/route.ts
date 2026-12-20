@@ -35,8 +35,9 @@ export async function POST(req: NextRequest) {
       competitorHandle: body.competitorHandle as string,
       ipHash: hashIp(ip),
     });
-    if (!result.cached) after(() => runPipeline(result.id));
-    return NextResponse.json(result, { status: 200 });
+    // Only the request that created the row starts the pipeline (no second run on double submits).
+    if (!result.cached && !result.inFlight) after(() => runPipeline(result.id));
+    return NextResponse.json({ id: result.id, cached: result.cached }, { status: 200 });
   } catch (err) {
     if (err instanceof AuditError) return errorResponse(err);
     console.error("[api/audit] unhandled", err);

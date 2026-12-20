@@ -94,11 +94,12 @@ const gap = (type: GapType, s: number): GapSize => ({ type, shortfall: s, severi
 /** The measurable gap types (topics are sized after analysis). */
 export function measuredGapSizes(target: AccountMetrics, peers: PeerMetrics[]): GapSize[] {
   const peerCadence = median(peers.map((p) => p.metrics.postsPerWeek));
-  const peerReplies = median(peers.map((p) => p.metrics.repliesPerDay));
+  // Peers without reply data (e.g. from the weekly refresh) are left out, never counted as 0.
+  const peerReplies = median(peers.map((p) => p.metrics.repliesPerDay).filter((v): v is number => v != null));
   return [
     gap("hooks", shortfall(target.medianViews, target.p75Views)),
     gap("cadence", shortfall(target.postsPerWeek, peerCadence)),
-    gap("replies", shortfall(target.repliesPerDay, peerReplies)),
+    ...(target.repliesPerDay != null && peerReplies != null ? [gap("replies", shortfall(target.repliesPerDay, peerReplies))] : []),
     gap("repostCrowding", Math.max(0, Math.min(1, target.repostShare ?? 0))),
   ];
 }
@@ -110,5 +111,5 @@ function monthlyReach(postsPerWeek: number, repliesPerDay: number, m: AccountMet
 /** What-if projection for the sliders: monthly views at the chosen rhythm, and the change vs today. */
 export function projectReach(m: AccountMetrics, o: { postsPerWeek: number; repliesPerDay: number }): { monthlyViews: number; deltaVsToday: number } {
   const monthlyViews = monthlyReach(o.postsPerWeek, o.repliesPerDay, m);
-  return { monthlyViews, deltaVsToday: monthlyViews - monthlyReach(m.postsPerWeek, m.repliesPerDay, m) };
+  return { monthlyViews, deltaVsToday: monthlyViews - monthlyReach(m.postsPerWeek, m.repliesPerDay ?? 0, m) };
 }

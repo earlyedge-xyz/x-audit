@@ -1,6 +1,6 @@
 import "server-only";
 import { canSpend } from "@/lib/apify/budget";
-import { ApifyUnavailableError, fetchAccounts } from "@/lib/apify/client";
+import { AccountNotFoundError, ApifyUnavailableError, fetchAccounts } from "@/lib/apify/client";
 import { computeAccountMetrics } from "@/lib/metrics/account";
 import type { AuditRepository } from "@/lib/repositories/types";
 import { ensureSeeded } from "./seed";
@@ -58,15 +58,37 @@ export async function refreshPeers(repo: AuditRepository, now = new Date()): Pro
         result.pending = active.length - i;
         break;
       }
-      // One bad handle (e.g. suspended) shouldn't stop the batch: retry one by one.
+      // One unavailable handle shouldn't stop the batch: retry one by one. Only a confirmed
+      // missing/suspended/protected account is deactivated; any other error stops the refresh.
       data = new Map();
+      let stopped = false;
       for (const h of batch) {
+        if (Date.now() - started > TIME_BUDGET_MS || !(await canSpend(repo, "peer-refresh", 0.05, now))) {
+          stopped = true;
+          break;
+        }
         try {
           const one = await fetchAccounts([h], { repo, purpose: "peer-refresh", postsPerAccount: POSTS_PER_PEER, repliesPerAccount: 0, maxChargeUsd: 0.05, now });
           for (const [k, v] of one) data.set(k, v);
-        } catch {
-          result.deactivated.push(h);
+        } catch (e) {
+          if (e instanceof AccountNotFoundError) {
+            result.deactivated.push(h);
+            continue;
+          }
+          console.error(`[refresh] stopping: ${(e as Error).message}`);
+          stopped = true;
+          break;
         }
+      }
+      if (stopped) {
+        for (const [handle, d] of data) {
+          if (!d.posts.length) continue;
+          await repo.saveSnapshot(handle, "peer-refresh", d, computeAccountMetrics(d, now));
+          result.refreshed++;
+        }
+        result.skipped = "apify";
+        result.pending = active.length - i - data.size;
+        break;
       }
     }
     for (const [handle, d] of data) {

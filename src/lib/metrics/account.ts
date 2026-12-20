@@ -40,6 +40,16 @@ export function computeAccountMetrics(data: AccountData, now: Date, windowDays =
     if (!worst || p.views < worst.views) worst = p;
   }
 
+  // When the fetch cap was hit, the posts only reach back to the oldest item fetched: measure
+  // the rhythm over that span instead of pretending it covers the whole window.
+  const capped = Boolean(data.postsCapped);
+  let spanDays = windowDays;
+  if (capped && data.postsCoveredFrom) {
+    const from = Date.parse(data.postsCoveredFrom);
+    if (Number.isFinite(from)) spanDays = Math.min(windowDays, Math.max(1, (now.getTime() - from) / DAY_MS));
+  }
+  const repliesKnown = data.repliesFetched !== false;
+
   const totalViews = views.reduce((a, b) => a + b, 0);
   const totalEngagement = withViews.reduce((a, p) => a + p.likes + p.replies + p.reposts + p.quotes, 0);
   const repostShare =
@@ -47,7 +57,7 @@ export function computeAccountMetrics(data: AccountData, now: Date, windowDays =
 
   return {
     posts30d: own.length,
-    postsPerWeek: (own.length / windowDays) * 7,
+    postsPerWeek: (own.length / spanDays) * 7,
     medianViews: median(views),
     p25Views: percentile(views, 0.25),
     p75Views: percentile(views, 0.75),
@@ -55,9 +65,10 @@ export function computeAccountMetrics(data: AccountData, now: Date, windowDays =
     worstPostId: worst?.id ?? null,
     medianLikes: median(own.map((p) => p.likes)),
     engagementPerView: totalViews > 0 ? totalEngagement / totalViews : null,
-    replies30d: replies.length,
-    repliesPerDay: replies.length / windowDays,
-    medianReplyViews: median(knownViews(replies).map((p) => p.views)),
+    replies30d: repliesKnown ? replies.length : null,
+    repliesPerDay: repliesKnown ? replies.length / windowDays : null,
+    medianReplyViews: repliesKnown ? median(knownViews(replies).map((p) => p.views)) : null,
     repostShare,
+    postsCapped: capped,
   };
 }

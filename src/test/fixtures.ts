@@ -18,6 +18,6 @@ export function makeData(handle: string, posts: ScrapedPost[] = [], over: Partia
 export function makeMetrics(over: Partial<AccountMetrics> = {}): AccountMetrics {
   return {
     posts30d: 10, postsPerWeek: 2.3, medianViews: 1000, p25Views: 500, p75Views: 2000, bestPostId: null, worstPostId: null,
-    medianLikes: 10, engagementPerView: 0.01, replies30d: 0, repliesPerDay: 0, medianReplyViews: null, repostShare: 0, ...over,
+    medianLikes: 10, engagementPerView: 0.01, replies30d: 0, repliesPerDay: 0, medianReplyViews: null, repostShare: 0, postsCapped: false, ...over,
   };
 }

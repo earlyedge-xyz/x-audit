@@ -5,7 +5,7 @@ import type { AccountMetrics } from "./types";
 function m(over: Partial<AccountMetrics> = {}): AccountMetrics {
   return {
     posts30d: 29, postsPerWeek: 7, medianViews: 1000, p25Views: null, p75Views: null, bestPostId: null, worstPostId: null,
-    medianLikes: null, engagementPerView: null, replies30d: 0, repliesPerDay: 0, medianReplyViews: null, repostShare: null, ...over,
+    medianLikes: null, engagementPerView: null, replies30d: 0, repliesPerDay: 0, medianReplyViews: null, repostShare: null, postsCapped: false, ...over,
   };
 }
 const peer = (handle: string, over: Partial<AccountMetrics>): PeerMetrics => ({ handle, displayName: null, curated: true, metrics: m(over) });
@@ -72,6 +72,14 @@ describe("severity and gaps", () => {
     expect(by.repostCrowding).toMatchObject({ shortfall: 0.25, severity: "medium" });
     expect(gaps.find((g) => g.type === "topics")).toBeUndefined();
   });
+  it("skips the replies gap when peers have no reply data (never treats unknown as 0)", () => {
+    const peers = [peer("a", { repliesPerDay: null }), peer("b", { repliesPerDay: null })];
+    const gaps = measuredGapSizes(m({ repliesPerDay: 1 }), peers);
+    expect(gaps.find((g) => g.type === "replies")).toBeUndefined();
+    const mixed = measuredGapSizes(m({ repliesPerDay: 1 }), [...peers, peer("c", { repliesPerDay: 4 })]);
+    expect(mixed.find((g) => g.type === "replies")?.shortfall).toBeCloseTo(0.75, 10);
+  });
+
   it("gives zero shortfall when a side is missing", () => {
     const gaps = measuredGapSizes(m({ medianViews: null, p75Views: null }), []);
     expect(gaps.every((g) => g.shortfall === 0)).toBe(true);

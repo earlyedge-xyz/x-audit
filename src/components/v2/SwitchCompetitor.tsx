@@ -2,13 +2,16 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Turnstile } from "@/components/Turnstile";
 import { validateHandle } from "@/lib/audit/handles";
 
-export function SwitchCompetitor({ target, current }: { target: string; current: string }) {
+export function SwitchCompetitor({ target, current, turnstileSiteKey }: { target: string; current: string; turnstileSiteKey: string | null }) {
   const router = useRouter();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -17,18 +20,21 @@ export function SwitchCompetitor({ target, current }: { target: string; current:
     if (v.handle.toLowerCase() === target.toLowerCase() || v.handle.toLowerCase() === current.toLowerCase()) {
       return setError("Pick a different competitor.");
     }
+    if (turnstileSiteKey && !token) return setError("Please complete the verification check.");
     setBusy(true);
     setError(null);
     try {
       const res = await fetch("/api/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetHandle: target, competitorHandle: v.handle }),
+        body: JSON.stringify({ targetHandle: target, competitorHandle: v.handle, turnstileToken: token }),
       });
       const data = (await res.json().catch(() => null)) as { id?: string; error?: { message: string } } | null;
       if (!res.ok || !data?.id) {
         setError(data?.error?.message ?? "Something went wrong. Please try again.");
         setBusy(false);
+        setToken(null);
+        setTurnstileKey((k) => k + 1);
         return;
       }
       router.push(`/audit/${data.id}`);
@@ -61,6 +67,11 @@ export function SwitchCompetitor({ target, current }: { target: string; current:
           {busy ? "Starting…" : "Switch competitor →"}
         </button>
       </div>
+      {turnstileSiteKey && (
+        <div className="mt-3">
+          <Turnstile key={turnstileKey} siteKey={turnstileSiteKey} onToken={setToken} />
+        </div>
+      )}
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}
     </form>
   );

@@ -37,6 +37,7 @@ describe("fetchAccounts", () => {
     vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
       const body = JSON.parse(String(init.body));
       calls.push({ url, body });
+      expect((init.headers as Record<string, string>).Authorization).toBe("Bearer t");
       const items = body.mode === "profileTweets" ? sample.filter((i) => !i.isReply) : sample.filter((i) => i.isReply);
       return new Response(JSON.stringify(items), { status: 201 });
     });
@@ -45,6 +46,7 @@ describe("fetchAccounts", () => {
     expect(calls).toHaveLength(2);
     expect(calls[0].url).toContain("xquik~x-tweet-scraper/run-sync-get-dataset-items");
     expect(calls[0].url).toContain("maxTotalChargeUsd=0.25");
+    expect(calls[0].url).not.toContain("token=");
     const k = out.get("kaminofinance")!;
     expect(k.posts).toHaveLength(4);
     expect(k.replies).toHaveLength(1);
@@ -64,6 +66,24 @@ describe("fetchAccounts", () => {
     const out = await fetchAccounts(["KaminoFinance"], opts(fakeRepo().repo));
     expect(out.get("kaminofinance")!.repliesFetched).toBe(false);
     expect(out.get("kaminofinance")!.posts.length).toBeGreaterThan(0);
+  });
+
+  it("flags a capped fetch and the span it covers", async () => {
+    process.env.APIFY_TOKEN = "t";
+    vi.stubGlobal("fetch", async () => new Response(JSON.stringify(sample), { status: 201 }));
+    const out = await fetchAccounts(["KaminoFinance", "orca_so"], { ...opts(fakeRepo().repo), postsPerAccount: 4, repliesPerAccount: 0 });
+    expect(out.get("kaminofinance")).toMatchObject({ postsCapped: true, postsCoveredFrom: "2026-12-09T10:00:00.000Z" });
+    expect(out.get("orca_so")!.postsCapped).toBe(true);
+    const roomy = await fetchAccounts(["orca_so"], { ...opts(fakeRepo().repo), postsPerAccount: 100, repliesPerAccount: 0 });
+    expect(roomy.get("orca_so")!.postsCapped).toBe(false);
+  });
+
+  it("records the run's cap as spent when a run fails after starting", async () => {
+    process.env.APIFY_TOKEN = "t";
+    vi.stubGlobal("fetch", async () => new Response("upstream", { status: 502 }));
+    const { repo, usage } = fakeRepo();
+    await expect(fetchAccounts(["a"], { ...opts(repo), repliesPerAccount: 0 })).rejects.toBeInstanceOf(ApifyUnavailableError);
+    expect(usage).toEqual([{ month: "2026-12", purpose: "audit", rows: 0, costUsd: 0.25 }]);
   });
 
   it("maps out-of-credit to ApifyUnavailableError", async () => {

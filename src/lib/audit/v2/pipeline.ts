@@ -27,7 +27,13 @@ export const MESSAGES = {
   stalled: "This audit stopped before it finished. Please run it again.",
   analysisFailed: "We measured both accounts but couldn't finish the written analysis. Retry the analysis below.",
   fetchFailed: "We couldn't read these accounts on X just now. Please try again in a minute.",
+  noPosts: (h: string) =>
+    `We found no original posts from @${h} in the last 30 days, so there's nothing to measure. Check the handle is spelled right and the account is public.`,
+  noAccount: (h: string) => `We couldn't find any posts from @${h} on X. Check the handle is spelled right and the account is public.`,
 };
+
+/** How long a finished analysis waits for peer suggestions before the report is marked complete. */
+const DISCOVERY_WAIT_MS = 45_000;
 
 const providerName = () => (isMockMode() ? "mock-v2" : "v2");
 const mockDelay = () => {
@@ -66,7 +72,7 @@ export async function startAudit(
   p: { targetHandle: string; competitorHandle: string; ipHash: string },
   repo: AuditRepository = getAuditRepository(),
   now = new Date(),
-): Promise<{ id: string; cached: boolean }> {
+): Promise<{ id: string; cached: boolean; inFlight?: boolean }> {
   const { target, competitor } = parseHandles(p.targetHandle, p.competitorHandle);
   const tKey = normalizeHandle(target);
   const cKey = normalizeHandle(competitor);
@@ -81,8 +87,9 @@ export async function startAudit(
   }
   const running = await repo.findInFlightAudit(tKey, cKey, new Date(now.getTime() - STALE_MS), provider);
   if (running && effectiveStatus(running, now) !== "failed") {
+    // Same pair already running (e.g. a double click): reuse it and start nothing new.
     await log(running.id, true, "cached");
-    return { id: running.id, cached: false };
+    return { id: running.id, cached: false, inFlight: true };
   }
 
   const rl = await checkRateLimit(repo, p.ipHash);
@@ -172,7 +179,13 @@ async function discoverPeers(measured: MeasuredSection, repo: AuditRepository, n
   return suggested;
 }
 
-async function runAnalysisPhase(id: string, report: AuditV2Report, save: ReturnType<typeof writer>, deadline: number) {
+async function runAnalysisPhase(
+  id: string,
+  report: AuditV2Report,
+  save: ReturnType<typeof writer>,
+  deadline: number,
+  beforeComplete: Promise<unknown> = Promise.resolve(),
+) {
   const measured = report.measured!;
   await save({ status: "analyzing", report });
   try {
@@ -185,6 +198,8 @@ async function runAnalysisPhase(id: string, report: AuditV2Report, save: ReturnT
     }
     const { categories, overallScore } = scoreCategories(result.analysis.categories as Parameters<typeof scoreCategories>[0]);
     const grade = gradeFor(overallScore);
+    // Let suggested peers land first so the page (which stops polling at "complete") shows them.
+    await Promise.race([beforeComplete, new Promise((r) => setTimeout(r, Math.max(0, Math.min(DISCOVERY_WAIT_MS, deadline - Date.now()))))]);
     report.measured = { ...report.measured!, gapSizes: [...report.measured!.gapSizes.filter((g) => g.type !== "topics"), result.topicsGap] };
     report.analysis = result.analysis;
     report.categories = categories;
@@ -234,6 +249,20 @@ export async function runPipeline(id: string, repo: AuditRepository = getAuditRe
     await save({ status: "failed", stageError: MESSAGES.fetchFailed });
     return;
   }
+
+  // Never let the model write a score for an account we have no posts for (typo, private, silent).
+  const empty = (s: MeasuredSection["target"]) => s.metrics.posts30d === 0;
+  const nothing = (s: MeasuredSection["target"]) => empty(s) && s.profile.followers == null && s.profile.displayName == null;
+  if (empty(report.measured.target)) {
+    const h = report.targetHandle;
+    await save({ status: "failed", stageError: nothing(report.measured.target) ? MESSAGES.noAccount(h) : MESSAGES.noPosts(h) });
+    return;
+  }
+  if (nothing(report.measured.competitor)) {
+    await save({ status: "failed", stageError: MESSAGES.noAccount(report.competitorHandle) });
+    return;
+  }
+
   await save({ status: "measured", report });
 
   const curatedCount = report.measured.peers.list.filter((p) => p.curated).length;
@@ -259,7 +288,8 @@ export async function runPipeline(id: string, repo: AuditRepository = getAuditRe
           .catch((err) => console.warn(`[pipeline ${id}] peer discovery skipped: ${(err as Error).message}`))
       : Promise.resolve();
 
-  await Promise.all([runAnalysisPhase(id, report, save, deadline), discovery]);
+  await runAnalysisPhase(id, report, save, deadline, discovery);
+  await discovery;
 }
 
 /** Marks a failed audit with measured data as analysing again. false if it can't be retried. */

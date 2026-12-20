@@ -38,10 +38,11 @@ export const AccountMetricsSchema = z.object({
   worstPostId: z.string().nullable(),
   medianLikes: z.number().nullable(),
   engagementPerView: z.number().nullable(),
-  replies30d: z.number(),
-  repliesPerDay: z.number(),
+  replies30d: z.number().nullable(),
+  repliesPerDay: z.number().nullable(),
   medianReplyViews: z.number().nullable(),
   repostShare: z.number().nullable(),
+  postsCapped: z.boolean().default(false),
 });
 
 export const AccountSectionSchema = z.object({
@@ -60,7 +61,7 @@ export const PeerSummarySchema = z.object({
   curated: z.boolean(),
   medianViews: z.number().nullable(),
   postsPerWeek: z.number(),
-  repliesPerDay: z.number(),
+  repliesPerDay: z.number().nullable(),
   posts30d: z.number(),
 });
 export type PeerSummary = z.infer<typeof PeerSummarySchema>;

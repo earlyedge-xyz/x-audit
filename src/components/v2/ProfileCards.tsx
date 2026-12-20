@@ -27,8 +27,8 @@ function Card({ label, handle, section }: { label: string; handle: string; secti
       {p?.bio && <p className="mt-2 text-sm text-neutral-400">&ldquo;{p.bio}&rdquo;</p>}
       {m && (
         <p className="mt-2 font-mono text-xs text-neutral-400">
-          {m.posts30d} posts in 30 days · {m.medianViews == null ? "views n/a" : `${formatViews(m.medianViews)} median views`}
-          {section?.repliesFetched ? ` · ${m.repliesPerDay.toFixed(1)} replies/day` : ""}
+          {m.postsCapped ? `${m.posts30d}+` : m.posts30d} posts in 30 days · {m.medianViews == null ? "views n/a" : `${formatViews(m.medianViews)} median views`}
+          {m.repliesPerDay != null ? ` · ${m.repliesPerDay.toFixed(1)} replies/day` : ""}
         </p>
       )}
     </div>

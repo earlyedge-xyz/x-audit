@@ -202,7 +202,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
         )}
 
         <div className="mt-14 grid gap-4 md:grid-cols-2">
-          <SwitchCompetitor target={target} current={competitor} />
+          <SwitchCompetitor target={target} current={competitor} turnstileSiteKey={turnstileSiteKey} />
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-panel p-6">
             <div>
               <p className="font-semibold">Share this audit</p>
