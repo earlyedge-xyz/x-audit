@@ -152,7 +152,7 @@ export function parseAuditJson(text: string): ProviderAudit {
 
 export class GrokXSearchProvider implements AuditDataProvider {
   /** Bump the suffix when report quality rules change: the 24h cache only reuses same-name reports. */
-  readonly name = "grok-x-search-v2";
+  readonly name = "grok-x-search-v3";
   readonly mode = "qualitative" as const;
 
   constructor(
@@ -172,8 +172,6 @@ export class GrokXSearchProvider implements AuditDataProvider {
   async runAudit(input: AuditRequestInput): Promise<ProviderResult> {
     let lastError: unknown;
     let retryReason: RetryReason = null;
-    /** First answer kept when we retry only because it didn't search; used if the retry fails. */
-    let fallback: CallResult | null = null;
     const startedAt = Date.now();
     const remaining = () => TOTAL_BUDGET_MS - (Date.now() - startedAt);
 
@@ -183,9 +181,10 @@ export class GrokXSearchProvider implements AuditDataProvider {
       try {
         const timeoutMs = Math.min(this.opts.timeoutMs ?? TOTAL_BUDGET_MS, remaining() - 3_000);
         const result = await this.callOnce(input, retryReason, timeoutMs);
-        if (result.stats.searchCalls === 0 && attempt === 1 && remaining() >= MIN_RETRY_MS) {
-          console.warn("[grok] no x_search calls on attempt 1; retrying");
-          fallback = result;
+        if (result.stats.searchCalls === 0) {
+          // Never publish a report the model wrote from memory: it gets bios, numbers and posts wrong.
+          lastError = new Error("model did not call x_search");
+          console.warn(`[grok] no x_search calls on attempt ${attempt}`);
           retryReason = "no_search";
           continue;
         }
@@ -197,16 +196,17 @@ export class GrokXSearchProvider implements AuditDataProvider {
           retryReason = "malformed";
           continue;
         }
-        if (fallback && err instanceof AuditError && err.code === "PROVIDER_ERROR") break;
         throw err;
       }
     }
-    // The unsearched answer is still usable: verifyAudit blanks its profile facts and post links.
-    if (fallback) return this.finish(input, fallback);
     console.error("[grok] giving up after retry", lastError);
-    throw new AuditError("PROVIDER_ERROR", "We couldn't build a clean report this time. Please try again in a minute.", {
-      cause: lastError,
-    });
+    throw new AuditError(
+      "PROVIDER_ERROR",
+      retryReason === "no_search"
+        ? "We couldn't read live X data for these accounts just now. Please try again in a minute."
+        : "We couldn't build a clean report this time. Please try again in a minute.",
+      { cause: lastError },
+    );
   }
 
   private finish(input: AuditRequestInput, { audit: raw, sources, stats }: CallResult): ProviderResult {
@@ -225,8 +225,11 @@ export class GrokXSearchProvider implements AuditDataProvider {
     const fromDate = new Date(Date.now() - lookbackDays * 86_400_000).toISOString().slice(0, 10);
     const baseUrl = (this.opts.baseUrl || "https://api.x.ai/v1").replace(/\/$/, "");
 
+    // No strict `text.format`: combined with x_search it made the model answer without searching.
+    // The schema goes in the prompt instead; parseAuditJson validates and we retry once if needed.
     const userPrompt =
       buildUserPrompt(input, lookbackDays) +
+      `\n\nAfter researching, reply with ONLY one JSON object (no prose, no code fences) matching this JSON Schema:\n${JSON.stringify(providerAuditJsonSchema())}` +
       (retryReason === "malformed"
         ? "\n\nIMPORTANT: Your previous answer was not valid JSON for the schema. Return ONLY the JSON object."
         : retryReason === "no_search"
@@ -246,14 +249,6 @@ export class GrokXSearchProvider implements AuditDataProvider {
           from_date: fromDate,
         },
       ],
-      text: {
-        format: {
-          type: "json_schema",
-          name: "x_account_audit",
-          schema: providerAuditJsonSchema(),
-          strict: true,
-        },
-      },
       include: ["no_inline_citations"],
     };
 
@@ -296,6 +291,21 @@ export class GrokXSearchProvider implements AuditDataProvider {
     console.info(
       `[grok] searches=${stats.searchCalls} profiles=${stats.usersFetched} citedPosts=${stats.citedPostIds.size}`,
     );
+    if (stats.searchCalls === 0) {
+      // Shape only (no content): helps diagnose why the model skipped x_search.
+      const d = data as Record<string, unknown>;
+      console.warn(
+        "[grok] no-search response shape",
+        JSON.stringify({
+          model: d.model,
+          keys: Object.keys(d),
+          outputTypes: (data.output ?? []).map((o) => `${o.type}:${o.name ?? ""}`),
+          usage: d.usage,
+          serverSideToolUsage: d.server_side_tool_usage,
+          citations: Array.isArray(data.citations) ? data.citations.length : typeof data.citations,
+        }),
+      );
+    }
     return { audit: parseAuditJson(text), sources, stats };
   }
 }
