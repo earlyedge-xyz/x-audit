@@ -26,7 +26,7 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
   useEffect(() => {
     if (!loading) return;
     setStep(0);
-    const id = setInterval(() => setStep((s) => Math.min(s + 1, 3)), 4500);
+    const id = setInterval(() => setStep((s) => Math.min(s + 1, 3)), 20000);
     return () => clearInterval(id);
   }, [loading]);
 
@@ -108,7 +108,7 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
             );
           })}
         </ol>
-        <p className="mt-6 text-sm text-muted">Live audits usually take 30–90 seconds. Keep this tab open.</p>
+        <p className="mt-6 text-sm text-muted">Live audits usually take 1–3 minutes while we read both accounts on X. Keep this tab open.</p>
       </div>
     );
   }
