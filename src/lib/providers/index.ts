@@ -29,11 +29,14 @@ export function getAuditProvider(): AuditDataProvider {
     throw new AuditError("CONFIG_ERROR", "The audit engine isn't configured yet.");
   }
   const lookback = Number(process.env.AUDIT_LOOKBACK_DAYS ?? 30);
+  const maxTurns = Number(process.env.XAI_MAX_TURNS ?? 8);
   return new GrokXSearchProvider({
     apiKey,
     model: process.env.XAI_MODEL,
     baseUrl: process.env.XAI_BASE_URL,
     lookbackDays: Number.isFinite(lookback) && lookback > 0 ? lookback : 30,
+    reasoningEffort: process.env.XAI_REASONING_EFFORT,
+    maxTurns: Number.isFinite(maxTurns) && maxTurns > 0 ? maxTurns : 8,
   });
 }
 

@@ -162,6 +162,10 @@ export class GrokXSearchProvider implements AuditDataProvider {
       baseUrl?: string;
       lookbackDays?: number;
       timeoutMs?: number;
+      /** grok-4.7 defaults to "high", which with x_search can exceed the 300s function limit. */
+      reasoningEffort?: string;
+      /** Caps tool-calling rounds so research finishes inside the time budget. */
+      maxTurns?: number;
     },
   ) {}
 
@@ -250,6 +254,8 @@ export class GrokXSearchProvider implements AuditDataProvider {
         },
       ],
       include: ["no_inline_citations"],
+      reasoning: { effort: this.opts.reasoningEffort || "low" },
+      max_turns: this.opts.maxTurns ?? 8,
     };
 
     const controller = new AbortController();
@@ -265,6 +271,7 @@ export class GrokXSearchProvider implements AuditDataProvider {
       });
     } catch (err) {
       const aborted = (err as Error).name === "AbortError";
+      console.error(`[grok] request ${aborted ? `timed out after ${timeoutMs}ms` : "failed"}: ${(err as Error).message}`);
       throw new AuditError(
         "PROVIDER_ERROR",
         aborted ? "The audit took too long. Please try again." : "Couldn't reach the audit engine. Please try again.",
