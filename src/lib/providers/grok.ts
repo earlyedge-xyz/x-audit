@@ -24,7 +24,13 @@ type ResponsesApiOutput = {
 };
 
 class MalformedOutputError extends Error {}
+
+/** Whole-audit time budget, kept under the API route's 300s maxDuration. */
+const TOTAL_BUDGET_MS = 285_000;
+/** Don't start a retry with less time than this left. */
+const MIN_RETRY_MS = 90_000;
 type RetryReason = null | "malformed" | "no_search";
+type CallResult = { audit: ProviderAudit; sources: string[]; stats: SearchStats };
 
 export function extractOutputText(data: ResponsesApiOutput): string {
   if (typeof data.output_text === "string" && data.output_text.trim()) return data.output_text;
@@ -166,23 +172,24 @@ export class GrokXSearchProvider implements AuditDataProvider {
   async runAudit(input: AuditRequestInput): Promise<ProviderResult> {
     let lastError: unknown;
     let retryReason: RetryReason = null;
+    /** First answer kept when we retry only because it didn't search; used if the retry fails. */
+    let fallback: CallResult | null = null;
+    const startedAt = Date.now();
+    const remaining = () => TOTAL_BUDGET_MS - (Date.now() - startedAt);
+
     // One retry, on malformed output or when the model answered without searching X.
     for (let attempt = 1; attempt <= 2; attempt++) {
+      if (attempt > 1 && remaining() < MIN_RETRY_MS) break;
       try {
-        const { audit: raw, sources, stats } = await this.callOnce(input, retryReason);
-        if (stats.searchCalls === 0 && attempt === 1) {
+        const timeoutMs = Math.min(this.opts.timeoutMs ?? TOTAL_BUDGET_MS, remaining() - 3_000);
+        const result = await this.callOnce(input, retryReason, timeoutMs);
+        if (result.stats.searchCalls === 0 && attempt === 1 && remaining() >= MIN_RETRY_MS) {
           console.warn("[grok] no x_search calls on attempt 1; retrying");
+          fallback = result;
           retryReason = "no_search";
           continue;
         }
-        const { audit, verification } = verifyAudit(raw, stats);
-        if (audit.target.status !== "active") {
-          throw accountUnavailableError(input.targetHandle, audit.target.status, "targetHandle");
-        }
-        if (audit.competitor.status !== "active") {
-          throw accountUnavailableError(input.competitorHandle, audit.competitor.status, "competitorHandle");
-        }
-        return { audit, exactMetrics: null, sources, model: this.model, verification };
+        return this.finish(input, result);
       } catch (err) {
         lastError = err;
         if (err instanceof MalformedOutputError) {
@@ -190,16 +197,30 @@ export class GrokXSearchProvider implements AuditDataProvider {
           retryReason = "malformed";
           continue;
         }
+        if (fallback && err instanceof AuditError && err.code === "PROVIDER_ERROR") break;
         throw err;
       }
     }
+    // The unsearched answer is still usable: verifyAudit blanks its profile facts and post links.
+    if (fallback) return this.finish(input, fallback);
     console.error("[grok] giving up after retry", lastError);
     throw new AuditError("PROVIDER_ERROR", "We couldn't build a clean report this time. Please try again in a minute.", {
       cause: lastError,
     });
   }
 
-  private async callOnce(input: AuditRequestInput, retryReason: RetryReason) {
+  private finish(input: AuditRequestInput, { audit: raw, sources, stats }: CallResult): ProviderResult {
+    const { audit, verification } = verifyAudit(raw, stats);
+    if (audit.target.status !== "active") {
+      throw accountUnavailableError(input.targetHandle, audit.target.status, "targetHandle");
+    }
+    if (audit.competitor.status !== "active") {
+      throw accountUnavailableError(input.competitorHandle, audit.competitor.status, "competitorHandle");
+    }
+    return { audit, exactMetrics: null, sources, model: this.model, verification };
+  }
+
+  private async callOnce(input: AuditRequestInput, retryReason: RetryReason, timeoutMs: number): Promise<CallResult> {
     const lookbackDays = this.opts.lookbackDays ?? 30;
     const fromDate = new Date(Date.now() - lookbackDays * 86_400_000).toISOString().slice(0, 10);
     const baseUrl = (this.opts.baseUrl || "https://api.x.ai/v1").replace(/\/$/, "");
@@ -237,7 +258,7 @@ export class GrokXSearchProvider implements AuditDataProvider {
     };
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.opts.timeoutMs ?? 150_000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     let res: Response;
     try {
       res = await fetch(`${baseUrl}/responses`, {
