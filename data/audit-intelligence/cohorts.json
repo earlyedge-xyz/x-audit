@@ -5,11 +5,11 @@
       "label": "Real-world assets",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0514,
+        "topQuartileReachRate": 0.0649,
+        "medianEngagementRate": 0.0117,
+        "medianPostsPerWeek": 9.45,
+        "medianRepliesPerDay": 1.08
       },
       "peers": [
         {
@@ -18,10 +18,10 @@
           "chain": "solana",
           "category": "rwa",
           "defillamaId": "parent#parcl",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 210320,
+          "medianViews": 3341,
+          "postsPerWeek": 12.83,
+          "repliesPerDay": 1.6
         },
         {
           "handle": "etherfuse",
@@ -29,22 +29,22 @@
           "chain": "solana",
           "category": "rwa",
           "defillamaId": "6990",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 6362,
+          "medianViews": 556,
+          "postsPerWeek": 4.43,
+          "repliesPerDay": 1.07
         },
         {
-          "handle": "OndoFinance",
+          "handle": "Ondo",
           "displayName": "Ondo",
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#ondo-finance",
           "featured": true,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 381249,
+          "medianViews": 23584.5,
+          "postsPerWeek": 13.53,
+          "repliesPerDay": 3.17
         },
         {
           "handle": "centrifuge",
@@ -52,10 +52,10 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#centrifuge",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 94264,
+          "medianViews": 3616,
+          "postsPerWeek": 19.36,
+          "repliesPerDay": 1.1
         },
         {
           "handle": "Securitize",
@@ -63,10 +63,10 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#securitize",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 89457,
+          "medianViews": 5895.5,
+          "postsPerWeek": 10.73,
+          "repliesPerDay": 2.23
         },
         {
           "handle": "OpenEden_X",
@@ -74,21 +74,21 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#openeden",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 114510,
+          "medianViews": 4899,
+          "postsPerWeek": 2.8,
+          "repliesPerDay": 1.27
         },
         {
-          "handle": "superstatefunds",
+          "handle": "SuperstateInc",
           "displayName": "Superstate",
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#superstate",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 21989,
+          "medianViews": 1320,
+          "postsPerWeek": 8.16,
+          "repliesPerDay": 0.37
         },
         {
           "handle": "goldfinch_fi",
@@ -96,32 +96,32 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "703",
-          "followers": null,
+          "followers": 69956,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
-          "handle": "backed_fi",
+          "handle": "BackedFi",
           "displayName": "Backed",
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": null,
-          "followers": null,
+          "followers": 27343,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
-          "handle": "MatrixdockRWA",
+          "handle": "matrixdock",
           "displayName": "Matrixdock",
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#matrixdock",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 28883,
+          "medianViews": 417,
+          "postsPerWeek": 6.06,
+          "repliesPerDay": 0.77
         },
         {
           "handle": "plumenetwork",
@@ -129,9 +129,19 @@
           "chain": "multichain",
           "category": "rwa",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 824596,
+          "medianViews": 12556,
+          "postsPerWeek": 24.89,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "sunrise",
+          "displayName": "Sunrise",
+          "chain": "solana",
+          "category": "rwa",
+          "followers": 33784,
+          "medianViews": 3128,
+          "postsPerWeek": 28.48,
           "repliesPerDay": null
         }
       ]
@@ -141,24 +151,24 @@
       "label": "Stablecoins",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0632,
+        "topQuartileReachRate": 0.0681,
+        "medianEngagementRate": 0.014,
+        "medianPostsPerWeek": 4.54,
+        "medianRepliesPerDay": 0.13
       },
       "peers": [
         {
-          "handle": "ethena_labs",
+          "handle": "ethena",
           "displayName": "Ethena",
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#ethena",
           "featured": true,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 245908,
+          "medianViews": 25849,
+          "postsPerWeek": 3.03,
+          "repliesPerDay": 0.13
         },
         {
           "handle": "SkyEcosystem",
@@ -166,10 +176,10 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#maker",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 289141,
+          "medianViews": 18270,
+          "postsPerWeek": 1.4,
+          "repliesPerDay": 0.13
         },
         {
           "handle": "fraxfinance",
@@ -177,10 +187,10 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#frax-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 101206,
+          "medianViews": 4387,
+          "postsPerWeek": 7,
+          "repliesPerDay": 0.37
         },
         {
           "handle": "LiquityProtocol",
@@ -188,10 +198,10 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#liquity",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 58882,
+          "medianViews": 2979.5,
+          "postsPerWeek": 6.06,
+          "repliesPerDay": 1.3
         },
         {
           "handle": "usualmoney",
@@ -199,10 +209,10 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#usual",
-          "followers": null,
+          "followers": 104429,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
           "handle": "Resolv_xyz",
@@ -221,10 +231,10 @@
           "chain": "bnb",
           "category": "stablecoin",
           "defillamaId": "parent#lista-dao",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 340777,
+          "medianViews": 9748,
+          "postsPerWeek": 16.56,
+          "repliesPerDay": 0.37
         },
         {
           "handle": "circle",
@@ -232,21 +242,21 @@
           "chain": "multichain",
           "category": "stablecoin",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 302718,
+          "medianViews": 19948,
+          "postsPerWeek": 7.46,
+          "repliesPerDay": 0.1
         },
         {
-          "handle": "Tether_to",
+          "handle": "tether",
           "displayName": "Tether",
           "chain": "multichain",
           "category": "stablecoin",
           "defillamaId": "5009",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 567003,
+          "medianViews": 39882,
+          "postsPerWeek": 3.03,
+          "repliesPerDay": 0
         }
       ]
     },
@@ -255,11 +265,11 @@
       "label": "Solana DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0596,
+        "topQuartileReachRate": 0.0866,
+        "medianEngagementRate": 0.01,
+        "medianPostsPerWeek": 1.17,
+        "medianRepliesPerDay": 0.09
       },
       "peers": [
         {
@@ -268,10 +278,10 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#kamino-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 160302,
+          "medianViews": 12167.5,
+          "postsPerWeek": 10.26,
+          "repliesPerDay": 3.6
         },
         {
           "handle": "marginfi",
@@ -279,10 +289,10 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#marginfi",
-          "followers": null,
+          "followers": 89961,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0.03
         },
         {
           "handle": "save_finance",
@@ -290,21 +300,21 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#save-protocol",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 80404,
+          "medianViews": 1831,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0.03
         },
         {
-          "handle": "LoopscaleLabs",
+          "handle": "Loopscale",
           "displayName": "Loopscale",
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#loopscale",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 36371,
+          "medianViews": 7011.5,
+          "postsPerWeek": 0.93,
+          "repliesPerDay": 0.07
         },
         {
           "handle": "JupiterLend",
@@ -323,10 +333,10 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#jupiter",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 612462,
+          "medianViews": 29268,
+          "postsPerWeek": 8.16,
+          "repliesPerDay": 3.7
         },
         {
           "handle": "orca_so",
@@ -335,21 +345,21 @@
           "category": "dex",
           "defillamaId": "parent#orca",
           "featured": true,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 191955,
+          "medianViews": 6422,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.07
         },
         {
-          "handle": "RaydiumProtocol",
+          "handle": "Raydium",
           "displayName": "Raydium",
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#raydium",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 463084,
+          "medianViews": 15813,
+          "postsPerWeek": 21.69,
+          "repliesPerDay": 2.8
         },
         {
           "handle": "MeteoraAG",
@@ -357,10 +367,10 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#meteora",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 216553,
+          "medianViews": 12816.5,
+          "postsPerWeek": 7,
+          "repliesPerDay": 1.1
         },
         {
           "handle": "PhoenixTrade",
@@ -368,10 +378,10 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#phoenix",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 36735,
+          "medianViews": 2595,
+          "postsPerWeek": 10.73,
+          "repliesPerDay": 0.27
         },
         {
           "handle": "Lifinity_io",
@@ -379,10 +389,10 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#lifinity",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 20396,
+          "medianViews": 1169,
+          "postsPerWeek": 0.23,
+          "repliesPerDay": 0
         },
         {
           "handle": "DriftProtocol",
@@ -401,10 +411,10 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "1804",
-          "followers": null,
+          "followers": 3175,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
           "handle": "FlashTrade_",
@@ -412,10 +422,10 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "4107",
-          "followers": null,
+          "followers": 30515,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
           "handle": "AdrenaProtocol",
@@ -423,21 +433,21 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "5353",
-          "followers": null,
+          "followers": 8410,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
-          "handle": "jito_sol",
+          "handle": "jito",
           "displayName": "Jito",
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#jito",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 102278,
+          "medianViews": 6148,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0.07
         },
         {
           "handle": "MarinadeFinance",
@@ -445,10 +455,10 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#marinade-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 74787,
+          "medianViews": 2260,
+          "postsPerWeek": 3.73,
+          "repliesPerDay": 0.83
         },
         {
           "handle": "sanctumso",
@@ -456,10 +466,10 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#sanctum",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 79611,
+          "medianViews": 4848.5,
+          "postsPerWeek": 3.73,
+          "repliesPerDay": 0.93
         },
         {
           "handle": "solblaze_org",
@@ -467,10 +477,10 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "2931",
-          "followers": null,
+          "followers": 22016,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0.1
         },
         {
           "handle": "solayer_labs",
@@ -478,21 +488,21 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#solayer",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 162522,
+          "medianViews": 6379,
+          "postsPerWeek": 0.47,
+          "repliesPerDay": 0
         },
         {
-          "handle": "exponent_fi",
+          "handle": "ExponentFinance",
           "displayName": "Exponent",
           "chain": "solana",
           "category": "yield",
           "defillamaId": "parent#exponent",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 14272,
+          "medianViews": 3810,
+          "postsPerWeek": 2.57,
+          "repliesPerDay": 1.23
         },
         {
           "handle": "carrot_fi",
@@ -504,6 +514,26 @@
           "medianViews": null,
           "postsPerWeek": null,
           "repliesPerDay": null
+        },
+        {
+          "handle": "Pumpfun",
+          "displayName": "Pump.fun",
+          "chain": "solana",
+          "category": "other",
+          "followers": 757395,
+          "medianViews": 89991,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0.27
+        },
+        {
+          "handle": "guardis_io",
+          "displayName": "Guardis",
+          "chain": "solana",
+          "category": "other",
+          "followers": 3732,
+          "medianViews": 1086,
+          "postsPerWeek": 8.99,
+          "repliesPerDay": null
         }
       ]
     },
@@ -512,11 +542,11 @@
       "label": "Ethereum DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0369,
+        "topQuartileReachRate": 0.0569,
+        "medianEngagementRate": 0.0124,
+        "medianPostsPerWeek": 4.32,
+        "medianRepliesPerDay": 0.33
       },
       "peers": [
         {
@@ -525,9 +555,9 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#aave",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 701683,
+          "medianViews": 24689.5,
+          "postsPerWeek": 8.94,
           "repliesPerDay": null
         },
         {
@@ -542,26 +572,26 @@
           "repliesPerDay": null
         },
         {
-          "handle": "MorphoLabs",
+          "handle": "Morpho",
           "displayName": "Morpho",
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#morpho",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 140134,
+          "medianViews": 7969,
+          "postsPerWeek": 3.73,
+          "repliesPerDay": 0.2
         },
         {
-          "handle": "sparkdotfi",
+          "handle": "sparkfinance",
           "displayName": "Spark",
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#spark",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 64767,
+          "medianViews": 3869,
+          "postsPerWeek": 5.36,
+          "repliesPerDay": 1.13
         },
         {
           "handle": "eulerfinance",
@@ -569,10 +599,10 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#euler",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 69482,
+          "medianViews": 4296,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0.83
         },
         {
           "handle": "maplefinance",
@@ -580,10 +610,10 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#maple-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 62510,
+          "medianViews": 4773.5,
+          "postsPerWeek": 7.46,
+          "repliesPerDay": 0.27
         },
         {
           "handle": "Fluid_Protocol",
@@ -602,10 +632,10 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "1108",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 53757,
+          "medianViews": 1741,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.13
         },
         {
           "handle": "Uniswap",
@@ -613,10 +643,10 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#uniswap",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 1475008,
+          "medianViews": 31042,
+          "postsPerWeek": 4.9,
+          "repliesPerDay": 1.73
         },
         {
           "handle": "CurveFinance",
@@ -624,10 +654,10 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#curve-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 378623,
+          "medianViews": 10372,
+          "postsPerWeek": 3.5,
+          "repliesPerDay": 0.03
         },
         {
           "handle": "Balancer",
@@ -635,10 +665,10 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#balancer",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 150126,
+          "medianViews": 3945,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0
         },
         {
           "handle": "CoWSwap",
@@ -646,10 +676,10 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "2643",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 68648,
+          "medianViews": 2890,
+          "postsPerWeek": 7.7,
+          "repliesPerDay": 1.53
         },
         {
           "handle": "LidoFinance",
@@ -657,21 +687,21 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#lido",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 230716,
+          "medianViews": 8520,
+          "postsPerWeek": 5.83,
+          "repliesPerDay": 1.4
         },
         {
-          "handle": "eigenlayer",
+          "handle": "eigencloud",
           "displayName": "EigenLayer",
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "3107",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 298866,
+          "medianViews": 7557.5,
+          "postsPerWeek": 3.27,
+          "repliesPerDay": 0.2
         },
         {
           "handle": "Rocket_Pool",
@@ -679,10 +709,10 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "900",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 46754,
+          "medianViews": 1777,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0.13
         },
         {
           "handle": "ether_fi",
@@ -690,9 +720,9 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#ether-fi",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 199151,
+          "medianViews": 9888.5,
+          "postsPerWeek": 10.32,
           "repliesPerDay": null
         },
         {
@@ -712,10 +742,10 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "3946",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 72522,
+          "medianViews": 1719.5,
+          "postsPerWeek": 1.87,
+          "repliesPerDay": 1.07
         },
         {
           "handle": "swellnetworkio",
@@ -723,10 +753,10 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#swell",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 664,
+          "medianViews": 602,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.07
         },
         {
           "handle": "puffer_finance",
@@ -734,10 +764,10 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#puffer-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 265042,
+          "medianViews": 4737,
+          "postsPerWeek": 6.53,
+          "repliesPerDay": 0.53
         },
         {
           "handle": "symbioticfi",
@@ -745,10 +775,10 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "4757",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 91617,
+          "medianViews": 2292.5,
+          "postsPerWeek": 7.93,
+          "repliesPerDay": 0.93
         },
         {
           "handle": "pendle_fi",
@@ -757,9 +787,9 @@
           "category": "yield",
           "defillamaId": "parent#pendle",
           "featured": true,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 161169,
+          "medianViews": 7039.5,
+          "postsPerWeek": 14.77,
           "repliesPerDay": null
         },
         {
@@ -768,10 +798,10 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "parent#yearn",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 205790,
+          "medianViews": 4623,
+          "postsPerWeek": 4.9,
+          "repliesPerDay": 1.5
         },
         {
           "handle": "ConvexFinance",
@@ -779,10 +809,10 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "319",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 52515,
+          "medianViews": 4021,
+          "postsPerWeek": 0.47,
+          "repliesPerDay": 0.33
         },
         {
           "handle": "sommfinance",
@@ -790,10 +820,10 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "2139",
-          "followers": null,
+          "followers": 42800,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         }
       ]
     },
@@ -802,11 +832,11 @@
       "label": "Base DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0648,
+        "topQuartileReachRate": 0.0663,
+        "medianEngagementRate": 0.0166,
+        "medianPostsPerWeek": 0.93,
+        "medianRepliesPerDay": 0.07
       },
       "peers": [
         {
@@ -815,20 +845,20 @@
           "chain": "base",
           "category": "lending-credit",
           "defillamaId": "parent#moonwell",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 54155,
+          "medianViews": 3340,
+          "postsPerWeek": 0.93,
+          "repliesPerDay": 0.13
         },
         {
-          "handle": "AerodromeFi",
+          "handle": "aeroxyz",
           "displayName": "Aerodrome",
-          "chain": "base",
+          "chain": "multichain",
           "category": "dex",
           "defillamaId": "parent#aero-protocol",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 136758,
+          "medianViews": 9287,
+          "postsPerWeek": 21.01,
           "repliesPerDay": null
         },
         {
@@ -848,10 +878,10 @@
           "chain": "base",
           "category": "yield",
           "defillamaId": "parent#extra-finance",
-          "followers": null,
+          "followers": 19026,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         }
       ]
     },
@@ -860,11 +890,11 @@
       "label": "Arbitrum DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0301,
+        "topQuartileReachRate": 0.032,
+        "medianEngagementRate": 0.0109,
+        "medianPostsPerWeek": 3.15,
+        "medianRepliesPerDay": 0.55
       },
       "peers": [
         {
@@ -873,10 +903,10 @@
           "chain": "arbitrum",
           "category": "perps",
           "defillamaId": "parent#gmx",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 218510,
+          "medianViews": 5743,
+          "postsPerWeek": 3.03,
+          "repliesPerDay": 0.63
         },
         {
           "handle": "CamelotDEX",
@@ -895,10 +925,10 @@
           "chain": "arbitrum",
           "category": "lending-credit",
           "defillamaId": "2187",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 61667,
+          "medianViews": 2093.5,
+          "postsPerWeek": 3.27,
+          "repliesPerDay": 0.47
         },
         {
           "handle": "JonesDAO_io",
@@ -918,22 +948,22 @@
       "label": "BNB Chain DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0159,
+        "topQuartileReachRate": 0.0627,
+        "medianEngagementRate": 0.0085,
+        "medianPostsPerWeek": 10.26,
+        "medianRepliesPerDay": 1.33
       },
       "peers": [
         {
-          "handle": "PancakeSwap",
+          "handle": "PancakeFi",
           "displayName": "PancakeSwap",
           "chain": "bnb",
           "category": "dex",
           "defillamaId": "parent#pancakeswap",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 2099898,
+          "medianViews": 31056,
+          "postsPerWeek": 24.43,
           "repliesPerDay": null
         },
         {
@@ -942,21 +972,21 @@
           "chain": "bnb",
           "category": "lending-credit",
           "defillamaId": "parent#venus-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 219893,
+          "medianViews": 3503.5,
+          "postsPerWeek": 10.26,
+          "repliesPerDay": 1.67
         },
         {
-          "handle": "AsterDEX",
+          "handle": "Aster_DEX",
           "displayName": "Aster",
           "chain": "bnb",
           "category": "perps",
           "defillamaId": "parent#astherus",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 314464,
+          "medianViews": 34404,
+          "postsPerWeek": 6.3,
+          "repliesPerDay": 1
         }
       ]
     },
@@ -965,11 +995,11 @@
       "label": "Sui DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0375,
+        "topQuartileReachRate": 0.0428,
+        "medianEngagementRate": 0.0165,
+        "medianPostsPerWeek": 3.15,
+        "medianRepliesPerDay": 0.32
       },
       "peers": [
         {
@@ -978,10 +1008,10 @@
           "chain": "sui",
           "category": "dex",
           "defillamaId": "parent#cetus",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 442370,
+          "medianViews": 10397,
+          "postsPerWeek": 2.1,
+          "repliesPerDay": 0.17
         },
         {
           "handle": "navi_protocol",
@@ -989,10 +1019,10 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#navi-protocol",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 123481,
+          "medianViews": 2786,
+          "postsPerWeek": 5.83,
+          "repliesPerDay": 0.67
         },
         {
           "handle": "Scallop_io",
@@ -1000,10 +1030,10 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#scallop",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 124300,
+          "medianViews": 4405,
+          "postsPerWeek": 4.9,
+          "repliesPerDay": 2
         },
         {
           "handle": "suilendprotocol",
@@ -1011,10 +1041,10 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#suilend-protocol",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 117111,
+          "medianViews": 5143.5,
+          "postsPerWeek": 0.93,
+          "repliesPerDay": 0.1
         },
         {
           "handle": "bluefinapp",
@@ -1022,21 +1052,21 @@
           "chain": "sui",
           "category": "perps",
           "defillamaId": "parent#bluefin",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 152076,
+          "medianViews": 17750,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.17
         },
         {
-          "handle": "aftermath_fi",
+          "handle": "AftermathFi",
           "displayName": "Aftermath",
           "chain": "sui",
           "category": "lst-restaking",
           "defillamaId": "parent#aftermath-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 47155,
+          "medianViews": 1868,
+          "postsPerWeek": 4.2,
+          "repliesPerDay": 0.47
         }
       ]
     },
@@ -1045,11 +1075,11 @@
       "label": "Multichain DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.1857,
+        "topQuartileReachRate": 0.6342,
+        "medianEngagementRate": 0.0108,
+        "medianPostsPerWeek": 0.35,
+        "medianRepliesPerDay": 0.09
       },
       "peers": [
         {
@@ -1058,10 +1088,10 @@
           "chain": "multichain",
           "category": "dex",
           "defillamaId": "parent#1inch",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 1302862,
+          "medianViews": 8575,
+          "postsPerWeek": 10.5,
+          "repliesPerDay": 2.53
         },
         {
           "handle": "HyperliquidX",
@@ -1069,10 +1099,10 @@
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#hyperliquid",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 447052,
+          "medianViews": 677575,
+          "postsPerWeek": 0.23,
+          "repliesPerDay": 0
         },
         {
           "handle": "dYdX",
@@ -1080,21 +1110,21 @@
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#dydx",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 6412,
+          "medianViews": 2182.5,
+          "postsPerWeek": 0.47,
+          "repliesPerDay": 0.17
         },
         {
-          "handle": "synthetix_io",
+          "handle": "synthetix",
           "displayName": "Synthetix",
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#synthetix",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 255316,
+          "medianViews": 7911,
+          "postsPerWeek": 0.23,
+          "repliesPerDay": 0
         }
       ]
     },
@@ -1103,11 +1133,11 @@
       "label": "L1s & L2s",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0253,
+        "topQuartileReachRate": 0.0336,
+        "medianEngagementRate": 0.0091,
+        "medianPostsPerWeek": 17.75,
+        "medianRepliesPerDay": 2.13
       },
       "peers": [
         {
@@ -1117,9 +1147,9 @@
           "category": "infra",
           "defillamaId": null,
           "featured": true,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 4212590,
+          "medianViews": 87367,
+          "postsPerWeek": 42.29,
           "repliesPerDay": null
         },
         {
@@ -1128,10 +1158,10 @@
           "chain": "ethereum",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 4533203,
+          "medianViews": 135813,
+          "postsPerWeek": 0.47,
+          "repliesPerDay": 0.4
         },
         {
           "handle": "base",
@@ -1139,9 +1169,9 @@
           "chain": "base",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 1525495,
+          "medianViews": 53135,
+          "postsPerWeek": 21.27,
           "repliesPerDay": null
         },
         {
@@ -1150,9 +1180,9 @@
           "chain": "arbitrum",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 1132078,
+          "medianViews": 20531,
+          "postsPerWeek": 32.53,
           "repliesPerDay": null
         },
         {
@@ -1161,10 +1191,10 @@
           "chain": "bnb",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 3868897,
+          "medianViews": 31153,
+          "postsPerWeek": 14.23,
+          "repliesPerDay": 2.13
         },
         {
           "handle": "SuiNetwork",
@@ -1172,10 +1202,10 @@
           "chain": "sui",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 1068285,
+          "medianViews": 37766,
+          "postsPerWeek": 11.66,
+          "repliesPerDay": 2.47
         }
       ]
     },
@@ -1184,23 +1214,23 @@
       "label": "Infrastructure",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0444,
+        "topQuartileReachRate": 0.1104,
+        "medianEngagementRate": 0.012,
+        "medianPostsPerWeek": 5.13,
+        "medianRepliesPerDay": 0.64
       },
       "peers": [
         {
-          "handle": "heliuslabs",
+          "handle": "Helius",
           "displayName": "Helius",
           "chain": "solana",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 79493,
+          "medianViews": 23432,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.4
         },
         {
           "handle": "jito_labs",
@@ -1208,10 +1238,10 @@
           "chain": "solana",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
+          "followers": 31158,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         },
         {
           "handle": "chainlink",
@@ -1219,10 +1249,10 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 1386165,
+          "medianViews": 45665,
+          "postsPerWeek": 10.73,
+          "repliesPerDay": 2.63
         },
         {
           "handle": "PythNetwork",
@@ -1230,10 +1260,10 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 281386,
+          "medianViews": 12493,
+          "postsPerWeek": 9.56,
+          "repliesPerDay": 3.7
         },
         {
           "handle": "LayerZero_Core",
@@ -1241,10 +1271,10 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 706193,
+          "medianViews": 23494,
+          "postsPerWeek": 10.26,
+          "repliesPerDay": 0.87
         },
         {
           "handle": "wormhole",
@@ -1252,10 +1282,10 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 363366,
+          "medianViews": 40101.5,
+          "postsPerWeek": 0.47,
+          "repliesPerDay": 0.1
         }
       ]
     },
@@ -1264,11 +1294,11 @@
       "label": "Wallets",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0297,
+        "topQuartileReachRate": 0.0333,
+        "medianEngagementRate": 0.0098,
+        "medianPostsPerWeek": 11.53,
+        "medianRepliesPerDay": 1.23
       },
       "peers": [
         {
@@ -1277,9 +1307,9 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 951660,
+          "medianViews": 27613.5,
+          "postsPerWeek": 20.28,
           "repliesPerDay": null
         },
         {
@@ -1288,9 +1318,9 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 262332,
+          "medianViews": 8993,
+          "postsPerWeek": 18.57,
           "repliesPerDay": null
         },
         {
@@ -1299,10 +1329,10 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 325730,
+          "medianViews": 15239.5,
+          "postsPerWeek": 11.66,
+          "repliesPerDay": 1.33
         },
         {
           "handle": "MetaMask",
@@ -1310,10 +1340,10 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 1415128,
+          "medianViews": 25822,
+          "postsPerWeek": 3.03,
+          "repliesPerDay": 1.23
         },
         {
           "handle": "rainbowdotme",
@@ -1321,10 +1351,10 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 111687,
+          "medianViews": 3396.5,
+          "postsPerWeek": 1.4,
+          "repliesPerDay": 0.03
         },
         {
           "handle": "zerion",
@@ -1332,9 +1362,9 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
+          "followers": 314498,
+          "medianViews": 6861,
+          "postsPerWeek": 11.39,
           "repliesPerDay": null
         }
       ]
@@ -1344,11 +1374,11 @@
       "label": "NFT & gaming",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": null,
-        "topQuartileReachRate": null,
-        "medianEngagementRate": null,
-        "medianPostsPerWeek": null,
-        "medianRepliesPerDay": null
+        "medianReachRate": 0.0237,
+        "topQuartileReachRate": 0.0237,
+        "medianEngagementRate": 0.0076,
+        "medianPostsPerWeek": 0.35,
+        "medianRepliesPerDay": 0.01
       },
       "peers": [
         {
@@ -1357,10 +1387,10 @@
           "chain": "solana",
           "category": "nft-gaming",
           "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 768403,
+          "medianViews": 18206,
+          "postsPerWeek": 0.7,
+          "repliesPerDay": 0.03
         },
         {
           "handle": "tensor_hq",
@@ -1368,10 +1398,10 @@
           "chain": "solana",
           "category": "nft-gaming",
           "defillamaId": null,
-          "followers": null,
+          "followers": 144816,
           "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "postsPerWeek": 0,
+          "repliesPerDay": 0
         }
       ]
     }
