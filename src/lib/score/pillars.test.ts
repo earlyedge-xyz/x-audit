@@ -74,8 +74,14 @@ describe("scoreAccount", () => {
 describe("formatRoi", () => {
   it("is 1 when every post is in the best format and lower when the best format is underused", () => {
     expect(formatRoi([{ format: "media", posts: 5, medianViews: 900 }, { format: "text", posts: 0, medianViews: null }])).toBeNull();
-    const r = formatRoi([{ format: "text", posts: 18, medianViews: 1000 }, { format: "thread", posts: 2, medianViews: 5000 }])!;
+    const r = formatRoi([{ format: "text", posts: 17, medianViews: 1000 }, { format: "thread", posts: 3, medianViews: 5000 }])!;
     expect(r.best.format).toBe("thread");
-    expect(r.ratio).toBeCloseTo((18 * 1000 + 2 * 5000) / 20 / 5000);
+    expect(r.ratio).toBeCloseTo((17 * 1000 + 3 * 5000) / 20 / 5000);
+  });
+});
+
+describe("formatRoi sample size", () => {
+  it("ignores a format with fewer than 3 posts", () => {
+    expect(formatRoi([{ format: "text", posts: 2, medianViews: 45000 }, { format: "media", posts: 30, medianViews: 23000 }, { format: "quote", posts: 13, medianViews: 21000 }])?.best.format).toBe("media");
   });
 });

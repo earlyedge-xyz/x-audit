@@ -106,8 +106,11 @@ function engagement({ metrics: m }: Input): PillarScore {
 
 /** Views-weighted use of formats: 1 when every post is in the best-performing format. */
 type ScoredFormat = NonNullable<AccountMetrics["formats"]>[number] & { medianViews: number };
+export const MIN_FORMAT_POSTS = 3;
+
 export function formatRoi(formats: NonNullable<AccountMetrics["formats"]>): { ratio: number; best: ScoredFormat } | null {
-  const scored = formats.filter((f): f is ScoredFormat => f.posts >= 2 && f.medianViews != null);
+  // 3+ posts: a format seen twice is luck, not a pattern.
+  const scored = formats.filter((f): f is ScoredFormat => f.posts >= MIN_FORMAT_POSTS && f.medianViews != null);
   if (scored.length < 2) return null;
   const best = scored.reduce((a, b) => (b.medianViews > a.medianViews ? b : a));
   if (best.medianViews <= 0) return null;

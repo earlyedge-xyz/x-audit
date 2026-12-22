@@ -37,7 +37,7 @@ describe("computeFindings", () => {
       ...base,
       metrics: m({
         repliesPerDay: 2, replyMix: { external: 5, underOwnPosts: 40, ownThreads: 15 },
-        formats: [{ format: "text", posts: 18, medianViews: 4000 }, { format: "thread", posts: 2, medianViews: 15000 }], medianViews: 4500,
+        formats: [{ format: "text", posts: 17, medianViews: 4000 }, { format: "thread", posts: 3, medianViews: 15000 }], medianViews: 4500,
       }),
       followers: 100_000,
     });
