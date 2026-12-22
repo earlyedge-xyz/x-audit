@@ -41,7 +41,7 @@ export function curatedDefiLlamaId(handle: string): { inSeed: boolean; id: strin
 export function pickByHandle(candidates: DefiLlamaProject[], handle: string, displayName: string | null): DefiLlamaProject | null {
   const h = handle.replace(/^@/, "").toLowerCase();
   // A project the peer list already links to another account is never handed out by handle:
-  // DefiLlama's handle for it may be stale (e.g. Kamino is listed as "kamino", not @KaminoFinance).
+  // DefiLlama's handle for it may be stale (e.g. Fluid is listed as "0xfluid"; our list has @Fluid_Protocol).
   const taken = curatedIds();
   const ok = candidates.filter((p) => !taken.has(p.id) && p.twitter === h && p.category && p.tvl >= MIN_TVL_USD && namesAgree(p.name, handle, displayName));
   return ok.sort((a, b) => b.tvl - a.tvl)[0] ?? null;

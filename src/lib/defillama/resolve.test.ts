@@ -5,10 +5,10 @@ import { resolveProject } from "./resolve";
 const p = (id: string, twitter: string | null, name: string, tvl = 5_000_000) => ({ id, parentId: null, name, slug: id, twitter, url: null, llamaCategory: "Lending", category: "lending-credit" as const, chain: "solana" as const, tvl });
 
 describe("resolveProject", () => {
-  it("uses the peer list's checked id even when DefiLlama's handle is stale", async () => {
+  it("uses the peer list's checked id even when DefiLlama's handle differs", async () => {
     const repo = new MemoryRepo();
-    await repo.replaceDefiLlamaProjects([p("parent#kamino-finance", "kamino", "Kamino"), p("decoy", "kaminofinance", "Something Else")], new Date());
-    expect(await resolveProject("KaminoFinance", "Kamino", repo)).toMatchObject({ project: { id: "parent#kamino-finance" }, matchedBy: "peer-list" });
+    await repo.replaceDefiLlamaProjects([p("parent#fluid", "0xfluid", "Fluid"), p("decoy", "fluid_protocol", "Fluid Protocol")], new Date());
+    expect(await resolveProject("Fluid_Protocol", "Fluid", repo)).toMatchObject({ project: { id: "parent#fluid" }, matchedBy: "peer-list" });
   });
   it("returns nothing for peer-list accounts checked as having no DefiLlama project", async () => {
     const repo = new MemoryRepo();

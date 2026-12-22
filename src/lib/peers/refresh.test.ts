@@ -18,7 +18,7 @@ describe("refreshPeers", () => {
       const m = new Map<string, AccountData>();
       for (const h of handles) {
         const k = h.toLowerCase();
-        m.set(k, k === "save_finance" ? { ...makeData(h), profile: { handle: h, displayName: null, bio: null, followers: null, avatarUrl: null }, repostCount: 0 } : makeData(h, [makePost(`${k.length}1`, 100, new Date().toISOString())]));
+        m.set(k, k === "save_finance" ? { ...makeData(h), profile: { handle: h, displayName: null, bio: null, followers: null, avatarUrl: null }, posts: [], repostCount: null } : makeData(h, [makePost(`${k.length}1`, 100, new Date().toISOString())]));
       }
       return m;
     });
@@ -28,6 +28,21 @@ describe("refreshPeers", () => {
     expect(r.refreshed).toBe(r.seeded - 1);
     expect(repo.tracked.get("save_finance")!.active).toBe(false);
     expect(fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "peer-refresh", postsPerAccount: 30, repliesPerAccount: 0 });
+  });
+
+  it("treats a batch where every account came back empty as an Apify failure, not 25 dead accounts", async () => {
+    const repo = new MemoryRepo();
+    fetchAccounts.mockImplementation(async (handles: string[]) => {
+      const m = new Map<string, AccountData>();
+      for (const h of handles) m.set(h.toLowerCase(), { ...makeData(h), profile: { handle: h, displayName: null, bio: null, followers: null, avatarUrl: null }, posts: [], repostCount: null });
+      return m;
+    });
+    const r = await refreshPeers(repo);
+    expect(r.deactivated).toEqual([]);
+    expect(r.refreshed).toBe(0);
+    expect(r.skipped).toBe("apify");
+    expect(repo.snapshots.length).toBe(0);
+    expect([...repo.tracked.values()].every((a) => a.active)).toBe(true);
   });
 
   it("does not deactivate healthy peers when Apify fails mid-way", async () => {

@@ -10,7 +10,8 @@ async function withSnapshots(repo: AuditRepository, accounts: TrackedAccount[], 
   for (const a of accounts) {
     if (exclude.has(a.handle)) continue;
     const snap = await repo.latestSnapshot(a.handle, PEER_SNAPSHOT_MAX_AGE_MS);
-    if (!snap) continue;
+    // A snapshot without posts (an old empty refresh) can't be a benchmark.
+    if (!snap || !snap.metrics.posts30d || snap.metrics.medianViews == null) continue;
     out.push({ handle: snap.data.profile.handle || a.handle, displayName: a.displayName ?? snap.data.profile.displayName, curated: a.curated, metrics: snap.metrics });
   }
   return out;

@@ -24,6 +24,10 @@ export interface RefreshResult {
  * tracked account and save snapshots. Accounts that return nothing at all (missing, renamed
  * or silent for 30 days) are deactivated so they stop counting as peers.
  */
+/** Apify returned nothing for this account: no posts, no reposts and no profile. */
+const isEmpty = (d: { posts: unknown[]; repostCount: number | null; profile: { followers: number | null } }) =>
+  !d.posts.length && !d.repostCount && d.profile.followers == null;
+
 /** `started`: when the cron run began, so work done before this (DefiLlama) counts against the time budget. */
 export async function refreshPeers(repo: AuditRepository, now = new Date(), started = Date.now()): Promise<RefreshResult> {
   const seeded = await ensureSeeded(repo);
@@ -91,11 +95,21 @@ export async function refreshPeers(repo: AuditRepository, now = new Date(), star
         break;
       }
     }
+    // Nothing at all for any account in a multi-account batch means Apify returned nothing, not
+    // that every account vanished: stop and keep everyone active.
+    const returned = [...data.values()].filter((d) => !isEmpty(d));
+    if (batch.length > 1 && data.size > 0 && returned.length === 0) {
+      console.error(`[refresh] Apify returned no posts for a whole batch of ${batch.length}; stopping`);
+      result.skipped = "apify";
+      result.pending = active.length - i;
+      break;
+    }
     for (const [handle, d] of data) {
-      if (!d.posts.length && d.repostCount === 0 && d.profile.followers == null) {
+      if (isEmpty(d)) {
         result.deactivated.push(handle);
         continue;
       }
+      if (!d.posts.length) continue; // known account, just silent this month: keep it, but no empty snapshot
       await repo.saveSnapshot(handle, "peer-refresh", d, computeAccountMetrics(d, now));
       result.refreshed++;
     }

@@ -25,7 +25,7 @@ describe("namesAgree", () => {
 
 describe("curatedDefiLlamaId", () => {
   it("uses the checked id from the peer list, case-insensitively", () => {
-    expect(curatedDefiLlamaId("kaminofinance")).toEqual({ inSeed: true, id: "parent#kamino-finance" });
+    expect(curatedDefiLlamaId("KAMINO")).toEqual({ inSeed: true, id: "parent#kamino-finance" });
   });
   it("says when a seed account has no DefiLlama project, and when the handle isn't in the seed", () => {
     expect(curatedDefiLlamaId("phantom")).toEqual({ inSeed: true, id: null });
@@ -46,8 +46,8 @@ describe("pickByHandle", () => {
     expect(pickByHandle(list, "nobody", "Acme")).toBeNull();
   });
   it("never hands out a project the peer list assigns to another account", () => {
-    // DefiLlama lists Kamino under "kamino"; the peer list links it to @KaminoFinance.
-    const kamino = project({ id: "parent#kamino-finance", parentId: null, name: "Kamino", twitter: "kamino" });
-    expect(pickByHandle([kamino], "kamino", "Kamino")).toBeNull();
+    // DefiLlama lists Fluid under "0xfluid"; the peer list links it to @Fluid_Protocol.
+    const fluid = project({ id: "parent#fluid", parentId: null, name: "Fluid", twitter: "0xfluid" });
+    expect(pickByHandle([fluid], "0xfluid", "Fluid")).toBeNull();
   });
 });
