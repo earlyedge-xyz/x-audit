@@ -26,11 +26,11 @@ export function PillarBars({ you, them, target, competitor }: { you: AccountScor
           return (
             <li key={def.key}>
               <details className="group rounded-xl border border-line bg-ink/40 px-4 py-3">
-                <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 sm:grid-cols-[minmax(0,13rem)_1fr_auto] [&::-webkit-details-marker]:hidden">
+                <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,13rem)_1fr_7.5rem] [&::-webkit-details-marker]:hidden">
                   <span className="truncate text-sm text-neutral-200" title={def.blurb}>
                     {def.label}
                   </span>
-                  <span className="relative h-2.5 rounded-full bg-line" title={`You ${fmt(p.score)} / 20${t ? ` · @${competitor} ${fmt(t.score)} / 20` : ""}`}>
+                  <span className="relative col-span-2 row-start-2 h-2.5 rounded-full bg-line sm:col-span-1 sm:row-start-auto" title={`You ${fmt(p.score)} / 20${t ? ` · @${competitor} ${fmt(t.score)} / 20` : ""}`}>
                     <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.max(2, (p.score / p.max) * 100)}%`, background: YOU_COLOR }} />
                     {t && (
                       <span
@@ -40,7 +40,7 @@ export function PillarBars({ you, them, target, competitor }: { you: AccountScor
                       />
                     )}
                   </span>
-                  <span className="flex items-center gap-2 font-mono text-xs tabular-nums">
+                  <span className="flex items-center justify-end gap-2 font-mono text-xs tabular-nums">
                     <span className="text-white">{fmt(p.score)}</span>
                     {t && <span className="text-muted">vs {fmt(t.score)}</span>}
                     <Icon name="chevron" className="h-3.5 w-3.5 text-muted transition-transform group-open:rotate-180" />
