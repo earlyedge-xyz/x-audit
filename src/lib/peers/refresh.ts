@@ -72,7 +72,11 @@ export async function refreshPeers(repo: AuditRepository, now = new Date(), star
   const seeded = await ensureSeeded(repo);
   const active = await repo.listTrackedAccounts({ active: true, curated: true });
   const due: string[] = [];
-  for (const a of active) if (!(await repo.latestSnapshot(a.handle, PEER_REFRESH_AGE_MS))) due.push(a.handle);
+  for (const a of active) {
+    // Empty snapshots from older cut-off runs don't count as fresh.
+    const snap = await repo.latestSnapshot(a.handle, PEER_REFRESH_AGE_MS);
+    if (!snap?.data.posts.length) due.push(a.handle);
+  }
   const result: RefreshResult = { seeded, refreshed: 0, deactivated: [], skipped: null, pending: 0 };
 
   const save = async (handle: string, d: AccountData) => {

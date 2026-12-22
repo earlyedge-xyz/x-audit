@@ -38,6 +38,17 @@ describe("refreshPeers", () => {
     expect(r.refreshed).toBe(0);
   });
 
+  it("refetches accounts whose recent snapshot is empty (from an older cut-off run)", async () => {
+    const repo = new MemoryRepo();
+    respond(live);
+    await refreshPeers(repo);
+    await repo.saveSnapshot("marginfi", "peer-refresh", empty("marginfi"), {} as never);
+    fetchAccounts.mockClear();
+    const r = await refreshPeers(repo);
+    expect(fetchAccounts.mock.calls.flatMap((c) => c[0])).toEqual(["marginfi"]);
+    expect(r.refreshed).toBe(1);
+  });
+
   it("deactivates an account only when it also comes back empty on its own", async () => {
     const repo = new MemoryRepo();
     // In a batch, save_finance and marginfi come back empty (e.g. the run was cut off);
