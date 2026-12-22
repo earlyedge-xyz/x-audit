@@ -8,6 +8,10 @@ import type { AccountData } from "@/lib/metrics/types";
 import { classifyAccount } from "@/lib/peers/classify";
 import { selectPeers, PEER_SNAPSHOT_MAX_AGE_MS } from "@/lib/peers/group";
 import { scopeLabel } from "@/lib/peers/taxonomy";
+import { clipText } from "@/lib/text";
+import { computeFindings, peerQuartiles } from "@/lib/score/findings";
+import { scoreAccount, type AffiliateCheck } from "@/lib/score/pillars";
+import { checkAffiliates } from "./affiliates";
 import type { AuditRepository } from "@/lib/repositories/types";
 import type { AccountSection, Fundamentals, MeasuredSection, PeerSummary } from "./schema";
 
@@ -36,14 +40,33 @@ export function toPeerSummary(p: PeerMetrics): PeerSummary {
   };
 }
 
+export const clipStored = (t: string) => clipText(t, MAX_TEXT);
+
+/** The best and weakest reply in other accounts' conversations. */
+function replyExamples(data: AccountData, from: number) {
+  const self = data.profile.handle.toLowerCase();
+  const ownIds = new Set(data.posts.map((p) => p.id));
+  const external = data.replies
+    .filter((r) => Date.parse(r.createdAt) >= from && r.views != null && r.inReplyTo !== self && !(r.conversationId && ownIds.has(r.conversationId)))
+    .sort((a, b) => b.views! - a.views!);
+  const picks = external.length > 1 ? [external[0], external[external.length - 1]] : external.slice(0, 1);
+  return picks.map((p) => ({ ...p, text: clipStored(p.text) }));
+}
+
 export function toAccountSection(data: AccountData, now: Date): AccountSection {
   const from = now.getTime() - WINDOW_MS;
   const posts = data.posts
     .filter((p) => Date.parse(p.createdAt) >= from)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 100)
-    .map((p) => ({ ...p, text: p.text.slice(0, MAX_TEXT) }));
-  return { profile: data.profile, metrics: computeAccountMetrics(data, now), posts, repliesFetched: data.repliesFetched !== false };
+    .map((p) => ({ ...p, text: clipStored(p.text) }));
+  return {
+    profile: data.profile,
+    metrics: computeAccountMetrics(data, now),
+    posts,
+    repliesFetched: data.repliesFetched !== false,
+    replyExamples: data.repliesFetched === false ? [] : replyExamples(data, from),
+  };
 }
 
 /** Snapshots ≤ 24 h old are reused, but only full audit fetches (peer refreshes have no replies). */
@@ -84,7 +107,7 @@ async function topPeerPosts(peers: PeerMetrics[], repo: AuditRepository) {
   for (const p of strongest) {
     const snap = await repo.latestSnapshot(p.handle, PEER_SNAPSHOT_MAX_AGE_MS);
     for (const post of (snap?.data.posts ?? []).filter((x) => x.views != null).sort((a, b) => b.views! - a.views!).slice(0, 2)) {
-      posts.push({ ...post, text: post.text.slice(0, MAX_TEXT), handle: p.handle });
+      posts.push({ ...post, text: clipStored(post.text), handle: p.handle });
     }
   }
   return posts.sort((a, b) => (b.views ?? 0) - (a.views ?? 0)).slice(0, 10);
@@ -100,6 +123,7 @@ export function assembleMeasured(o: {
   suggested: PeerMetrics[];
   peerPosts: MeasuredSection["peerPosts"];
   fundamentals?: Fundamentals | null;
+  affiliates?: { target: AffiliateCheck; competitor: AffiliateCheck } | null;
 }): MeasuredSection {
   const curated = o.peers.filter((p) => p.curated);
   let benchmark: MeasuredSection["benchmark"] = computeBenchmark(curated, o.competitor.metrics, o.competitor.profile.handle);
@@ -114,11 +138,15 @@ export function assembleMeasured(o: {
     }
   }
   const gapSizes = measuredGapSizes(o.target.metrics, benchPeers).filter((g) => g.type !== "replies" || o.target.repliesFetched);
+  const label = scopeLabel(o.classification, o.scope);
+  const quartiles = peerQuartiles(benchPeers);
+  const aff = o.affiliates ?? null;
+  const score = (s: AccountSection, a: AffiliateCheck | null) => scoreAccount({ profile: s.profile, metrics: s.metrics, repliesFetched: s.repliesFetched }, a);
   return {
     target: o.target,
     competitor: o.competitor,
     classification: o.classification,
-    scopeLabel: scopeLabel(o.classification, o.scope),
+    scopeLabel: label,
     peers: { scope: o.scope, list: o.peers.map(toPeerSummary), suggested: o.suggested.map(toPeerSummary) },
     peerPosts: o.peerPosts,
     benchmark,
@@ -126,6 +154,18 @@ export function assembleMeasured(o: {
     rank: peerRank(o.target.metrics, benchPeers),
     gapSizes,
     fundamentals: o.fundamentals ?? null,
+    scores: { target: score(o.target, aff?.target ?? null), competitor: score(o.competitor, aff?.competitor ?? null) },
+    affiliates: aff,
+    findings: computeFindings({
+      metrics: o.target.metrics,
+      followers: o.target.profile.followers,
+      repliesFetched: o.target.repliesFetched,
+      affiliates: aff?.target ?? null,
+      quartiles,
+      // A group chosen from DefiLlama's category isn't named here: findings also feed the AI prompt (no credit there).
+      peersLabel: o.classification.source === "defillama" ? "peer" : label,
+    }),
+    peerQuartiles: quartiles,
   };
 }
 
@@ -133,9 +173,12 @@ export async function measure(target: string, competitor: string, repo: AuditRep
   const accounts = await loadAccounts([target, competitor], repo, now);
   const tData = accounts.get(normalizeHandle(target))!;
   const cData = accounts.get(normalizeHandle(competitor))!;
+  // Affiliates are fetched while peers are picked (a separate Apify run, ~30 s).
+  const affiliatesRun = checkAffiliates([tData, cData], repo, now);
   const classification = await classifyAccount(tData, repo);
   // Only the target is excluded: a competitor that is itself a curated peer counts in the benchmark.
   const { peers, scope } = await selectPeers(repo, classification, [target]);
+  const [tAff, cAff] = await affiliatesRun;
   const measured = assembleMeasured({
     target: toAccountSection(tData, now),
     competitor: toAccountSection(cData, now),
@@ -144,6 +187,7 @@ export async function measure(target: string, competitor: string, repo: AuditRep
     peers,
     suggested: [],
     peerPosts: await topPeerPosts(peers, repo),
+    affiliates: { target: tAff, competitor: cAff },
   });
   measured.fundamentals = await fundamentalsFor(measured, repo);
   return { measured, peers };

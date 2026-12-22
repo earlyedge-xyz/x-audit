@@ -12,14 +12,16 @@ import { V1Report, Section } from "@/components/report/V1Report";
 import type { AuditStatus } from "@/lib/repositories/types";
 import type { AuditV2Report } from "@/lib/audit/v2/schema";
 import { AnalysisPlaceholder } from "./AnalysisPlaceholder";
-import { Comparisons } from "./Comparisons";
+import { Comparisons, quietCompetitor } from "./Comparisons";
+import { Affiliates, FormatRoi, ReplyGame } from "./DataSections";
+import { buildCards, FindingsList } from "./FindingsList";
+import { PillarBars } from "./PillarBars";
+import { ScoreGauge } from "./ScoreGauge";
 import { CostBanner, RhythmCalculator } from "./CostSection";
-import { attentionLags, FundamentalsCard, FundamentalsTable, PeerGroupCredit, ReportSources } from "./DefiLlama";
+import { attentionLags, FundamentalsCard, FundamentalsTable, ReportSources } from "./DefiLlama";
 import { sectionState } from "./copy";
 import { ErrorPanel } from "./ErrorPanel";
-import { GapList } from "./GapList";
 import { Icon } from "./Icon";
-import { MeasuredIssues } from "./MeasuredIssues";
 import { PeerTable } from "./PeerTable";
 import { PostCard } from "./PostCard";
 import { postLookup } from "./postLookup";
@@ -130,30 +132,36 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
         {r.sample && <SampleBanner target={target} competitor={competitor} />}
 
         <section className="grid-bg mt-4 rounded-3xl border border-line bg-panel p-5 sm:p-10">
-          <div className="flex flex-row items-start justify-between gap-4 md:items-center md:gap-8">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center md:gap-8">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-widest text-muted">X account audit · last 30 days</p>
               <h1 className="mt-3 flex flex-wrap items-baseline gap-x-3 text-3xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
-                <a href={`https://x.com/${target}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">@{target}</a>
-                <span className="text-neutral-500">vs</span>
+                <a href={`https://x.com/${target}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">@{target}</a>{" "}
+                <span className="text-neutral-500">vs</span>{" "}
                 <a href={`https://x.com/${competitor}`} target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-accent">@{competitor}</a>
               </h1>
               {a ? <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-200">{a.summary}</p> : null}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {m?.rank && (
-                  <span className="rounded-full border border-accent/50 px-3 py-1 font-mono text-xs text-accent">
-                    #{m.rank.rank} of {m.rank.of} {m.scopeLabel}
-                  </span>
-                )}
                 <span className="rounded border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
                   {r.sample ? "Sample data" : "Measured from X"}
                 </span>
-                {m?.rank && <PeerGroupCredit m={m} sample={r.sample} />}
+                {m?.scores && <span className="font-mono text-xs text-muted">5 pillars × 20 pts, follower-normalised</span>}
               </div>
               <ProgressLine status={state.status} postsFound={m ? m.target.metrics.posts30d : null} />
             </div>
-            {r.overallScore != null && r.grade ? <ScoreRing score={r.overallScore} grade={r.grade} responsive /> : null}
+            {m?.scores ? (
+              <div className="shrink-0">
+                <ScoreGauge you={m.scores.target} them={m.scores.competitor} competitor={competitor} />
+              </div>
+            ) : r.overallScore != null && r.grade ? (
+              <ScoreRing score={r.overallScore} grade={r.grade} responsive />
+            ) : null}
           </div>
+          {m?.scores && (
+            <div className="mt-8 border-t border-line pt-6">
+              <PillarBars you={m.scores.target} them={m.scores.competitor} target={target} competitor={competitor} />
+            </div>
+          )}
         </section>
 
         {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} turnstileSiteKey={turnstileSiteKey} />}
@@ -197,19 +205,13 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                   {m.fundamentals && attentionLags(m.fundamentals) && (
                     <FundamentalsCard f={m.fundamentals} target={target} scopeLabel={m.scopeLabel} sample={r.sample} />
                   )}
-                  {a ? (
-                    <GapList gaps={a.gaps} sizes={m.gapSizes} posts={posts} />
-                  ) : (
-                    <>
-                      <MeasuredIssues m={m} />
-                      {!analysisFailed && <AnalysisPlaceholder label="Reading your posts to explain why, with a fix for each…" />}
-                    </>
-                  )}
+                  <FindingsList cards={buildCards(m, a?.gaps ?? null, posts)} />
+                  {!a && !analysisFailed && <AnalysisPlaceholder label="Reading your posts for what the numbers can't show: hooks, topics, rhythm…" />}
                 </div>
               )}
             </Section>
 
-            <Section id="versus" eyebrow={`You vs @${competitor}`} title="The 3 numbers that stand out">
+            <Section id="versus" eyebrow={quietCompetitor(m) ? `You vs the peer top quarter (@${competitor} barely posted)` : `You vs @${competitor}`} title="The 3 numbers that stand out">
               {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <Comparisons m={m} />}
             </Section>
 
@@ -230,7 +232,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                     <span className="group-open:hidden">See all the data</span>
                     <span className="hidden group-open:inline">Hide the data</span>
                   </span>
-                  <span className="mt-1 block text-sm text-muted">Profiles, reach calculator, views on every post, peer ranking{m.fundamentals ? ", TVL vs reach" : ""}, topic map{r.categories ? ", score breakdown" : ""}</span>
+                  <span className="mt-1 block text-sm text-muted">Profiles, reach calculator, reply game, affiliates, format ROI, views on every post, peer ranking{m.fundamentals ? ", TVL vs reach" : ""}, topic map{r.categories ? ", score breakdown" : ""}</span>
                 </span>
                 <Icon name="chevron" className="h-5 w-5 text-muted transition-transform duration-200 group-open:rotate-180" />
               </summary>
@@ -243,6 +245,18 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                     <RhythmCalculator m={m} />
                   </Section>
                 )}
+
+                <Section id="reply-game" eyebrow="Reply game" title="Reply game breakdown">
+                  <ReplyGame m={m} />
+                </Section>
+
+                <Section id="affiliates" eyebrow="Affiliates & ecosystem" title="Affiliated accounts">
+                  <Affiliates m={m} />
+                </Section>
+
+                <Section id="formats" eyebrow="Format ROI & spike dependency" title="Which formats earn views">
+                  {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <FormatRoi m={m} />}
+                </Section>
 
                 <Section id="chart" eyebrow="Your last 30 days" title="Views on every post">
                   {state7 === "empty" ? <p className="text-neutral-400">{NOT_ENOUGH}</p> : <ViewsChart m={m} />}

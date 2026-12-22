@@ -150,6 +150,7 @@ export async function fetchAccounts(handles: string[], o: FetchOptions): Promise
       posts: g.posts,
       replies: g.replies,
       repostCount: includeReposts ? g.repostCount : null,
+      amplified: g.amplified,
       fetchedAt,
       repliesFetched: wantReplies ? repliesRun !== null : false,
       postsCapped: (covered.get(k)?.count ?? 0) >= o.postsPerAccount,

@@ -12,7 +12,7 @@ async function withSnapshots(repo: AuditRepository, accounts: TrackedAccount[], 
     const snap = await repo.latestSnapshot(a.handle, PEER_SNAPSHOT_MAX_AGE_MS);
     // A snapshot without posts (an old empty refresh) can't be a benchmark.
     if (!snap || !snap.metrics.posts30d || snap.metrics.medianViews == null) continue;
-    out.push({ handle: snap.data.profile.handle || a.handle, displayName: a.displayName ?? snap.data.profile.displayName, curated: a.curated, metrics: snap.metrics });
+    out.push({ handle: snap.data.profile.handle || a.handle, displayName: a.displayName ?? snap.data.profile.displayName, curated: a.curated, metrics: snap.metrics, followers: snap.data.profile.followers });
   }
   return out;
 }

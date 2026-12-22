@@ -62,15 +62,24 @@ if (first.body?.id) {
   check("measured lost reach present", r.measured && r.measured.lostReach != null, JSON.stringify(r.measured?.lostReach));
   check("analysis has ≥ 3 gaps", (r.analysis?.gaps?.length ?? 0) >= 3);
   check("overall score present", typeof r.overallScore === "number");
+  check("5-pillar scores for both accounts", r.measured?.scores?.target?.pillars?.length === 5 && r.measured?.scores?.competitor?.pillars?.length === 5);
+  check("score is the measured rubric", r.overallScore === r.measured?.scores?.target?.total, `${r.overallScore} vs ${r.measured?.scores?.target?.total}`);
+  check("measured findings present", (r.measured?.findings?.length ?? 0) >= 1);
+  check("no self-referential 'best quarter' finding", !JSON.stringify(r).includes("best quarter of posts"));
 
   const page = await fetch(`${BASE}/audit/${id}`);
   const html = await page.text();
   check("GET /audit/[id] → 200", page.status === 200, `got ${page.status}`);
   check("report shows handles", html.includes(`@Smoke_${run}`) && html.includes("@OndoFinance"));
   check('report shows "views missing" or "You lead"', html.includes("views missing") || html.includes("You lead"));
-  for (const s of ["Where you stand", "Main issues", "numbers that stand out", "DefiLlama", "Your product is ahead of your posts", "Before", "Book a call", "Sample report", "Copy link", "View on X"]) {
+  for (const s of ["Reach Efficiency", "Affiliates &amp; Ecosystem", "Reply game breakdown", "Affiliated accounts", "Which formats earn views", "Spike dependency", "recommended target", "Where you stand", "Main issues", "numbers that stand out", "DefiLlama", "Your product is ahead of your posts", "Before", "Book a call", "Sample report", "Copy link", "View on X"]) {
     check(`report contains "${s}"`, html.includes(s));
   }
+
+  // A finished report renders complete from the database: no loading placeholders, no duplicate bullet lists.
+  for (const s of ["Reading your posts", "Rewriting your weakest posts", "Mapping topics", "Pulling both accounts"]) check(`reloaded report has no "${s}" placeholder`, !html.includes(s));
+  check("no bullet-list duplicates of findings", !html.includes("• ") && !html.includes("Where you still leave reach on the table"));
+  check('heading reads "@a vs @b" with spaces', /<\/a> <span[^>]*>vs<\/span> <a/.test(html));
 
   const second = await audit(`smoke_${run}`, "ondofinance");
   check("repeat (normalised) → cached, same id", second.status === 200 && second.body?.cached === true && second.body?.id === id, JSON.stringify(second));

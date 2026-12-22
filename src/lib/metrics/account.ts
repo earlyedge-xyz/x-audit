@@ -1,4 +1,5 @@
-import type { AccountData, AccountMetrics, ScrapedPost } from "./types";
+import { passesHook } from "./hooks";
+import { POST_FORMATS, type AccountData, type AccountMetrics, type ScrapedPost } from "./types";
 
 const DAY_MS = 86_400_000;
 
@@ -55,6 +56,18 @@ export function computeAccountMetrics(data: AccountData, now: Date, windowDays =
   const repostShare =
     data.repostCount == null || data.repostCount + own.length === 0 ? null : data.repostCount / (data.repostCount + own.length);
 
+  // Spike dependency: how much of the month's views the two biggest posts carry.
+  const sortedViews = [...views].sort((a, b) => b - a);
+  const spikeShare = views.length >= 4 && totalViews > 0 ? (sortedViews[0] + sortedViews[1]) / totalViews : null;
+  const rates = withViews.filter((p) => p.views > 0);
+  const handle = data.profile.handle.toLowerCase();
+  const ownIds = new Set(data.posts.map((p) => p.id));
+  const formats = POST_FORMATS.map((format) => {
+    const inFormat = own.filter((p) => p.format === format);
+    return { format, posts: inFormat.length, medianViews: median(knownViews(inFormat).map((p) => p.views)) };
+  }).filter((f) => f.posts > 0);
+  const reposts30d = data.repostCount ?? null;
+
   return {
     posts30d: own.length,
     postsPerWeek: (own.length / spanDays) * 7,
@@ -69,6 +82,19 @@ export function computeAccountMetrics(data: AccountData, now: Date, windowDays =
     repliesPerDay: repliesKnown ? replies.length / windowDays : null,
     medianReplyViews: repliesKnown ? median(knownViews(replies).map((p) => p.views)) : null,
     repostShare,
+    reposts30d,
+    spikeShare,
+    medianEngagementRate: median(rates.map((p) => (p.likes + p.replies + p.reposts) / p.views)),
+    repliesPer1kViews: median(rates.map((p) => (p.replies / p.views) * 1000)),
+    hookPassRate: own.length ? own.filter((p) => passesHook(p.text)).length / own.length : null,
+    formats,
+    replyMix: repliesKnown
+      ? {
+          ownThreads: replies.filter((r) => r.inReplyTo === handle).length,
+          underOwnPosts: replies.filter((r) => r.inReplyTo !== handle && r.conversationId != null && ownIds.has(r.conversationId)).length,
+          external: replies.filter((r) => r.inReplyTo !== handle && !(r.conversationId != null && ownIds.has(r.conversationId))).length,
+        }
+      : null,
     postsCapped: capped,
   };
 }

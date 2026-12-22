@@ -3,7 +3,6 @@ import { canSpend } from "@/lib/apify/budget";
 import { AccountNotFoundError, ApifyUnavailableError, fetchAccounts } from "@/lib/apify/client";
 import { AuditError, accountUnavailableError } from "@/lib/audit/errors";
 import { HANDLE_RE, normalizeHandle } from "@/lib/audit/handles";
-import { gradeFor, scoreCategories } from "@/lib/audit/scoring";
 import { buildV1Report, parseHandles } from "@/lib/audit/service";
 import { grokJson } from "@/lib/grok/json";
 import { computeAccountMetrics } from "@/lib/metrics/account";
@@ -174,7 +173,7 @@ async function discoverPeers(measured: MeasuredSection, repo: AuditRepository, n
       addedAt: now,
     });
     await repo.saveSnapshot(key, "peer-discovery", data, metrics);
-    suggested.push({ handle: data.profile.handle, displayName: data.profile.displayName, curated: false, metrics });
+    suggested.push({ handle: data.profile.handle, displayName: data.profile.displayName, curated: false, metrics, followers: data.profile.followers });
   }
   return suggested;
 }
@@ -196,17 +195,16 @@ async function runAnalysisPhase(
     } else {
       result = await analyse(measured, Math.max(30_000, Math.min(150_000, deadline - Date.now())));
     }
-    const { categories, overallScore } = scoreCategories(result.analysis.categories as Parameters<typeof scoreCategories>[0]);
-    const grade = gradeFor(overallScore);
+    const overallScore = report.measured?.scores?.target.total ?? report.overallScore;
+    const grade = report.measured?.scores?.target.tier ?? report.grade;
     // Let suggested peers land first so the page (which stops polling at "complete") shows them.
     await Promise.race([beforeComplete, new Promise((r) => setTimeout(r, Math.max(0, Math.min(DISCOVERY_WAIT_MS, deadline - Date.now()))))]);
     report.measured = { ...report.measured!, gapSizes: [...report.measured!.gapSizes.filter((g) => g.type !== "topics"), result.topicsGap] };
     report.analysis = result.analysis;
-    report.categories = categories;
     report.overallScore = overallScore;
     report.grade = grade;
     report.generatedAt = new Date().toISOString();
-    await save({ status: "complete", report, overallScore, grade, stageError: null });
+    await save({ status: "complete", report, overallScore: overallScore ?? undefined, grade: grade ?? undefined, stageError: null });
   } catch (err) {
     console.error(`[pipeline ${id}] analysis failed`, err);
     await save({ status: "failed", stageError: MESSAGES.analysisFailed, report });
@@ -263,7 +261,10 @@ export async function runPipeline(id: string, repo: AuditRepository = getAuditRe
     return;
   }
 
-  await save({ status: "measured", report });
+  // The 100-point score comes from measured data, so it's shown before the written analysis.
+  report.overallScore = report.measured.scores?.target.total ?? null;
+  report.grade = report.measured.scores?.target.tier ?? null;
+  await save({ status: "measured", report, overallScore: report.overallScore ?? undefined, grade: report.grade ?? undefined });
 
   const curatedCount = report.measured.peers.list.filter((p) => p.curated).length;
   const discovery =
@@ -282,7 +283,11 @@ export async function runPipeline(id: string, repo: AuditRepository = getAuditRe
               suggested,
               peerPosts: m.peerPosts,
               fundamentals: m.fundamentals,
+              affiliates: m.affiliates,
             });
+            // The written analysis may already be in; keep the score the page shows in step.
+            report.overallScore = report.measured.scores?.target.total ?? report.overallScore;
+            report.grade = report.measured.scores?.target.tier ?? report.grade;
             report.measured.gapSizes.push(...topics);
             await save({ report });
           })

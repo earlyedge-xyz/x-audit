@@ -1,6 +1,6 @@
 # EarlyEdge X Audit
 
-A free, ungated lead magnet for [EarlyEdge](https://earlyedge.xyz). A founder enters their X handle and a competitor's, and gets a shareable audit that builds itself live from their own posts: measured views per post, lost reach against the top quarter of similar projects, a peer ranking, a views chart, what-if sliders, gaps with the real posts behind them, before/after rewrites, a topic map, a 0–100 score and 14-day quick wins.
+A free, ungated lead magnet for [EarlyEdge](https://earlyedge.xyz). A founder enters their X handle and a competitor's, and gets a shareable audit that builds itself live from their own posts: measured views per post, lost reach against the top quarter of similar projects, a peer ranking, a views chart, what-if sliders (starting at a recommended target), measured failure modes plus the gaps behind them, a reply-game breakdown, affiliated accounts, format ROI and spike dependency, before/after rewrites, a topic map, a 0–100 score for both accounts and 14-day quick wins.
 
 **Stack:** Next.js 15.5 (App Router) · TypeScript · Tailwind CSS v4 · SQLite via libSQL + Drizzle ORM · zod · Vitest · Apify (`xquik/x-tweet-scraper`) for measured post data · xAI Grok Responses API for analysis.
 
@@ -121,8 +121,20 @@ src/
 
 **Flow:**
 1. `POST /api/audit` validates handles, checks the 24 h cache (complete v2 reports only), returns the id of a matching audit already running (double submits), applies the rate limit (5 uncached per IP per hour), creates the row with `status: fetching` and responds in about a second. The form redirects straight to the report.
-2. In `after()`: Apify pulls 30 days of own posts (max 100) and replies (max 50) for both accounts, reusing audit snapshots under 24 h old. Reposts are counted, never used for reach. Metrics, classification (chain + category), peer group, benchmark, lost reach, rank and gap sizes are computed and saved (`measured`).
-3. Grok receives only those measured posts (no X search) and returns gaps, rewrites, topics, category scores and quick wins. Post ids it cites that weren't in the data are dropped. Score and grade are computed on the server. Status becomes `complete`.
+2. In `after()`: Apify pulls 30 days of own posts (max 100) and replies (max 50) for both accounts, reusing audit snapshots under 24 h old. Reposts are counted, never used for reach. Metrics, classification (chain + category), peer group, benchmark, lost reach, rank and gap sizes are computed and saved (`measured`). In parallel, up to 3 affiliated accounts (X affiliate label, then @handles in the bio) are fetched in one small Apify run to see whether they repost or quote the account. Both accounts are scored out of 100 and measured findings are computed (see Scoring).
+3. Grok receives only those measured posts (no X search), plus the score and findings, and returns the gaps the numbers can't show (hooks, topics, rhythm), rewrites, topics and quick wins. It doesn't score. Post ids it cites that weren't in the data are dropped. The finished report is saved, so reopening it renders straight from the database. Status becomes `complete`.
+
+### Scoring
+
+`src/lib/score/pillars.ts`: 5 pillars of 20 points, every measure follower-normalised. Tiers: 0–39 Weak, 40–59 Developing, 60–74 Competitive, 75–89 Strong, 90–100 Elite.
+
+- **Reach Efficiency:** median views ÷ followers (14) and spike dependency, the share of 30-day views from the top 2 posts (6; full at ≤25%, 0 at ≥65%).
+- **Engagement & Conviction:** (likes + replies + reposts) ÷ views (12) and replies per 1K views (8).
+- **Content & Format Mix:** originals vs reposts (8; penalised past 25% reposts), hook pass rate (6) and format ROI, the best format's median views vs the overall median (6).
+- **Reply Game:** replies per day (8), median reply views vs median post views (6) and the share of replies in other accounts' conversations (6).
+- **Affiliates & Ecosystem:** active affiliates (6), affiliates that reposted or quoted the account (10) and their combined followers vs the account's (4). None found or not checked: 4/20 and the flag "No active affiliate/founder amplification detected".
+
+Findings (`src/lib/score/findings.ts`) are measured failure modes: repost bloat (>25%), spike dependency (>45%), low reach per follower (below the peer median), weak reply discovery and underused winning formats. When the competitor posted fewer than 5 times in 30 days, the 3 headline comparisons use the peer top quarter instead (the competitor's numbers are still shown).
 4. The report page polls `/api/audit/[id]/status` every 2.5 s and fills in sections as they arrive. Rows stuck for 5 minutes show as failed. A failed analysis keeps the measured sections and offers a retry.
 5. If Apify is unavailable or the monthly audit budget is used up, the v1 Grok `x_search` report is produced instead and labelled.
 

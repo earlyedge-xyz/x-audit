@@ -1,11 +1,13 @@
 import { normalizeHandle } from "@/lib/audit/handles";
-import type { PostKind, ScrapedPost, ScrapedProfile } from "@/lib/metrics/types";
+import type { PostFormat, PostKind, ScrapedPost, ScrapedProfile } from "@/lib/metrics/types";
 
 export interface NormalisedAccount {
   profile: ScrapedProfile | null;
   posts: ScrapedPost[];
   replies: ScrapedPost[];
   repostCount: number;
+  /** Reposts and quotes by original author (lower case). */
+  amplified: Record<string, number>;
 }
 
 type Obj = Record<string, unknown>;
@@ -44,6 +46,38 @@ function kindOf(item: Obj): PostKind {
   return "post";
 }
 
+const X_HOST = /^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i;
+
+/** Text / thread / media / quote / link, from the scraper's media, link and quote fields. */
+export function formatOf(item: Obj, kind: PostKind, text: string): PostFormat {
+  if (kind === "quote") return "quote";
+  if (/🧵|\bthread\b|(^|\s)1\/\d*(\s|$)|\(1\/\d+\)/i.test(text)) return "thread";
+  const media = pick(item, "media", "extendedEntities", "extended_entities");
+  const mediaList = Array.isArray(media) ? media : isObj(media) && Array.isArray(media.media) ? media.media : [];
+  const urlLists = ["mediaUrls", "imageUrls", "videoUrls", "gifUrls", "media_urls"].map((k) => item[k]).filter(Array.isArray) as unknown[][];
+  if (mediaList.length || urlLists.some((l) => l.length)) return "media";
+  if (isObj(item.card)) return "link";
+  const entities = isObj(item.entities) ? item.entities : {};
+  const urls = Array.isArray(entities.urls) ? entities.urls : [];
+  const expanded = urls.map((u) => (isObj(u) ? str(pick(u, "expandedUrl", "expanded_url", "url")) : null)).filter((u): u is string => Boolean(u));
+  if (expanded.some((u) => !X_HOST.test(u))) return "link";
+  return "text";
+}
+
+/** The author of the reposted or quoted post (lower case), when the item carries it. */
+function amplifiedAuthor(item: Obj, kind: PostKind): string | null {
+  const inner = kind === "repost" ? pick(item, "retweetedTweet", "retweeted_tweet") : kind === "quote" ? pick(item, "quotedTweet", "quoted_tweet") : undefined;
+  if (isObj(inner)) {
+    const u = usernameOf(inner);
+    if (u) return u.toLowerCase();
+  }
+  if (kind === "repost") {
+    const m = /^RT @(\w{1,15}):/.exec(str(item.text) ?? "");
+    if (m) return m[1].toLowerCase();
+  }
+  return null;
+}
+
 function toPost(item: Obj, kind: PostKind, handle: string): ScrapedPost | null {
   const id = str(pick(item, "id", "tweetId", "id_str"));
   const createdAt = toIso(pick(item, "createdAt", "created_at"));
@@ -51,10 +85,12 @@ function toPost(item: Obj, kind: PostKind, handle: string): ScrapedPost | null {
   const unknown = Array.isArray(item.unknownCounts) ? item.unknownCounts : [];
   const count = (...keys: string[]) => numOrNull(pick(item, ...keys)) ?? 0;
   const url = str(pick(item, "url", "twitterUrl")) ?? `https://x.com/${handle}/status/${id}`;
+  const text = str(pick(item, "text", "fullText", "full_text")) ?? "";
+  const replyTo = str(pick(item, "inReplyToUsername", "in_reply_to_screen_name", "inReplyToScreenName"));
   return {
     id,
     url: url.replace("://twitter.com/", "://x.com/"),
-    text: str(pick(item, "text", "fullText", "full_text")) ?? "",
+    text,
     createdAt,
     kind,
     views: unknown.includes("viewCount") ? null : numOrNull(pick(item, "viewCount", "views", "view_count")),
@@ -63,7 +99,31 @@ function toPost(item: Obj, kind: PostKind, handle: string): ScrapedPost | null {
     reposts: count("retweetCount", "repostCount", "retweet_count"),
     quotes: count("quoteCount", "quote_count"),
     bookmarks: count("bookmarkCount", "bookmark_count"),
+    format: kind === "reply" ? undefined : formatOf(item, kind, text),
+    inReplyTo: kind === "reply" ? (replyTo?.toLowerCase() ?? null) : undefined,
+    conversationId: str(pick(item, "conversationId", "conversation_id", "conversationIdStr")),
   };
+}
+
+/** A handle from an X profile URL inside any nested value (affiliate labels carry the org's link). */
+function handleInLinks(v: unknown, depth = 0): string | null {
+  if (depth > 4) return null;
+  if (typeof v === "string") {
+    const m = /(?:x|twitter)\.com\/(\w{1,15})(?:[/?#]|$)/i.exec(v);
+    return m && !/^(i|home|search|intent)$/i.test(m[1]) ? m[1].toLowerCase() : null;
+  }
+  if (Array.isArray(v)) {
+    for (const x of v) {
+      const h = handleInLinks(x, depth + 1);
+      if (h) return h;
+    }
+  } else if (isObj(v)) {
+    for (const x of Object.values(v)) {
+      const h = handleInLinks(x, depth + 1);
+      if (h) return h;
+    }
+  }
+  return null;
 }
 
 function toProfile(item: Obj, handle: string): ScrapedProfile {
@@ -74,6 +134,12 @@ function toProfile(item: Obj, handle: string): ScrapedProfile {
     bio: str(pick(a, "description", "bio")) ?? str(item.authorDescription),
     followers: numOrNull(pick(a, "followers", "followersCount", "followers_count")) ?? numOrNull(item.authorFollowers),
     avatarUrl: str(pick(a, "profilePicture", "profileImageUrl", "profile_image_url_https")) ?? str(item.authorProfilePicture),
+    affiliateOf:
+      str(pick(a, "affiliateUsername"))?.replace(/^@/, "").toLowerCase() ??
+      str(item.authorAffiliateUsername)?.replace(/^@/, "").toLowerCase() ??
+      handleInLinks(pick(a, "affiliatesHighlightedLabel") ?? item.authorAffiliatesHighlightedLabel) ??
+      null,
+    affiliatesCount: numOrNull(pick(a, "businessAccountAffiliatesCount")) ?? numOrNull(item.authorBusinessAccountAffiliatesCount),
   };
 }
 
@@ -86,6 +152,8 @@ function richer(a: ScrapedProfile | null, b: ScrapedProfile): ScrapedProfile {
     bio: a.bio ?? b.bio,
     followers: a.followers ?? b.followers,
     avatarUrl: a.avatarUrl ?? b.avatarUrl,
+    affiliateOf: a.affiliateOf ?? b.affiliateOf ?? null,
+    affiliatesCount: a.affiliatesCount ?? b.affiliatesCount ?? null,
   };
 }
 
@@ -95,7 +163,7 @@ function richer(a: ScrapedProfile | null, b: ScrapedProfile): ScrapedProfile {
  */
 export function normaliseItems(items: unknown[], handles: string[]): Map<string, NormalisedAccount> {
   const out = new Map<string, NormalisedAccount>();
-  for (const h of handles) out.set(normalizeHandle(h), { profile: null, posts: [], replies: [], repostCount: 0 });
+  for (const h of handles) out.set(normalizeHandle(h), { profile: null, posts: [], replies: [], repostCount: 0, amplified: {} });
   const seen = new Set<string>();
 
   for (const item of items) {
@@ -106,6 +174,8 @@ export function normaliseItems(items: unknown[], handles: string[]): Map<string,
     if (!acc) continue;
     acc.profile = richer(acc.profile, toProfile(item, username));
     const kind = kindOf(item);
+    const amp = kind === "repost" || kind === "quote" ? amplifiedAuthor(item, kind) : null;
+    if (amp && amp !== username.toLowerCase()) acc.amplified[amp] = (acc.amplified[amp] ?? 0) + 1;
     if (kind === "repost") {
       acc.repostCount++;
       continue;
@@ -114,6 +184,11 @@ export function normaliseItems(items: unknown[], handles: string[]): Map<string,
     if (!post || seen.has(post.id)) continue;
     seen.add(post.id);
     (kind === "reply" ? acc.replies : acc.posts).push(post);
+  }
+  // A post the account continued with its own replies is a thread.
+  for (const [handle, acc] of out) {
+    const continued = new Set(acc.replies.filter((r) => r.inReplyTo === handle && r.conversationId).map((r) => r.conversationId));
+    for (const p of acc.posts) if (p.format && p.format !== "quote" && continued.has(p.id)) p.format = "thread";
   }
   return out;
 }

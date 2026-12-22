@@ -104,9 +104,11 @@ describe("runPipeline", () => {
     expect(r.measured?.target.profile.handle).toBe("Kamino");
     expect(r.measured?.lostReach).not.toBeNull();
     expect(r.analysis?.gaps.map((g) => g.type)).toEqual(["observation"]);
-    expect(r.overallScore).toBe(70);
-    expect(r.grade).toBe("C+");
-    expect(a.overallScore).toBe(70);
+    // The score is the measured 100-point rubric, not the model's.
+    expect(r.overallScore).toBe(r.measured!.scores!.target.total);
+    expect(r.grade).toBe(r.measured!.scores!.target.tier);
+    expect(a.overallScore).toBe(r.overallScore);
+    expect(r.measured!.scores!.target.pillars).toHaveLength(5);
     expect(mocks.fetchAccounts).toHaveBeenCalledTimes(1);
     expect(mocks.fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "audit", postsPerAccount: 150, repliesPerAccount: 50, includeReposts: true });
     expect(repo.snapshots.map((s) => s.handle).sort()).toEqual(["kamino", "orca_so"]);
@@ -157,7 +159,7 @@ describe("runPipeline", () => {
     await retryAnalysis(id, repo);
     a = (await repo.getAuditById(id))!;
     expect(a.status).toBe("complete");
-    expect(a.grade).toBe("C+");
+    expect(a.grade).toBe((a.report as import("./schema").AuditV2Report).measured!.scores!.target.tier);
   });
 
   it("an account with no recent posts fails cleanly, with no model-written score", async () => {

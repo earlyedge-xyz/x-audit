@@ -1,4 +1,5 @@
 import type { ScrapedPost } from "@/lib/metrics/types";
+import { clipText } from "@/lib/text";
 import { formatViews, shortDate } from "./copy";
 import { Icon } from "./Icon";
 
@@ -16,7 +17,8 @@ export function PostCard({ post, handle, tag, highlight }: { post: ScrapedPost; 
         </span>
         {tag && <span className="rounded border border-line px-1.5 py-0.5 uppercase tracking-wider">{tag}</span>}
       </header>
-      <p className="mt-2 line-clamp-5 flex-1 whitespace-pre-line leading-relaxed text-neutral-200 [overflow-wrap:anywhere]">{post.text || "(no text)"}</p>
+      {/* Clipped at a word boundary (older reports stored text cut mid-word). */}
+      <p className="mt-2 line-clamp-6 flex-1 whitespace-pre-line leading-relaxed text-neutral-200 [overflow-wrap:anywhere]">{post.text ? clipText(post.text, 280) : "(no text)"}</p>
       <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
         <span>
           <span className="font-semibold text-white">{post.views == null ? "n/a" : formatViews(post.views)}</span> views
