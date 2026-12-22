@@ -5,11 +5,10 @@ import { useState } from "react";
 import { validateHandle } from "@/lib/audit/handles";
 import { Turnstile } from "./Turnstile";
 
-const SUGGESTIONS = ["orca_so", "OndoFinance", "pendle_fi", "ethena_labs", "solana"];
 
 type FieldErrors = { targetHandle?: string; competitorHandle?: string };
 
-export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | null }) {
+export function AuditForm({ turnstileSiteKey, suggestions }: { turnstileSiteKey: string | null; suggestions: string[] }) {
   const router = useRouter();
   const [target, setTarget] = useState("");
   const [competitor, setCompetitor] = useState("");
@@ -139,7 +138,7 @@ export function AuditForm({ turnstileSiteKey }: { turnstileSiteKey: string | nul
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2" aria-label="Competitor suggestions">
-            {SUGGESTIONS.map((s) => (
+            {suggestions.map((s) => (
               <button
                 key={s}
                 type="button"

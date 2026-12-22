@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projectReach } from "@/lib/metrics/benchmark";
+import { projectReach } from "@/lib/metrics/projection";
 import { mockMeasure } from "@/lib/audit/v2/mock";
 import { recommendedRhythm } from "./CostSection";
 

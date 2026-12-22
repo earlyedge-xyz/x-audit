@@ -17,6 +17,19 @@ describe("detectAffiliates", () => {
   });
 });
 
+describe("curated affiliates", () => {
+  it("come first with their role, without repeating bio mentions or the competitor", () => {
+    const curated = [{ handle: "OndoLabs", role: "sub-brand" as const, note: "Product arm" }, { handle: "rival", role: "ecosystem" as const }];
+    expect(detectAffiliates(profile("Built by @OndoLabs, founder @nathanallman"), ["rival"], curated)).toEqual([
+      { handle: "ondolabs", source: "curated", role: "sub-brand", note: "Product arm" },
+      { handle: "nathanallman", source: "bio" },
+    ]);
+  });
+  it("are read from affiliates.json by default", () => {
+    expect(detectAffiliates({ ...profile(""), handle: "JupiterExchange" })).toContainEqual(expect.objectContaining({ handle: "jupiterlend", role: "sub-brand" }));
+  });
+});
+
 describe("summariseAffiliate", () => {
   it("counts reposts and quotes of the main account", () => {
     const d = { ...makeData("founder"), amplified: { ondo: 3, other: 1 } };

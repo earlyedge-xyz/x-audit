@@ -1,5 +1,6 @@
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
-import { FORMAT_LABEL } from "@/lib/score/findings";
+import { spikeWarning } from "@/lib/intelligence/display";
+import { FORMAT_LABEL, type Affiliate } from "@/lib/score/rubric";
 import { formatViews } from "./copy";
 import { PostCard } from "./PostCard";
 import { THEM_COLOR, YOU_COLOR } from "./ScoreGauge";
@@ -93,6 +94,12 @@ function initials(h: string) {
   return h.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase();
 }
 
+const ROLE_LABEL: Record<NonNullable<Affiliate["role"]>, string> = { founder: "Founder", exec: "Exec", "sub-brand": "Sub-brand", ecosystem: "Ecosystem" };
+function sourceLabel(a: Affiliate): string {
+  if (a.role) return ROLE_LABEL[a.role];
+  return a.source === "x-affiliate" ? "X affiliate label" : "Linked in your bio";
+}
+
 export function Affiliates({ m }: { m: MeasuredSection }) {
   const a = m.affiliates?.target;
   if (!a) return <p className="text-neutral-400">Affiliate checks were added after this report was made.</p>;
@@ -136,7 +143,8 @@ export function Affiliates({ m }: { m: MeasuredSection }) {
                     ? `Amplified you ${x.amplifications}× in 30 days (reposts + quotes).`
                     : "Didn't repost or quote you in 30 days."}
               </p>
-              <p className="mt-1 font-mono text-xs text-muted">{x.source === "x-affiliate" ? "X affiliate label" : "Linked in your bio"}</p>
+              {x.note && <p className="mt-1 text-sm text-neutral-400">{x.note}</p>}
+              <p className="mt-1 font-mono text-xs text-muted">{sourceLabel(x)}</p>
             </div>
           </li>
         ))}
@@ -193,8 +201,8 @@ export function FormatRoi({ m }: { m: MeasuredSection }) {
       </div>
       <div className="rounded-xl border border-line bg-ink/40 p-4">
         <p className="text-sm font-semibold">Spike dependency</p>
-        <p className="mt-1 text-xs text-muted">Share of 30-day views from the top 2 posts. Over 45% means the month rides on spikes.</p>
-        <p className={"mt-3 text-4xl font-bold tabular-nums " + ((t.spikeShare ?? 0) > 0.45 ? "text-warn" : "text-white")}>{spike(t.spikeShare)}</p>
+        <p className="mt-1 text-xs text-muted">Share of 30-day views from the top 2 posts. Over {pct(spikeWarning)} means the month rides on spikes.</p>
+        <p className={"mt-3 text-4xl font-bold tabular-nums " + ((t.spikeShare ?? 0) > spikeWarning ? "text-warn" : "text-white")}>{spike(t.spikeShare)}</p>
         <p className="font-mono text-xs text-muted">you · @{m.competitor.profile.handle}: {spike(c.spikeShare)}</p>
       </div>
     </div>

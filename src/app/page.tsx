@@ -1,6 +1,7 @@
 import { AuditForm } from "@/components/AuditForm";
 import { SiteHeader } from "@/components/SiteHeader";
-import { PILLARS, PILLAR_MAX } from "@/lib/score/pillars";
+import { calibration, featuredHandles } from "@/lib/intelligence";
+import { PILLARS } from "@/lib/score/rubric";
 
 export default function Home() {
   const turnstileSiteKey =
@@ -28,7 +29,7 @@ export default function Home() {
               <li key={p.key} className="rounded-xl border border-line bg-panel/70 px-4 py-3">
                 <span className="flex items-center justify-between gap-3">
                   <span className="text-sm text-neutral-200">{p.label}</span>
-                  <span className="font-mono text-xs text-accent">{PILLAR_MAX} pts</span>
+                  <span className="font-mono text-xs text-accent">{calibration.pillarWeights[p.key]} pts</span>
                 </span>
                 <span className="mt-1 block text-xs text-muted">{p.blurb}</span>
               </li>
@@ -37,7 +38,7 @@ export default function Home() {
         </section>
 
         <section className="lg:pt-4">
-          <AuditForm turnstileSiteKey={turnstileSiteKey} />
+          <AuditForm suggestions={featuredHandles()} turnstileSiteKey={turnstileSiteKey} />
         </section>
       </main>
       <footer className="mx-auto max-w-6xl px-5 pb-10 text-xs text-neutral-600">

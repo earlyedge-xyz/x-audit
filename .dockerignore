@@ -1,6 +1,7 @@
 node_modules
 .next
-data
+data/*
+!data/audit-intelligence
 .env*
 !.env.example
 .git

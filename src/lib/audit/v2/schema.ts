@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AuditReportSchema, QuickWinSchema, ScoredCategorySchema } from "@/lib/audit/schema";
+import { AFFILIATE_ROLES, PILLAR_KEYS, TIER_LABELS } from "@/lib/intelligence/schemas";
 
 export const PIPELINE_VERSION = "v2";
 
@@ -85,10 +86,9 @@ export const GapSizeSchema = z.object({
   severity: z.enum(["high", "medium", "low"]),
 });
 
-const PILLAR_KEYS = ["reach", "engagement", "content", "replies", "affiliates"] as const;
 export const AccountScoreSchema = z.object({
   total: z.number(),
-  tier: z.enum(["Elite", "Strong", "Competitive", "Developing", "Weak"]),
+  tier: z.enum(TIER_LABELS),
   pillars: z.array(
     z.object({
       key: z.enum(PILLAR_KEYS),
@@ -110,7 +110,9 @@ const AffiliateCheckSchema = z.object({
       followers: z.number().nullable(),
       posts30d: z.number().nullable(),
       amplifications: z.number().nullable(),
-      source: z.enum(["x-affiliate", "bio"]),
+      source: z.enum(["curated", "x-affiliate", "bio"]),
+      role: z.enum(AFFILIATE_ROLES).optional(),
+      note: z.string().optional(),
     }),
   ),
   xAffiliatesCount: z.number().nullable(),

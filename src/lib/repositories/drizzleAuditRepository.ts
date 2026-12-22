@@ -13,6 +13,7 @@ import {
   type AuditPatch,
   type AuditRepository,
   type AuditRequestLog,
+  type AuditSummaryRow,
   type SnapshotSource,
   type StoredAudit,
   type TrackedAccount,
@@ -104,6 +105,22 @@ export class DrizzleAuditRepository implements AuditRepository {
 
   findInFlightAudit(targetHandle: string, competitorHandle: string, since: Date, provider: string) {
     return this.findPairAudit(targetHandle, competitorHandle, since, provider, inArray(audits.status, ["fetching", "measured", "analyzing"]));
+  }
+
+  async listCompletedAudits(since: Date): Promise<AuditSummaryRow[]> {
+    const db = await getDb();
+    return db
+      .select({
+        targetHandle: audits.targetHandle,
+        competitorHandle: audits.competitorHandle,
+        overallScore: audits.overallScore,
+        grade: audits.grade,
+        provider: audits.provider,
+        createdAt: audits.createdAt,
+      })
+      .from(audits)
+      .where(and(eq(audits.status, "complete"), gte(audits.createdAt, since)))
+      .orderBy(desc(audits.createdAt));
   }
 
   async logRequest(entry: AuditRequestLog): Promise<void> {

@@ -2,6 +2,7 @@ import { canSpend } from "@/lib/apify/budget";
 import { fetchAccounts } from "@/lib/apify/client";
 import { normalizeHandle } from "@/lib/audit/handles";
 import { fundamentalsFor } from "@/lib/defillama/resolve";
+import { cohortFor } from "@/lib/intelligence";
 import { computeAccountMetrics } from "@/lib/metrics/account";
 import { computeBenchmark, computeLostReach, measuredGapSizes, peerRank, type PeerMetrics } from "@/lib/metrics/benchmark";
 import type { AccountData } from "@/lib/metrics/types";
@@ -166,6 +167,7 @@ export function assembleMeasured(o: {
       affiliates: aff?.target ?? null,
       quartiles,
       // A group chosen from DefiLlama's category isn't named here: findings also feed the AI prompt (no credit there).
+      baselineReachRate: cohortFor({ handle: o.target.profile.handle, ...o.classification })?.baselines.medianReachRate,
       peersLabel: o.classification.source === "defillama" ? "peer" : label,
     }),
     peerQuartiles: quartiles,

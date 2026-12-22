@@ -1,7 +1,8 @@
 node_modules/
 .next/
 out/
-/data/
+/data/*
+!/data/audit-intelligence/
 *.db
 *.db-journal
 .env

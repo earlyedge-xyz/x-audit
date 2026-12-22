@@ -51,7 +51,7 @@ function SampleBanner({ target, competitor }: { target: string; competitor: stri
   );
 }
 
-export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; initial: LiveState; turnstileSiteKey: string | null }) {
+export function LiveReport({ id, initial, turnstileSiteKey, suggestions }: { id: string; initial: LiveState; turnstileSiteKey: string | null; suggestions: string[] }) {
   const [state, setState] = useState<LiveState>(initial);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
@@ -145,7 +145,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                 <span className="rounded border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
                   {r.sample ? "Sample data" : "Measured from X"}
                 </span>
-                {m?.scores && <span className="font-mono text-xs text-muted">5 pillars × 20 pts, follower-normalised</span>}
+                {m?.scores && <span className="font-mono text-xs text-muted">5 pillars, 100 pts, follower-normalised</span>}
               </div>
               <ProgressLine status={state.status} postsFound={m ? m.target.metrics.posts30d : null} />
             </div>
@@ -164,7 +164,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
           )}
         </section>
 
-        {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} turnstileSiteKey={turnstileSiteKey} />}
+        {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} suggestions={suggestions} turnstileSiteKey={turnstileSiteKey} />}
 
         {analysisFailed && (
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-warn/40 bg-warn/10 p-5 sm:flex-row sm:items-center sm:justify-between" role="alert">

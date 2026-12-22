@@ -1,5 +1,6 @@
 import { fetchAccounts } from "@/lib/apify/client";
 import { normalizeHandle } from "@/lib/audit/handles";
+import { affiliatesFor, type Affiliate as CuratedAffiliate } from "@/lib/intelligence";
 import type { AccountData, ScrapedProfile } from "@/lib/metrics/types";
 import type { AuditRepository } from "@/lib/repositories/types";
 import type { Affiliate, AffiliateCheck } from "@/lib/score/pillars";
@@ -10,14 +11,20 @@ const WINDOW_MS = 30 * 86_400_000;
 /** Handles that appear in bios but aren't affiliates. */
 const NOT_AFFILIATES = new Set(["x", "twitter", "elonmusk", "solana", "ethereum", "base", "arbitrum", "binance", "coinbase", "telegram", "discord"]);
 
+type Candidate = Pick<Affiliate, "handle" | "source" | "role" | "note">;
+
 /**
- * Candidate affiliates from what X shows: the organisation label on the profile, then @handles in the bio
+ * Candidate affiliates: our curated map (affiliates.json) first, then what X shows: the organisation label on the profile, then @handles in the bio
  * (sub-brands, founders). The other audited account is never its own affiliate.
  */
-export function detectAffiliates(profile: ScrapedProfile, exclude: string[] = []): { handle: string; source: Affiliate["source"] }[] {
+export function detectAffiliates(profile: ScrapedProfile, exclude: string[] = [], curated: CuratedAffiliate[] = affiliatesFor(profile.handle)): Candidate[] {
   const self = normalizeHandle(profile.handle);
   const skip = new Set([self, ...exclude.map(normalizeHandle)]);
-  const out: { handle: string; source: Affiliate["source"] }[] = [];
+  const out: Candidate[] = [];
+  for (const c of curated) {
+    const k = normalizeHandle(c.handle);
+    if (!skip.has(k)) out.push({ handle: k, source: "curated", role: c.role, note: c.note });
+  }
   const add = (h: string, source: Affiliate["source"]) => {
     const k = normalizeHandle(h);
     if (!/^\w{1,15}$/.test(k) || skip.has(k) || NOT_AFFILIATES.has(k) || out.some((x) => x.handle === k)) return;
@@ -70,7 +77,7 @@ export async function checkAffiliates(
       checked: true,
       // An account that came back with nothing at all isn't shown as an affiliate.
       list: wanted[i]
-        .map((w) => summariseAffiliate(w.handle, w.source, fetched.get(w.handle), a.profile.handle, now))
+        .map((w) => ({ ...summariseAffiliate(w.handle, w.source, fetched.get(w.handle), a.profile.handle, now), role: w.role, note: w.note }))
         .filter((x) => x.followers != null || (x.posts30d ?? 0) > 0),
       xAffiliatesCount: base(a),
     }));

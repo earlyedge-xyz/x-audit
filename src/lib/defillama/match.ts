@@ -1,4 +1,4 @@
-import seed from "@/lib/peers/peers.seed.json";
+import { allPeers } from "@/lib/intelligence";
 import type { DefiLlamaProject } from "./aggregate";
 
 /** Below this a TVL rank says nothing useful (and small entries are often stale). */
@@ -29,7 +29,8 @@ export function namesAgree(projectName: string, handle: string, displayName: str
   return [core(handle).replace(/^0x/, ""), core(displayName)].some((t) => t.startsWith(name));
 }
 
-const SEED = new Map((seed as { handle: string; defillamaId?: string | null }[]).map((e) => [e.handle.toLowerCase(), e.defillamaId ?? null]));
+/** Peers without a `defillamaId` key haven't been checked, so they're matched by handle like anyone else. */
+const SEED = new Map(allPeers.flatMap((p) => (p.defillamaId === undefined ? [] : [[p.handle.toLowerCase(), p.defillamaId] as const])));
 
 /** The checked DefiLlama id for a peer-list account. `inSeed` with id null means "checked: no DefiLlama project". */
 export function curatedDefiLlamaId(handle: string): { inSeed: boolean; id: string | null } {

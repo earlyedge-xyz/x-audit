@@ -1,11 +1,11 @@
-import type { AccountScore } from "@/lib/score/pillars";
-import { PILLARS } from "@/lib/score/pillars";
+import type { AccountScore } from "@/lib/score/rubric";
+import { PILLARS } from "@/lib/score/rubric";
 import { Icon } from "./Icon";
 import { THEM_COLOR, YOU_COLOR } from "./ScoreGauge";
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-/** The 5 pillars (20 pts each): your bar, the competitor's marker; open a row for the parts behind it. */
+/** The 5 pillars: your bar, the competitor's marker; open a row for the parts behind it. */
 export function PillarBars({ you, them, target, competitor }: { you: AccountScore; them: AccountScore | null; target: string; competitor: string }) {
   return (
     <div>
@@ -30,7 +30,7 @@ export function PillarBars({ you, them, target, competitor }: { you: AccountScor
                   <span className="truncate text-sm text-neutral-200" title={def.blurb}>
                     {def.label}
                   </span>
-                  <span className="relative col-span-2 row-start-2 h-2.5 rounded-full bg-line sm:col-span-1 sm:row-start-auto" title={`You ${fmt(p.score)} / 20${t ? ` · @${competitor} ${fmt(t.score)} / 20` : ""}`}>
+                  <span className="relative col-span-2 row-start-2 h-2.5 rounded-full bg-line sm:col-span-1 sm:row-start-auto" title={`You ${fmt(p.score)} / ${p.max}${t ? ` · @${competitor} ${fmt(t.score)} / ${t.max}` : ""}`}>
                     <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.max(2, (p.score / p.max) * 100)}%`, background: YOU_COLOR }} />
                     {t && (
                       <span

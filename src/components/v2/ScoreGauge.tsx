@@ -1,5 +1,5 @@
-import type { AccountScore } from "@/lib/score/pillars";
-import { TIERS } from "@/lib/score/pillars";
+import type { AccountScore } from "@/lib/score/rubric";
+import { TIERS } from "@/lib/score/rubric";
 
 /** Series colours (validated on the dark panel): you, competitor. Same as the charts. */
 export const YOU_COLOR = "#84a91c";

@@ -94,6 +94,17 @@ check("suspended account → failed with a message", suspFinal?.status === "fail
 const suspPage = susp.body?.id ? await (await fetch(`${BASE}/audit/${susp.body.id}`)).text() : "";
 check("failed report page offers another handle", suspPage.includes("Try another handle"));
 
+const summary = (auth) => fetch(`${BASE}/api/internal/audit-summary`, { headers: auth ? { Authorization: auth } : {} });
+const token = process.env.INTERNAL_BENCHMARK_TOKEN; // set to the server's value to check the full response
+if (token) {
+  check("audit summary without a token → 401", (await summary()).status === 401);
+  const res = await summary(`Bearer ${token}`);
+  const body = await res.json().catch(() => null);
+  check("audit summary lists this run's audit", res.status === 200 && body?.windowDays === 7 && body.recentPairs?.some((p) => p.targetHandle === `smoke_${run}`), JSON.stringify(body)?.slice(0, 300));
+} else {
+  check("audit summary is closed without a token", [401, 503].includes((await summary()).status));
+}
+
 if (process.env.SMOKE_RATE_LIMIT === "1") {
   const rlIp = `172.16.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
   const statuses = [];

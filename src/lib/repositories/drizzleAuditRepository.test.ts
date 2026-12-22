@@ -107,4 +107,16 @@ describe("DrizzleAuditRepository DefiLlama snapshot", () => {
     await repo.replaceDefiLlamaProjects(many, new Date(10_000));
     expect((await repo.getDefiLlamaProjects(["m0", "m2499"])).length).toBe(2);
   });
+
+  it("listCompletedAudits returns complete rows in the window, newest first", async () => {
+    const at = (min: number) => new Date(Date.UTC(2090, 0, 1, 0, min));
+    await repo.createAudit(audit("sum1", { status: "complete", createdAt: at(1), overallScore: 60 }));
+    await repo.createAudit(audit("sum2", { status: "complete", createdAt: at(2), overallScore: 80 }));
+    await repo.createAudit(audit("sum3", { status: "failed", createdAt: at(3) }));
+    await repo.createAudit(audit("sum0", { status: "complete", createdAt: at(0) }));
+    expect(await repo.listCompletedAudits(at(1))).toEqual([
+      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 80, grade: "", provider: "v2", createdAt: at(2) },
+      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 60, grade: "", provider: "v2", createdAt: at(1) },
+    ]);
+  });
 });

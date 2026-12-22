@@ -1,75 +1,25 @@
+import { calibration } from "@/lib/intelligence";
 import type { AccountMetrics } from "@/lib/metrics/types";
+import { PILLARS, type AccountScore, type AffiliateCheck, type PillarKey, type PillarScore, type ScorePart, type Tier } from "./rubric";
 
-/** The 100-point rubric: 5 pillars of 20. Shared by the scorer, the report and the homepage. */
-export const PILLARS = [
-  { key: "reach", label: "Reach Efficiency", blurb: "Median views ÷ followers, and how much of your month rides on 2 posts" },
-  { key: "engagement", label: "Engagement & Conviction", blurb: "Likes, replies and reposts per view, and conversation per 1K views" },
-  { key: "content", label: "Content & Format Mix", blurb: "Original posts vs reposts, hook strength, and which formats earn views" },
-  { key: "replies", label: "Reply Game", blurb: "Replies per day, views per reply, and replies that reach new people" },
-  { key: "affiliates", label: "Affiliates & Ecosystem", blurb: "Founders, sub-brands and affiliates that amplify you" },
-] as const;
-export type PillarKey = (typeof PILLARS)[number]["key"];
-export const PILLAR_MAX = 20;
+export type { AccountScore, Affiliate, AffiliateCheck, PillarScore, Tier } from "./rubric";
 
-export const TIERS = [
-  { min: 90, label: "Elite" },
-  { min: 75, label: "Strong" },
-  { min: 60, label: "Competitive" },
-  { min: 40, label: "Developing" },
-  { min: 0, label: "Weak" },
-] as const;
-export type Tier = (typeof TIERS)[number]["label"];
-export const tierFor = (score: number): Tier => TIERS.find((t) => score >= t.min)!.label;
+/** Every cutoff and weight comes from data/audit-intelligence/calibration.json. */
+const { measures, thresholds, pillarWeights, tiers } = calibration;
 
-export interface Affiliate {
-  handle: string;
-  displayName: string | null;
-  avatarUrl: string | null;
-  followers: number | null;
-  /** Own posts in the last 30 days; null when we couldn't fetch the account. */
-  posts30d: number | null;
-  /** Reposts + quotes of the main account in the last 30 days. */
-  amplifications: number | null;
-  /** How we found it: X's affiliate label, or an @handle in the bio. */
-  source: "x-affiliate" | "bio";
-}
-export interface AffiliateCheck {
-  /** false when the lookup failed (then the score is conservative and says so). */
-  checked: boolean;
-  list: Affiliate[];
-  /** Affiliated accounts X reports for a business account (X doesn't list them publicly). */
-  xAffiliatesCount: number | null;
-}
-
-export interface ScorePart {
-  label: string;
-  /** Display value, e.g. "1.9%". */
-  value: string;
-  points: number;
-  max: number;
-}
-export interface PillarScore {
-  key: PillarKey;
-  label: string;
-  score: number;
-  max: number;
-  parts: ScorePart[];
-  /** Plain notes, e.g. why a part was scored conservatively. */
-  notes: string[];
-}
-export interface AccountScore {
-  total: number;
-  tier: Tier;
-  pillars: PillarScore[];
-}
+export const tierFor = (score: number): Tier => (tiers.find((t) => score >= t.min) ?? tiers[tiers.length - 1]).label;
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-/** 0 at `lo`, 1 at `hi`, on a log scale (for rates that span orders of magnitude). */
-const logScale = (v: number, lo: number, hi: number) => (v <= 0 ? 0 : clamp01(Math.log(v / lo) / Math.log(hi / lo)));
-const linear = (v: number, lo: number, hi: number) => clamp01((v - lo) / (hi - lo));
+type MeasureKey = keyof typeof measures;
+/** 0 at the measure's `zero`, 1 at its `full`. */
+const linear = (key: MeasureKey, v: number) => clamp01((v - measures[key].zero) / (measures[key].full - measures[key].zero));
+/** Same on a log scale (for rates that span orders of magnitude). */
+const logScale = (key: MeasureKey, v: number) => (v <= 0 ? 0 : clamp01(Math.log(v / measures[key].zero) / Math.log(measures[key].full / measures[key].zero)));
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
-const part = (label: string, value: string, fraction: number, max: number): ScorePart => ({ label, value, points: round1(fraction * max), max });
+/** A part before its points are scaled to the pillar's weight. */
+type RawPart = { label: string; value: string; fraction: number; points: number };
+const part = (key: MeasureKey, label: string, value: string, fraction: number): RawPart => ({ label, value, fraction, points: measures[key].points });
 
 type Input = {
   profile: { followers: number | null };
@@ -84,10 +34,8 @@ function reach({ profile, metrics: m }: Input): PillarScore {
   const spike = m.spikeShare ?? null;
   if (spike == null) notes.push("Fewer than 4 posts with views: spike dependency scored at the midpoint.");
   const parts = [
-    // 0.2% of followers per post scores 0; 5% scores full.
-    part("Median views ÷ followers", rate == null ? "n/a" : pct(rate), rate == null ? 0 : logScale(rate, 0.002, 0.05), 14),
-    // Top 2 posts ≤25% of monthly views is healthy; ≥65% means the month rides on two spikes.
-    part("Views from top 2 posts", spike == null ? "n/a" : pct(spike), spike == null ? 0.5 : linear(0.65 - spike, 0, 0.4), 6),
+    part("reachRate", "Median views ÷ followers", rate == null ? "n/a" : pct(rate), rate == null ? 0 : logScale("reachRate", rate)),
+    part("spikeShare", "Views from top 2 posts", spike == null ? "n/a" : pct(spike), spike == null ? 0.5 : linear("spikeShare", spike)),
   ];
   return pillar("reach", parts, notes);
 }
@@ -96,21 +44,18 @@ function engagement({ metrics: m }: Input): PillarScore {
   const er = m.medianEngagementRate ?? m.engagementPerView;
   const conv = m.repliesPer1kViews ?? null;
   const parts = [
-    // 0.2% → 0, 3% → full.
-    part("Median engagement rate", er == null ? "n/a" : pct(er), er == null ? 0 : logScale(er, 0.002, 0.03), 12),
-    // 0.05 replies per 1K views → 0, 2 → full.
-    part("Replies per 1K views", conv == null ? "n/a" : conv.toFixed(2), conv == null ? 0 : logScale(conv, 0.05, 2), 8),
+    part("engagementRate", "Median engagement rate", er == null ? "n/a" : pct(er), er == null ? 0 : logScale("engagementRate", er)),
+    part("repliesPer1kViews", "Replies per 1K views", conv == null ? "n/a" : conv.toFixed(2), conv == null ? 0 : logScale("repliesPer1kViews", conv)),
   ];
   return pillar("engagement", parts, []);
 }
 
 /** Views-weighted use of formats: 1 when every post is in the best-performing format. */
 type ScoredFormat = NonNullable<AccountMetrics["formats"]>[number] & { medianViews: number };
-export const MIN_FORMAT_POSTS = 3;
 
 export function formatRoi(formats: NonNullable<AccountMetrics["formats"]>): { ratio: number; best: ScoredFormat } | null {
-  // 3+ posts: a format seen twice is luck, not a pattern.
-  const scored = formats.filter((f): f is ScoredFormat => f.posts >= MIN_FORMAT_POSTS && f.medianViews != null);
+  // A format seen once or twice is luck, not a pattern.
+  const scored = formats.filter((f): f is ScoredFormat => f.posts >= thresholds.minFormatPosts && f.medianViews != null);
   if (scored.length < 2) return null;
   const best = scored.reduce((a, b) => (b.medianViews > a.medianViews ? b : a));
   if (best.medianViews <= 0) return null;
@@ -123,22 +68,22 @@ function content({ metrics: m }: Input): PillarScore {
   const notes: string[] = [];
   const rs = m.repostShare;
   const roi = m.formats ? formatRoi(m.formats) : null;
-  if (!roi) notes.push("Fewer than 2 formats with 2+ posts: format ROI scored at the midpoint.");
+  if (!roi) notes.push(`Fewer than 2 formats with ${thresholds.minFormatPosts}+ posts: format ROI scored at the midpoint.`);
   const parts = [
-    // ≤10% reposts is full marks; 25% loses ~40%; ≥50% scores 0.
-    part("Original posts (vs reposts)", rs == null ? "n/a" : pct(1 - rs), rs == null ? 0.5 : linear(0.5 - rs, 0, 0.4), 8),
-    part("Posts with a strong hook", m.hookPassRate == null ? "n/a" : pct(m.hookPassRate), m.hookPassRate ?? 0, 6),
-    part("Format ROI", roi ? pct(roi.ratio) : "n/a", roi ? roi.ratio : 0.5, 6),
+    part("repostShare", "Original posts (vs reposts)", rs == null ? "n/a" : pct(1 - rs), rs == null ? 0.5 : linear("repostShare", rs)),
+    part("hookPassRate", "Posts with a strong hook", m.hookPassRate == null ? "n/a" : pct(m.hookPassRate), m.hookPassRate == null ? 0 : linear("hookPassRate", m.hookPassRate)),
+    part("formatRoi", "Format ROI", roi ? pct(roi.ratio) : "n/a", roi ? linear("formatRoi", roi.ratio) : 0.5),
   ];
   return pillar("content", parts, notes);
 }
 
 function replyGame({ metrics: m, repliesFetched }: Input): PillarScore {
   if (!repliesFetched || m.repliesPerDay == null) {
+    const f = thresholds.unknownRepliesFraction;
     return pillar(
       "replies",
-      [part("Replies per day", "unknown", 0.25, 8), part("Reply reach", "unknown", 0.25, 6), part("Replies to other accounts", "unknown", 0.25, 6)],
-      ["Replies couldn't be read, so this pillar is scored conservatively (25%)."],
+      [part("repliesPerDay", "Replies per day", "unknown", f), part("replyReach", "Reply reach", "unknown", f), part("externalReplyShare", "Replies to other accounts", "unknown", f)],
+      [`Replies couldn't be read, so this pillar is scored conservatively (${pct(f)}).`],
     );
   }
   const mix = m.replyMix;
@@ -146,24 +91,22 @@ function replyGame({ metrics: m, repliesFetched }: Input): PillarScore {
   const discovery = mix && total ? mix.external / total : null;
   const replyReach = m.medianReplyViews != null && m.medianViews ? m.medianReplyViews / m.medianViews : null;
   const parts = [
-    // 5 replies a day is full marks.
-    part("Replies per day", m.repliesPerDay.toFixed(1), Math.sqrt(clamp01(m.repliesPerDay / 5)), 8),
-    // A reply getting 1% of a typical post's views → 0; 25% → full.
-    part("Median views per reply", replyReach == null ? "n/a" : `${pct(replyReach)} of a post`, replyReach == null ? 0 : logScale(replyReach, 0.01, 0.25), 6),
-    // 60%+ of replies in other accounts' conversations is full marks.
-    part("Replies to other accounts", discovery == null ? "n/a" : pct(discovery), discovery == null ? 0 : clamp01(discovery / 0.6), 6),
+    // Square root: the first few replies a day count most.
+    part("repliesPerDay", "Replies per day", m.repliesPerDay.toFixed(1), Math.sqrt(linear("repliesPerDay", m.repliesPerDay))),
+    part("replyReach", "Median views per reply", replyReach == null ? "n/a" : `${pct(replyReach)} of a post`, replyReach == null ? 0 : logScale("replyReach", replyReach)),
+    part("externalReplyShare", "Replies to other accounts", discovery == null ? "n/a" : pct(discovery), discovery == null ? 0 : linear("externalReplyShare", discovery)),
   ];
   return pillar("replies", parts, []);
 }
 
 function affiliates(input: Input, a: AffiliateCheck | null): PillarScore {
   if (!a || !a.checked) {
-    return pillar("affiliates", [part("Affiliates checked", "no", 0.2, 20)], ["We couldn't check affiliated accounts, so this pillar is scored conservatively."]);
+    return pillar("affiliates", [{ label: "Affiliates checked", value: "no", fraction: thresholds.noAffiliatesFraction, points: 1 }], ["We couldn't check affiliated accounts, so this pillar is scored conservatively."]);
   }
   if (!a.list.length) {
     return pillar(
       "affiliates",
-      [part("Affiliated accounts found", "0", 0.2, 20)],
+      [{ label: "Affiliated accounts found", value: "0", fraction: thresholds.noAffiliatesFraction, points: 1 }],
       ["No active affiliate/founder amplification detected: no affiliate label and no @handles in the bio."],
     );
   }
@@ -175,18 +118,25 @@ function affiliates(input: Input, a: AffiliateCheck | null): PillarScore {
   return pillar(
     "affiliates",
     [
-      part("Active affiliated accounts", `${active} of ${a.list.length}`, Math.min(1, active / 2), 6),
-      part("Affiliates amplifying you", String(amplifiers), Math.min(1, amplifiers / 2), 10),
-      part("Affiliate audience vs yours", pct(ratio), clamp01(ratio / 0.5), 4),
+      part("activeAffiliates", "Active affiliated accounts", `${active} of ${a.list.length}`, linear("activeAffiliates", active)),
+      part("amplifyingAffiliates", "Affiliates amplifying you", String(amplifiers), linear("amplifyingAffiliates", amplifiers)),
+      part("affiliateAudience", "Affiliate audience vs yours", pct(ratio), linear("affiliateAudience", ratio)),
     ],
     notes,
   );
 }
 
-function pillar(key: PillarKey, parts: ScorePart[], notes: string[]): PillarScore {
+/** Scales the parts so they add up to the pillar's weight. */
+function pillar(key: PillarKey, raw: RawPart[], notes: string[]): PillarScore {
   const def = PILLARS.find((p) => p.key === key)!;
-  const score = Math.min(PILLAR_MAX, round1(parts.reduce((s, p) => s + p.points, 0)));
-  return { key, label: def.label, score, max: PILLAR_MAX, parts, notes };
+  const weight = pillarWeights[key];
+  const total = raw.reduce((s, p) => s + p.points, 0);
+  const parts: ScorePart[] = raw.map((p) => {
+    const max = (p.points / total) * weight;
+    return { label: p.label, value: p.value, points: round1(p.fraction * max), max: round1(max) };
+  });
+  const score = Math.min(weight, round1(parts.reduce((s, p) => s + p.points, 0)));
+  return { key, label: def.label, score, max: weight, parts, notes };
 }
 
 /** 0–100 from measured data only. */

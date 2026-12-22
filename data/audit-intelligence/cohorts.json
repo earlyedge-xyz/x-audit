@@ -1,0 +1,1379 @@
+{
+  "cohorts": [
+    {
+      "id": "rwa",
+      "label": "Real-world assets",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "parcl",
+          "displayName": "Parcl",
+          "chain": "solana",
+          "category": "rwa",
+          "defillamaId": "parent#parcl",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "etherfuse",
+          "displayName": "Etherfuse",
+          "chain": "solana",
+          "category": "rwa",
+          "defillamaId": "6990",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "OndoFinance",
+          "displayName": "Ondo",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#ondo-finance",
+          "featured": true,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "centrifuge",
+          "displayName": "Centrifuge",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#centrifuge",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Securitize",
+          "displayName": "Securitize",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#securitize",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "OpenEden_X",
+          "displayName": "OpenEden",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#openeden",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "superstatefunds",
+          "displayName": "Superstate",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#superstate",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "goldfinch_fi",
+          "displayName": "Goldfinch",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "703",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "backed_fi",
+          "displayName": "Backed",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "MatrixdockRWA",
+          "displayName": "Matrixdock",
+          "chain": "ethereum",
+          "category": "rwa",
+          "defillamaId": "parent#matrixdock",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "plumenetwork",
+          "displayName": "Plume",
+          "chain": "multichain",
+          "category": "rwa",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "stablecoins",
+      "label": "Stablecoins",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "ethena_labs",
+          "displayName": "Ethena",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#ethena",
+          "featured": true,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "SkyEcosystem",
+          "displayName": "Sky",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#maker",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "fraxfinance",
+          "displayName": "Frax",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#frax-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "LiquityProtocol",
+          "displayName": "Liquity",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#liquity",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "usualmoney",
+          "displayName": "Usual",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#usual",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Resolv_xyz",
+          "displayName": "Resolv",
+          "chain": "ethereum",
+          "category": "stablecoin",
+          "defillamaId": "parent#resolv",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "lista_dao",
+          "displayName": "Lista DAO",
+          "chain": "bnb",
+          "category": "stablecoin",
+          "defillamaId": "parent#lista-dao",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "circle",
+          "displayName": "Circle",
+          "chain": "multichain",
+          "category": "stablecoin",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Tether_to",
+          "displayName": "Tether",
+          "chain": "multichain",
+          "category": "stablecoin",
+          "defillamaId": "5009",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "solana-defi",
+      "label": "Solana DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "kamino",
+          "displayName": "Kamino",
+          "chain": "solana",
+          "category": "lending-credit",
+          "defillamaId": "parent#kamino-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "marginfi",
+          "displayName": "marginfi",
+          "chain": "solana",
+          "category": "lending-credit",
+          "defillamaId": "parent#marginfi",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "save_finance",
+          "displayName": "Save",
+          "chain": "solana",
+          "category": "lending-credit",
+          "defillamaId": "parent#save-protocol",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "LoopscaleLabs",
+          "displayName": "Loopscale",
+          "chain": "solana",
+          "category": "lending-credit",
+          "defillamaId": "parent#loopscale",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "JupiterLend",
+          "displayName": "Jupiter Lend",
+          "chain": "solana",
+          "category": "lending-credit",
+          "defillamaId": "6600",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "JupiterExchange",
+          "displayName": "Jupiter",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#jupiter",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "orca_so",
+          "displayName": "Orca",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#orca",
+          "featured": true,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "RaydiumProtocol",
+          "displayName": "Raydium",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#raydium",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "MeteoraAG",
+          "displayName": "Meteora",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#meteora",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "PhoenixTrade",
+          "displayName": "Phoenix",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#phoenix",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Lifinity_io",
+          "displayName": "Lifinity",
+          "chain": "solana",
+          "category": "dex",
+          "defillamaId": "parent#lifinity",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "DriftProtocol",
+          "displayName": "Drift",
+          "chain": "solana",
+          "category": "perps",
+          "defillamaId": "parent#drift",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "ZetaMarkets",
+          "displayName": "Zeta",
+          "chain": "solana",
+          "category": "perps",
+          "defillamaId": "1804",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "FlashTrade_",
+          "displayName": "Flash Trade",
+          "chain": "solana",
+          "category": "perps",
+          "defillamaId": "4107",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "AdrenaProtocol",
+          "displayName": "Adrena",
+          "chain": "solana",
+          "category": "perps",
+          "defillamaId": "5353",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "jito_sol",
+          "displayName": "Jito",
+          "chain": "solana",
+          "category": "lst-restaking",
+          "defillamaId": "parent#jito",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "MarinadeFinance",
+          "displayName": "Marinade",
+          "chain": "solana",
+          "category": "lst-restaking",
+          "defillamaId": "parent#marinade-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "sanctumso",
+          "displayName": "Sanctum",
+          "chain": "solana",
+          "category": "lst-restaking",
+          "defillamaId": "parent#sanctum",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "solblaze_org",
+          "displayName": "BlazeStake",
+          "chain": "solana",
+          "category": "lst-restaking",
+          "defillamaId": "2931",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "solayer_labs",
+          "displayName": "Solayer",
+          "chain": "solana",
+          "category": "lst-restaking",
+          "defillamaId": "parent#solayer",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "exponent_fi",
+          "displayName": "Exponent",
+          "chain": "solana",
+          "category": "yield",
+          "defillamaId": "parent#exponent",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "carrot_fi",
+          "displayName": "Carrot",
+          "chain": "solana",
+          "category": "yield",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "ethereum-defi",
+      "label": "Ethereum DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "aave",
+          "displayName": "Aave",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#aave",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "compoundfinance",
+          "displayName": "Compound",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#compound-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "MorphoLabs",
+          "displayName": "Morpho",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#morpho",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "sparkdotfi",
+          "displayName": "Spark",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#spark",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "eulerfinance",
+          "displayName": "Euler",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#euler",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "maplefinance",
+          "displayName": "Maple",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#maple-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Fluid_Protocol",
+          "displayName": "Fluid",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "parent#fluid",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "GearboxProtocol",
+          "displayName": "Gearbox",
+          "chain": "ethereum",
+          "category": "lending-credit",
+          "defillamaId": "1108",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Uniswap",
+          "displayName": "Uniswap",
+          "chain": "ethereum",
+          "category": "dex",
+          "defillamaId": "parent#uniswap",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "CurveFinance",
+          "displayName": "Curve",
+          "chain": "ethereum",
+          "category": "dex",
+          "defillamaId": "parent#curve-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Balancer",
+          "displayName": "Balancer",
+          "chain": "ethereum",
+          "category": "dex",
+          "defillamaId": "parent#balancer",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "CoWSwap",
+          "displayName": "CoW Swap",
+          "chain": "ethereum",
+          "category": "dex",
+          "defillamaId": "2643",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "LidoFinance",
+          "displayName": "Lido",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "parent#lido",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "eigenlayer",
+          "displayName": "EigenLayer",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "3107",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Rocket_Pool",
+          "displayName": "Rocket Pool",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "900",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "ether_fi",
+          "displayName": "ether.fi",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "parent#ether-fi",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "RenzoProtocol",
+          "displayName": "Renzo",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "3933",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "KelpDAO",
+          "displayName": "Kelp",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "3946",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "swellnetworkio",
+          "displayName": "Swell",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "parent#swell",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "puffer_finance",
+          "displayName": "Puffer",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "parent#puffer-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "symbioticfi",
+          "displayName": "Symbiotic",
+          "chain": "ethereum",
+          "category": "lst-restaking",
+          "defillamaId": "4757",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "pendle_fi",
+          "displayName": "Pendle",
+          "chain": "ethereum",
+          "category": "yield",
+          "defillamaId": "parent#pendle",
+          "featured": true,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "yearnfi",
+          "displayName": "Yearn",
+          "chain": "ethereum",
+          "category": "yield",
+          "defillamaId": "parent#yearn",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "ConvexFinance",
+          "displayName": "Convex",
+          "chain": "ethereum",
+          "category": "yield",
+          "defillamaId": "319",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "sommfinance",
+          "displayName": "Sommelier",
+          "chain": "ethereum",
+          "category": "yield",
+          "defillamaId": "2139",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "base-defi",
+      "label": "Base DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "MoonwellDeFi",
+          "displayName": "Moonwell",
+          "chain": "base",
+          "category": "lending-credit",
+          "defillamaId": "parent#moonwell",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "AerodromeFi",
+          "displayName": "Aerodrome",
+          "chain": "base",
+          "category": "dex",
+          "defillamaId": "parent#aero-protocol",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "avantisfi",
+          "displayName": "Avantis",
+          "chain": "base",
+          "category": "perps",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "ExtraFi_io",
+          "displayName": "Extra Finance",
+          "chain": "base",
+          "category": "yield",
+          "defillamaId": "parent#extra-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "arbitrum-defi",
+      "label": "Arbitrum DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "GMX_IO",
+          "displayName": "GMX",
+          "chain": "arbitrum",
+          "category": "perps",
+          "defillamaId": "parent#gmx",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "CamelotDEX",
+          "displayName": "Camelot",
+          "chain": "arbitrum",
+          "category": "dex",
+          "defillamaId": "parent#camelot",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Dolomite_io",
+          "displayName": "Dolomite",
+          "chain": "arbitrum",
+          "category": "lending-credit",
+          "defillamaId": "2187",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "JonesDAO_io",
+          "displayName": "Jones DAO",
+          "chain": "arbitrum",
+          "category": "yield",
+          "defillamaId": "1433",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "bnb-defi",
+      "label": "BNB Chain DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "PancakeSwap",
+          "displayName": "PancakeSwap",
+          "chain": "bnb",
+          "category": "dex",
+          "defillamaId": "parent#pancakeswap",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "VenusProtocol",
+          "displayName": "Venus",
+          "chain": "bnb",
+          "category": "lending-credit",
+          "defillamaId": "parent#venus-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "AsterDEX",
+          "displayName": "Aster",
+          "chain": "bnb",
+          "category": "perps",
+          "defillamaId": "parent#astherus",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "sui-defi",
+      "label": "Sui DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "CetusProtocol",
+          "displayName": "Cetus",
+          "chain": "sui",
+          "category": "dex",
+          "defillamaId": "parent#cetus",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "navi_protocol",
+          "displayName": "NAVI",
+          "chain": "sui",
+          "category": "lending-credit",
+          "defillamaId": "parent#navi-protocol",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Scallop_io",
+          "displayName": "Scallop",
+          "chain": "sui",
+          "category": "lending-credit",
+          "defillamaId": "parent#scallop",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "suilendprotocol",
+          "displayName": "Suilend",
+          "chain": "sui",
+          "category": "lending-credit",
+          "defillamaId": "parent#suilend-protocol",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "bluefinapp",
+          "displayName": "Bluefin",
+          "chain": "sui",
+          "category": "perps",
+          "defillamaId": "parent#bluefin",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "aftermath_fi",
+          "displayName": "Aftermath",
+          "chain": "sui",
+          "category": "lst-restaking",
+          "defillamaId": "parent#aftermath-finance",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "multichain-defi",
+      "label": "Multichain DeFi",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "1inch",
+          "displayName": "1inch",
+          "chain": "multichain",
+          "category": "dex",
+          "defillamaId": "parent#1inch",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "HyperliquidX",
+          "displayName": "Hyperliquid",
+          "chain": "multichain",
+          "category": "perps",
+          "defillamaId": "parent#hyperliquid",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "dYdX",
+          "displayName": "dYdX",
+          "chain": "multichain",
+          "category": "perps",
+          "defillamaId": "parent#dydx",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "synthetix_io",
+          "displayName": "Synthetix",
+          "chain": "multichain",
+          "category": "perps",
+          "defillamaId": "parent#synthetix",
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "l1-l2",
+      "label": "L1s & L2s",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "solana",
+          "displayName": "Solana",
+          "chain": "solana",
+          "category": "infra",
+          "defillamaId": null,
+          "featured": true,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "ethereum",
+          "displayName": "Ethereum",
+          "chain": "ethereum",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "base",
+          "displayName": "Base",
+          "chain": "base",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "arbitrum",
+          "displayName": "Arbitrum",
+          "chain": "arbitrum",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "BNBCHAIN",
+          "displayName": "BNB Chain",
+          "chain": "bnb",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "SuiNetwork",
+          "displayName": "Sui",
+          "chain": "sui",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "Infrastructure",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "heliuslabs",
+          "displayName": "Helius",
+          "chain": "solana",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "jito_labs",
+          "displayName": "Jito Labs",
+          "chain": "solana",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "chainlink",
+          "displayName": "Chainlink",
+          "chain": "multichain",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "PythNetwork",
+          "displayName": "Pyth",
+          "chain": "multichain",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "LayerZero_Core",
+          "displayName": "LayerZero",
+          "chain": "multichain",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "wormhole",
+          "displayName": "Wormhole",
+          "chain": "multichain",
+          "category": "infra",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "wallets",
+      "label": "Wallets",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "phantom",
+          "displayName": "Phantom",
+          "chain": "solana",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "solflare",
+          "displayName": "Solflare",
+          "chain": "solana",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "Backpack",
+          "displayName": "Backpack",
+          "chain": "solana",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "MetaMask",
+          "displayName": "MetaMask",
+          "chain": "ethereum",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "rainbowdotme",
+          "displayName": "Rainbow",
+          "chain": "ethereum",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "zerion",
+          "displayName": "Zerion",
+          "chain": "ethereum",
+          "category": "wallet",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    },
+    {
+      "id": "nft-gaming",
+      "label": "NFT & gaming",
+      "updatedAt": "2026-12-22",
+      "baselines": {
+        "medianReachRate": null,
+        "topQuartileReachRate": null,
+        "medianEngagementRate": null,
+        "medianPostsPerWeek": null,
+        "medianRepliesPerDay": null
+      },
+      "peers": [
+        {
+          "handle": "MagicEden",
+          "displayName": "Magic Eden",
+          "chain": "solana",
+          "category": "nft-gaming",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        },
+        {
+          "handle": "tensor_hq",
+          "displayName": "Tensor",
+          "chain": "solana",
+          "category": "nft-gaming",
+          "defillamaId": null,
+          "followers": null,
+          "medianViews": null,
+          "postsPerWeek": null,
+          "repliesPerDay": null
+        }
+      ]
+    }
+  ]
+}

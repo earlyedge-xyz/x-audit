@@ -49,6 +49,12 @@ export class MemoryRepo implements AuditRepository {
   async findInFlightAudit(t: string, c: string, since: Date, provider: string) {
     return this.find(t, c, since, provider, (s) => s === "fetching" || s === "measured" || s === "analyzing");
   }
+  async listCompletedAudits(since: Date) {
+    return [...this.audits.values()]
+      .filter((a) => a.status === "complete" && a.createdAt >= since)
+      .sort((x, y) => y.createdAt.getTime() - x.createdAt.getTime())
+      .map(({ targetHandle, competitorHandle, overallScore, grade, provider, createdAt }) => ({ targetHandle, competitorHandle, overallScore, grade, provider, createdAt }));
+  }
   async logRequest(e: AuditRequestLog) {
     this.requests.push({ ...e, createdAt: new Date() });
   }
