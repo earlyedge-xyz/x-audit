@@ -98,7 +98,7 @@
       "exampleUrl": "https://x.com/ExponentFinance/status/2133660263379554810"
     },
     {
-      "vertical": "base-defi",
+      "vertical": "multichain-defi",
       "format": "text",
       "patternName": "Share of top-N ranking",
       "whyItWorks": "State how many of the top 10 pools in a category are now on the platform, then a short wry tag line. A ranking stat plus understatement reads as confidence.",
@@ -106,7 +106,7 @@
       "exampleUrl": "https://x.com/aeroxyz/status/2133657239919702133"
     },
     {
-      "vertical": "base-defi",
+      "vertical": "multichain-defi",
       "format": "quote",
       "patternName": "Major asset launch with rewards live",
       "whyItWorks": "Announce a well-known asset family going live with rewards, say rates are live, and close with a short call to provide liquidity. Named institutions plus a live yield hook.",

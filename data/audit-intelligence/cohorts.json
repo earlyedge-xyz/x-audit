@@ -5,11 +5,11 @@
       "label": "Real-world assets",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": 0.0514,
-        "topQuartileReachRate": 0.0649,
-        "medianEngagementRate": 0.0117,
-        "medianPostsPerWeek": 9.45,
-        "medianRepliesPerDay": 1.08
+        "medianReachRate": 0.06,
+        "topQuartileReachRate": 0.0766,
+        "medianEngagementRate": 0.0115,
+        "medianPostsPerWeek": 8.16,
+        "medianRepliesPerDay": 1.07
       },
       "peers": [
         {
@@ -143,6 +143,16 @@
           "medianViews": 3128,
           "postsPerWeek": 28.48,
           "repliesPerDay": null
+        },
+        {
+          "handle": "USDai_Official",
+          "displayName": "USD.AI",
+          "chain": "arbitrum",
+          "category": "rwa",
+          "followers": 37969,
+          "medianViews": 4267.5,
+          "postsPerWeek": 4.67,
+          "repliesPerDay": 1.07
         }
       ]
     },
@@ -213,17 +223,6 @@
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
-        },
-        {
-          "handle": "Resolv_xyz",
-          "displayName": "Resolv",
-          "chain": "ethereum",
-          "category": "stablecoin",
-          "defillamaId": "parent#resolv",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
         },
         {
           "handle": "lista_dao",
@@ -317,17 +316,6 @@
           "repliesPerDay": 0.07
         },
         {
-          "handle": "JupiterLend",
-          "displayName": "Jupiter Lend",
-          "chain": "solana",
-          "category": "lending-credit",
-          "defillamaId": "6600",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
-        },
-        {
           "handle": "JupiterExchange",
           "displayName": "Jupiter",
           "chain": "solana",
@@ -376,7 +364,7 @@
           "handle": "PhoenixTrade",
           "displayName": "Phoenix",
           "chain": "solana",
-          "category": "dex",
+          "category": "perps",
           "defillamaId": "parent#phoenix",
           "followers": 36735,
           "medianViews": 2595,
@@ -393,17 +381,6 @@
           "medianViews": 1169,
           "postsPerWeek": 0.23,
           "repliesPerDay": 0
-        },
-        {
-          "handle": "DriftProtocol",
-          "displayName": "Drift",
-          "chain": "solana",
-          "category": "perps",
-          "defillamaId": "parent#drift",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
         },
         {
           "handle": "ZetaMarkets",
@@ -505,17 +482,6 @@
           "repliesPerDay": 1.23
         },
         {
-          "handle": "carrot_fi",
-          "displayName": "Carrot",
-          "chain": "solana",
-          "category": "yield",
-          "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
-        },
-        {
           "handle": "Pumpfun",
           "displayName": "Pump.fun",
           "chain": "solana",
@@ -542,11 +508,11 @@
       "label": "Ethereum DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": 0.0369,
-        "topQuartileReachRate": 0.0569,
-        "medianEngagementRate": 0.0124,
-        "medianPostsPerWeek": 4.32,
-        "medianRepliesPerDay": 0.33
+        "medianReachRate": 0.0375,
+        "topQuartileReachRate": 0.059,
+        "medianEngagementRate": 0.0125,
+        "medianPostsPerWeek": 3.73,
+        "medianRepliesPerDay": 0.43
       },
       "peers": [
         {
@@ -561,15 +527,15 @@
           "repliesPerDay": null
         },
         {
-          "handle": "compoundfinance",
+          "handle": "Compound_xyz",
           "displayName": "Compound",
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#compound-finance",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "followers": 3861,
+          "medianViews": 2197,
+          "postsPerWeek": 2.34,
+          "repliesPerDay": 0.87
         },
         {
           "handle": "Morpho",
@@ -614,17 +580,6 @@
           "medianViews": 4773.5,
           "postsPerWeek": 7.46,
           "repliesPerDay": 0.27
-        },
-        {
-          "handle": "Fluid_Protocol",
-          "displayName": "Fluid",
-          "chain": "ethereum",
-          "category": "lending-credit",
-          "defillamaId": "parent#fluid",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
         },
         {
           "handle": "GearboxProtocol",
@@ -726,17 +681,6 @@
           "repliesPerDay": null
         },
         {
-          "handle": "RenzoProtocol",
-          "displayName": "Renzo",
-          "chain": "ethereum",
-          "category": "lst-restaking",
-          "defillamaId": "3933",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
-        },
-        {
           "handle": "KelpDAO",
           "displayName": "Kelp",
           "chain": "ethereum",
@@ -832,11 +776,11 @@
       "label": "Base DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": 0.0648,
-        "topQuartileReachRate": 0.0663,
-        "medianEngagementRate": 0.0166,
-        "medianPostsPerWeek": 0.93,
-        "medianRepliesPerDay": 0.07
+        "medianReachRate": 0.0617,
+        "topQuartileReachRate": 0.0883,
+        "medianEngagementRate": 0.0149,
+        "medianPostsPerWeek": 2.33,
+        "medianRepliesPerDay": 0.17
       },
       "peers": [
         {
@@ -851,28 +795,6 @@
           "repliesPerDay": 0.13
         },
         {
-          "handle": "aeroxyz",
-          "displayName": "Aerodrome",
-          "chain": "multichain",
-          "category": "dex",
-          "defillamaId": "parent#aero-protocol",
-          "followers": 136758,
-          "medianViews": 9287,
-          "postsPerWeek": 21.01,
-          "repliesPerDay": null
-        },
-        {
-          "handle": "avantisfi",
-          "displayName": "Avantis",
-          "chain": "base",
-          "category": "perps",
-          "defillamaId": null,
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
-        },
-        {
           "handle": "ExtraFi_io",
           "displayName": "Extra Finance",
           "chain": "base",
@@ -882,6 +804,26 @@
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
+        },
+        {
+          "handle": "HydrexFi",
+          "displayName": "Hydrex",
+          "chain": "base",
+          "category": "dex",
+          "followers": 11181,
+          "medianViews": 1284,
+          "postsPerWeek": 3.74,
+          "repliesPerDay": 0.2
+        },
+        {
+          "handle": "verantaxyz",
+          "displayName": "Veranta",
+          "chain": "base",
+          "category": "perps",
+          "followers": 98425,
+          "medianViews": 4115,
+          "postsPerWeek": 5.37,
+          "repliesPerDay": 1.37
         }
       ]
     },
@@ -890,11 +832,11 @@
       "label": "Arbitrum DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": 0.0301,
-        "topQuartileReachRate": 0.032,
-        "medianEngagementRate": 0.0109,
-        "medianPostsPerWeek": 3.15,
-        "medianRepliesPerDay": 0.55
+        "medianReachRate": 0.0339,
+        "topQuartileReachRate": 0.0548,
+        "medianEngagementRate": 0.0112,
+        "medianPostsPerWeek": 3.03,
+        "medianRepliesPerDay": 0.47
       },
       "peers": [
         {
@@ -909,17 +851,6 @@
           "repliesPerDay": 0.63
         },
         {
-          "handle": "CamelotDEX",
-          "displayName": "Camelot",
-          "chain": "arbitrum",
-          "category": "dex",
-          "defillamaId": "parent#camelot",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
-        },
-        {
           "handle": "Dolomite_io",
           "displayName": "Dolomite",
           "chain": "arbitrum",
@@ -931,15 +862,14 @@
           "repliesPerDay": 0.47
         },
         {
-          "handle": "JonesDAO_io",
-          "displayName": "Jones DAO",
+          "handle": "Ostium",
+          "displayName": "Ostium",
           "chain": "arbitrum",
-          "category": "yield",
-          "defillamaId": "1433",
-          "followers": null,
-          "medianViews": null,
-          "postsPerWeek": null,
-          "repliesPerDay": null
+          "category": "perps",
+          "followers": 59259,
+          "medianViews": 4482,
+          "postsPerWeek": 1.17,
+          "repliesPerDay": 0
         }
       ]
     },
@@ -1075,10 +1005,10 @@
       "label": "Multichain DeFi",
       "updatedAt": "2026-12-22",
       "baselines": {
-        "medianReachRate": 0.1857,
-        "topQuartileReachRate": 0.6342,
-        "medianEngagementRate": 0.0108,
-        "medianPostsPerWeek": 0.35,
+        "medianReachRate": 0.0679,
+        "topQuartileReachRate": 0.3404,
+        "medianEngagementRate": 0.0119,
+        "medianPostsPerWeek": 0.47,
         "medianRepliesPerDay": 0.09
       },
       "peers": [
@@ -1125,6 +1055,17 @@
           "medianViews": 7911,
           "postsPerWeek": 0.23,
           "repliesPerDay": 0
+        },
+        {
+          "handle": "aeroxyz",
+          "displayName": "Aero",
+          "chain": "multichain",
+          "category": "dex",
+          "defillamaId": "parent#aero-protocol",
+          "followers": 136758,
+          "medianViews": 9287,
+          "postsPerWeek": 21.01,
+          "repliesPerDay": null
         }
       ]
     },

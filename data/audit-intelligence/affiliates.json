@@ -3,9 +3,19 @@
     "updatedAt": "2026-12-22",
     "affiliates": [
       {
-        "handle": "JupiterLend",
+        "handle": "JUPCommunity",
+        "role": "ecosystem",
+        "note": "Official Jupiter community page; X affiliation badge links it to @JupiterExchange"
+      },
+      {
+        "handle": "jup_portfolio",
         "role": "sub-brand",
-        "note": "Jupiter's lending product"
+        "note": "Jupiter Portfolio; @JupiterExchange reply: \"Keep track of it all with @jup_portfolio\"; X affiliation badge links it to Jupiter"
+      },
+      {
+        "handle": "jupiter_earn",
+        "role": "sub-brand",
+        "note": "Jupiter Earn, home of Jupiter Lend; @JupiterExchange post tags @jupiter_earn on a borrowing explainer; X affiliation badge links it to Jupiter"
       }
     ]
   },
