@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { calibration } from "@/lib/intelligence";
-import { PILLAR_KEYS } from "@/lib/intelligence/schemas";
+import { GROK_ONLY_KEYS } from "@/lib/intelligence/schemas";
 
-export type CategoryKey = (typeof PILLAR_KEYS)[number];
+export type CategoryKey = (typeof GROK_ONLY_KEYS)[number];
 const CATEGORY_LABELS: Record<CategoryKey, string> = {
   positioning: "Positioning & Bio Clarity",
   hooks: "Hook & Content Quality",
@@ -10,8 +10,8 @@ const CATEGORY_LABELS: Record<CategoryKey, string> = {
   cadence: "Cadence & Conversation Mix",
 };
 
-/** The four weighted categories (weights come from calibration.json and total 100). Order is the display order. */
-export const CATEGORY_DEFS = PILLAR_KEYS.map((key) => ({ key, label: CATEGORY_LABELS[key], weight: calibration.pillarWeights[key] }));
+/** The Grok-only report's four weighted categories (weights come from calibration.json and total 100). Order is the display order. */
+export const CATEGORY_DEFS = GROK_ONLY_KEYS.map((key) => ({ key, label: CATEGORY_LABELS[key], weight: calibration.grokOnlyRubric.pillarWeights[key] }));
 
 export const MetricsModeSchema = z.enum(["qualitative", "exact"]);
 export type MetricsMode = z.infer<typeof MetricsModeSchema>;
@@ -32,7 +32,7 @@ export const AccountProfileSchema = z.object({
 export type AccountProfile = z.infer<typeof AccountProfileSchema>;
 
 export const CategoryScoreSchema = z.object({
-  key: z.enum(PILLAR_KEYS),
+  key: z.enum(GROK_ONLY_KEYS),
   /** 0–100 quality score for this category; weighted points are derived server-side. */
   score: z.number().int().min(0).max(100),
   verdict: z.string().min(1),

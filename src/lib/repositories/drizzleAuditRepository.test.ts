@@ -115,8 +115,8 @@ describe("DrizzleAuditRepository DefiLlama snapshot", () => {
     await repo.createAudit(audit("sum3", { status: "failed", createdAt: at(3) }));
     await repo.createAudit(audit("sum0", { status: "complete", createdAt: at(0) }));
     expect(await repo.listCompletedAudits(at(1))).toEqual([
-      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 80, provider: "v2", createdAt: at(2) },
-      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 60, provider: "v2", createdAt: at(1) },
+      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 80, grade: "", provider: "v2", createdAt: at(2) },
+      { targetHandle: "kamino", competitorHandle: "orca_so", overallScore: 60, grade: "", provider: "v2", createdAt: at(1) },
     ]);
   });
 });

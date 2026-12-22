@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { projectReach } from "@/lib/metrics/projection";
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
-import { costHeadline, formatViews, GAP_COPY } from "./copy";
+import { costHeadline, formatViews } from "./copy";
 import { PeerGroupCredit } from "./DefiLlama";
 
 /** What the gap costs, in views a month, with the maths in one line. */
@@ -17,7 +17,6 @@ export function CostBanner({ m }: { m: MeasuredSection }) {
     );
   }
   const c = costHeadline(l, m.benchmark, m.scopeLabel);
-  const topGaps = [...m.gapSizes].filter((g) => GAP_COPY[g.type] && g.shortfall > 0).sort((a, b) => b.shortfall - a.shortfall).slice(0, 3);
   return (
     <div className={"rounded-2xl border p-5 sm:p-6 " + (l.leading ? "border-accent/40 bg-accent/5" : "border-danger/40 bg-danger/5")}>
       <p className={"text-2xl font-bold tracking-tight sm:text-3xl " + (l.leading ? "text-accent" : "text-white")}>{c.headline}</p>
@@ -27,36 +26,61 @@ export function CostBanner({ m }: { m: MeasuredSection }) {
           <PeerGroupCredit m={m} />
         </div>
       )}
-      {l.leading && topGaps.length > 0 && (
-        <ul className="mt-3 space-y-1 text-sm text-neutral-300">
-          <li className="font-semibold text-white">Where you still leave reach on the table:</li>
-          {topGaps.map((g) => (
-            <li key={g.type}>• {GAP_COPY[g.type](Math.round(g.shortfall * 100))}</li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
 
-/** Sliders: what posting and replying more (or less) would do to monthly views. */
+/**
+ * The slider starting point: replace reposts with original posts, and lift replies to the peer top
+ * quarter. If neither adds anything, a 25% (at least +1) posting lift, so the projection is never +0 on load.
+ */
+export function recommendedRhythm(m: Pick<MeasuredSection, "target" | "peerQuartiles">): { postsPerWeek: number; repliesPerDay: number; why: string[] } {
+  const t = m.target.metrics;
+  const why: string[] = [];
+  const reposts = t.reposts30d ?? (t.repostShare != null && t.repostShare < 1 ? Math.round((t.repostShare / (1 - t.repostShare)) * t.posts30d) : 0);
+  const repostsPerWeek = Math.round((reposts / 30) * 7);
+  let ppw = Math.round(t.postsPerWeek);
+  if (repostsPerWeek >= 1) {
+    ppw += repostsPerWeek;
+    why.push(`swap your ~${repostsPerWeek} repost${repostsPerWeek === 1 ? "" : "s"} a week for original posts`);
+  }
+  // Never below today's rate (the slider moves in 0.1 steps).
+  let rpd = Math.round((t.repliesPerDay ?? 0) * 10) / 10;
+  const peerTop = m.peerQuartiles?.repliesPerDay?.p75 ?? null;
+  if (t.repliesPerDay != null && t.medianReplyViews && peerTop != null && peerTop > t.repliesPerDay + 0.5) {
+    rpd = Math.ceil(peerTop);
+    why.push(`reply ${rpd} times a day, the peer top quarter`);
+  }
+  if (!why.length) {
+    ppw = Math.round(t.postsPerWeek + Math.max(1, t.postsPerWeek * 0.25));
+    why.push(`post ${ppw} times a week (+25%)`);
+  }
+  return { postsPerWeek: ppw, repliesPerDay: rpd, why };
+}
+
+/** Sliders: what posting and replying more (or less) would do to monthly views. Starts at the recommended target. */
 export function RhythmCalculator({ m }: { m: MeasuredSection }) {
   const t = m.target.metrics;
-  // null = untouched: projections start from today's exact rhythm, so the delta starts at 0.
-  const [ppwSet, setPpw] = useState<number | null>(null);
-  const [rpdSet, setRpd] = useState<number | null>(null);
-  const ppw = ppwSet ?? Math.round(t.postsPerWeek);
+  const rec = recommendedRhythm(m);
+  const [ppw, setPpw] = useState<number>(rec.postsPerWeek);
   const repliesKnown = t.repliesPerDay != null;
-  const rpd = rpdSet ?? Math.round(t.repliesPerDay ?? 0);
-  const proj = projectReach(t, {
-    postsPerWeek: ppwSet ?? t.postsPerWeek,
-    repliesPerDay: repliesKnown && rpdSet != null ? rpdSet : (t.repliesPerDay ?? 0),
-  });
-  const maxPpw = Math.max(7, Math.ceil(t.postsPerWeek * 3));
+  const [rpd, setRpd] = useState<number>(rec.repliesPerDay);
+  const proj = projectReach(t, { postsPerWeek: ppw, repliesPerDay: repliesKnown ? rpd : (t.repliesPerDay ?? 0) });
+  const isRec = ppw === rec.postsPerWeek && rpd === rec.repliesPerDay;
+  const maxPpw = Math.max(7, Math.ceil(t.postsPerWeek * 3), rec.postsPerWeek + 3);
 
   return (
     <div className="rounded-2xl border border-line bg-panel p-6">
       <p className="font-semibold">What if you changed your rhythm?</p>
+      <p className="mt-1 text-sm text-neutral-300">
+        {isRec ? "Set to our recommended target: " : "Recommended target: "}
+        {rec.why.join(", and ")}.{" "}
+        {!isRec && (
+          <button type="button" onClick={() => { setPpw(rec.postsPerWeek); setRpd(rec.repliesPerDay); }} className="cursor-pointer text-accent underline underline-offset-2">
+            Back to it
+          </button>
+        )}
+      </p>
       <label className="mt-4 block text-sm text-neutral-300" htmlFor="ppw">
         Posts per week: <strong className="font-mono text-white">{ppw}</strong> <span className="text-muted">(now {t.postsPerWeek.toFixed(1)})</span>
       </label>
@@ -64,9 +88,9 @@ export function RhythmCalculator({ m }: { m: MeasuredSection }) {
       {repliesKnown && (
         <>
           <label className="mt-4 block text-sm text-neutral-300" htmlFor="rpd">
-            Replies per day: <strong className="font-mono text-white">{rpd}</strong> <span className="text-muted">(now {(t.repliesPerDay ?? 0).toFixed(1)})</span>
+            Replies per day: <strong className="font-mono text-white">{rpd.toFixed(1)}</strong> <span className="text-muted">(now {(t.repliesPerDay ?? 0).toFixed(1)})</span>
           </label>
-          <input id="rpd" type="range" min={0} max={20} step={1} value={rpd} onChange={(e) => setRpd(Number(e.target.value))} className="mt-2 w-full cursor-pointer accent-[var(--color-accent)]" />
+          <input id="rpd" type="range" min={0} max={Math.max(20, Math.ceil(rec.repliesPerDay) + 5)} step={0.1} value={rpd} onChange={(e) => setRpd(Number(e.target.value))} className="mt-2 w-full cursor-pointer accent-[var(--color-accent)]" />
         </>
       )}
       <p className="mt-5 text-2xl font-bold tabular-nums" aria-live="polite">

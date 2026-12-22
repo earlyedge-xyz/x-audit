@@ -114,6 +114,7 @@ export class DrizzleAuditRepository implements AuditRepository {
         targetHandle: audits.targetHandle,
         competitorHandle: audits.competitorHandle,
         overallScore: audits.overallScore,
+        grade: audits.grade,
         provider: audits.provider,
         createdAt: audits.createdAt,
       })

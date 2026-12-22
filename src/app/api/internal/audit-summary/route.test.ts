@@ -9,7 +9,7 @@ const { GET } = await import("./route");
 
 const call = (auth?: string) => GET(new NextRequest("http://x/api/internal/audit-summary", { headers: auth ? { authorization: auth } : {} }));
 const audit = (id: string, over: Partial<StoredAudit> = {}) =>
-  ({ id, targetHandle: id, competitorHandle: "orca_so", overallScore: 70, provider: "v2", status: "complete", createdAt: new Date(), ...over }) as StoredAudit;
+  ({ id, targetHandle: id, competitorHandle: "orca_so", overallScore: 70, grade: "Competitive", provider: "v2", status: "complete", createdAt: new Date(), ...over }) as StoredAudit;
 
 beforeEach(async () => {
   const repo = new MemoryRepo();

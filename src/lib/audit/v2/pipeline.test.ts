@@ -23,7 +23,7 @@ function accounts(handles: string[]): Map<string, AccountData> {
   for (const h of handles) {
     const k = h.toLowerCase();
     const posts = Array.from({ length: 10 }, (_, i) => makePost(`${k.length}${i}${k.charCodeAt(0)}`, 1000 * (i + 1), iso(i * 2 + 1)));
-    m.set(k, makeData(h, posts, { repliesFetched: true }));
+    m.set(k, { ...makeData(h, posts, { repliesFetched: true }), amplified: {} });
   }
   return m;
 }
@@ -104,9 +104,11 @@ describe("runPipeline", () => {
     expect(r.measured?.target.profile.handle).toBe("Kamino");
     expect(r.measured?.lostReach).not.toBeNull();
     expect(r.analysis?.gaps.map((g) => g.type)).toEqual(["observation"]);
-    expect(r.overallScore).toBe(70);
-    expect(r.grade).toBe("C+");
-    expect(a.overallScore).toBe(70);
+    // The score is the measured 100-point rubric, not the model's.
+    expect(r.overallScore).toBe(r.measured!.scores!.target.total);
+    expect(r.grade).toBe(r.measured!.scores!.target.tier);
+    expect(a.overallScore).toBe(r.overallScore);
+    expect(r.measured!.scores!.target.pillars).toHaveLength(5);
     expect(mocks.fetchAccounts).toHaveBeenCalledTimes(1);
     expect(mocks.fetchAccounts.mock.calls[0][1]).toMatchObject({ purpose: "audit", postsPerAccount: 150, repliesPerAccount: 50, includeReposts: true });
     expect(repo.snapshots.map((s) => s.handle).sort()).toEqual(["kamino", "orca_so"]);
@@ -118,6 +120,28 @@ describe("runPipeline", () => {
     const second = await startAudit({ ...params, competitorHandle: "MarginFi" }, repo);
     await runPipeline(second.id, repo);
     expect(mocks.fetchAccounts.mock.calls[1][0]).toEqual(["MarginFi"]);
+  });
+
+  it("refetches snapshots saved before post formats were recorded", async () => {
+    for (const h of ["Kamino", "orca_so"]) {
+      const old = { ...accounts([h]).get(h.toLowerCase())! };
+      delete old.amplified;
+      await repo.saveSnapshot(h, "audit", old, (await import("@/lib/metrics/account")).computeAccountMetrics(old, new Date()));
+    }
+    const { id } = await startAudit(params, repo);
+    await runPipeline(id, repo);
+    expect(mocks.fetchAccounts.mock.calls[0][0]).toEqual(["Kamino", "orca_so"]);
+  });
+
+  it("re-runs a cached report made before the 100-point scoring", async () => {
+    const a = await startAudit(params, repo);
+    await runPipeline(a.id, repo);
+    const stored = repo.audits.get(a.id)!;
+    const report = stored.report as import("./schema").AuditV2Report;
+    repo.audits.set(a.id, { ...stored, report: { ...report, measured: { ...report.measured!, scores: undefined as never } } });
+    const b = await startAudit(params, repo);
+    expect(b.cached).toBe(false);
+    expect(b.id).not.toBe(a.id);
   });
 
   it("runPipeline budget exhausted", async () => {
@@ -157,7 +181,7 @@ describe("runPipeline", () => {
     await retryAnalysis(id, repo);
     a = (await repo.getAuditById(id))!;
     expect(a.status).toBe("complete");
-    expect(a.grade).toBe("C+");
+    expect(a.grade).toBe((a.report as import("./schema").AuditV2Report).measured!.scores!.target.tier);
   });
 
   it("an account with no recent posts fails cleanly, with no model-written score", async () => {

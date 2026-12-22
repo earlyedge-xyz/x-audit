@@ -51,3 +51,20 @@ describe("pickComparisons", () => {
     expect(out[0]).toMatchObject({ key: "repliesPerDay", leader: "them", you: "0", them: "4.0", headline: "@b replies 4.0 times a day; you don't reply" });
   });
 });
+
+describe("quiet competitor fallback", () => {
+  it("benchmarks against the peer top quarter, and names it", async () => {
+    const { compareAgainstPeers } = await import("./compare");
+    const you = { profile: { handle: "Ondo", followers: 300_000 }, metrics: { postsPerWeek: 5, medianViews: 6000, medianLikes: 40, engagementPerView: 0.006, repliesPerDay: 0.2, bestPostId: null }, posts: [] };
+    const q = {
+      medianViews: { median: 8000, p75: 15000 }, viewsPerFollower: { median: 0.04, p75: 0.08 }, postsPerWeek: { median: 6, p75: 9 },
+      repliesPerDay: { median: 2, p75: 4 }, engagementPerView: { median: 0.01, p75: 0.015 }, medianLikes: { median: 60, p75: 120 },
+    };
+    const out = compareAgainstPeers(you, q, "the peer top quarter");
+    expect(out).toHaveLength(3);
+    expect(out.every((c) => c.leader === "them")).toBe(true);
+    expect(out[0].headline).toMatch(/^The peer top quarter /);
+    expect(out.find((c) => c.key === "viewsPerFollower")?.them).toBe("8.0%");
+    expect(out.some((c) => c.key === "followers" || c.key === "bestPost")).toBe(false);
+  });
+});

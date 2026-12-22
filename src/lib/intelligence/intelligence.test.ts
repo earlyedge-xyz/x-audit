@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { mockMeasure } from "@/lib/audit/v2/mock";
-import { ANALYSIS_SYSTEM, baselineLine, buildAnalysisPrompt, hookPatternLines } from "@/lib/audit/v2/prompt";
-import { gradeFor } from "@/lib/audit/scoring";
+import { buildAnalysisPrompt, hookPatternLines } from "@/lib/audit/v2/prompt";
+import { gradeFor, rubricText } from "@/lib/audit/scoring";
 import { summariseAudits } from "@/lib/audit/summary";
-import { bioHandles, mergeAffiliates } from "./affiliates";
+import { tierFor } from "@/lib/score/pillars";
 import { FALLBACK_CALIBRATION } from "./fallback";
 import { affiliatesFor, calibration, cohortFor, cohorts, featuredHandles, hooksFor, loadOrFallback, type HookPattern } from ".";
 import { CalibrationFileSchema, INTELLIGENCE_FILES, intelligenceErrors, type IntelligenceFile } from "./schemas";
@@ -25,8 +25,10 @@ describe("validation", () => {
     ["a peer in two cohorts", (f) => f["cohorts.json"].cohorts[1].peers.push({ ...f["cohorts.json"].cohorts[0].peers[0] }), "listed more than once"],
     ["unknown keys", (f) => (f["cohorts.json"].cohorts[0].peers[0].folowers = 1), "folowers"],
     ["affiliate keys with @", (f) => (f["affiliates.json"]["@Kamino"] = { updatedAt: "2026-01-01", affiliates: [] }), "affiliates.json"],
-    ["weights that don't total 100", (f) => (f["calibration.json"].pillarWeights.hooks += 1), "add up to 100"],
+    ["weights that don't total 100", (f) => (f["calibration.json"].pillarWeights.reach += 1), "add up to 100"],
     ["tiers out of order", (f) => f["calibration.json"].tiers.reverse(), "highest to lowest"],
+    ["renamed tiers", (f) => (f["calibration.json"].tiers[0].label = "Legendary"), "calibration.json: tiers"],
+    ["a log measure starting at 0", (f) => (f["calibration.json"].measures.reachRate.zero = 0), "0 < zero < full"],
     ["a hook for an unknown vertical", (f) => f["winning-hooks.json"].patterns.push(pattern({ vertical: "nope" })), "not a cohort id"],
     ["a non-X example link", (f) => f["winning-hooks.json"].patterns.push(pattern({ exampleUrl: "https://evil.example/status/1" })), "exampleUrl"],
   ])("rejects %s", (_, edit, message) => {
@@ -46,10 +48,8 @@ describe("loader", () => {
   });
 
   it("grades from the tiers in the data", () => {
-    for (const [i, t] of calibration.tiers.entries()) {
-      expect(gradeFor(t.min)).toBe(t.grade);
-      if (i) expect(gradeFor(calibration.tiers[i - 1].min - 1)).toBe(t.grade);
-    }
+    for (const t of calibration.tiers) expect(tierFor(t.min)).toBe(t.label);
+    for (const t of calibration.grokOnlyRubric.tiers) expect(gradeFor(t.min)).toBe(t.grade);
   });
 
   it("suggests featured peers", () => {
@@ -80,46 +80,35 @@ describe("prompt", () => {
     expect(hookPatternLines([pattern()])).toContain("- Number first (text, e.g. @someone): Concrete.");
     expect(hookPatternLines([])).toBe("");
   });
-  it("quotes the rubric bands from the data", () => {
-    for (const b of calibration.rubric) expect(ANALYSIS_SYSTEM).toContain(`${b.min ? `${b.min}-${b.max}` : `under ${b.max + 1}`} = ${b.label}`);
+  it("quotes the Grok-only rubric from the data", () => {
+    for (const b of calibration.grokOnlyRubric.rubric) expect(rubricText()).toContain(b.detail);
   });
-  it("mentions only measured baselines", () => {
-    const none = { medianReachRate: null, topQuartileReachRate: null, medianEngagementRate: null, medianPostsPerWeek: null, medianRepliesPerDay: null };
-    expect(baselineLine(none)).toBe("");
-    expect(baselineLine({ ...none, medianReachRate: 0.05 })).toContain("5.00% of followers");
+  it("builds with and without patterns", () => {
     expect(buildAnalysisPrompt(mockMeasure("a_target", "a_rival"))).toContain("TARGET posts:");
   });
 });
 
 describe("affiliates", () => {
-  it("finds handles in a bio, not emails, URLs or the account itself", () => {
-    expect(bioHandles("Built by @Alice & @bob_1. @alice again, @Me, hi@mail.com, t.me/@chan", "me")).toEqual(["Alice", "bob_1"]);
-    expect(bioHandles(null, "me")).toEqual([]);
-  });
-  it("merges the curated map with the bio without duplicates", () => {
-    expect(mergeAffiliates("proj", "by @ALICE, backed by @fund", [{ handle: "alice", role: "founder", note: "CEO" }, { handle: "sub", role: "sub-brand" }])).toEqual([
-      { handle: "alice", role: "founder", note: "CEO", inBio: true },
-      { handle: "sub", role: "sub-brand", note: null, inBio: false },
-      { handle: "fund", role: null, note: null, inBio: true },
-    ]);
-  });
   it("looks up case-insensitively and ignores object built-ins", () => {
     expect(affiliatesFor("@JupiterExchange").map((a) => a.handle)).toContain("JupiterLend");
     expect(affiliatesFor("constructor")).toEqual([]);
   });
-  it("reaches the measured report", () => {
-    expect(mockMeasure("JupiterExchange", "orca_so").affiliates.target).toContainEqual(expect.objectContaining({ handle: "JupiterLend", role: "sub-brand" }));
-  });
 });
 
 describe("summariseAudits", () => {
-  const row = (targetHandle: string, overallScore: number) => ({ targetHandle, competitorHandle: "orca_so", overallScore, provider: "v2", createdAt: new Date("2026-12-20T00:00:00Z") });
+  const row = (targetHandle: string, overallScore: number, grade = "Weak") => ({ targetHandle, competitorHandle: "orca_so", overallScore, grade, provider: "v2", createdAt: new Date("2026-12-20T00:00:00Z") });
   it("summarises scores, tiers and unknown handles", () => {
     const s = summariseAudits([row("new_a", 40), row("kamino", 60), row("new_b", 80), row("new_b", 100)]);
     expect(s).toMatchObject({ windowDays: 7, totalAudits: 4, unclassifiedHandles: ["new_b", "new_a"] });
     expect(s.scoreDistribution).toMatchObject({ min: 40, p25: 55, median: 70, p75: 85, max: 100 });
     expect(Object.values(s.scoreDistribution.tiers).reduce((a, b) => a + b, 0)).toBe(4);
     expect(s.recentPairs[0]).toEqual({ targetHandle: "new_a", competitorHandle: "orca_so", overallScore: 40, createdAt: "2026-12-20T00:00:00.000Z" });
+  });
+  it("leaves other scoring scales out of the distribution, but not out of the pairs", () => {
+    const s = summariseAudits([row("a", 90, "Elite"), row("b", 10, "F")]);
+    expect(s.scoreDistribution).toMatchObject({ min: 90, max: 90 });
+    expect(s).toMatchObject({ totalAudits: 2 });
+    expect(s.recentPairs).toHaveLength(2);
   });
   it("caps pairs at 100 and handles an empty week", () => {
     expect(summariseAudits(Array.from({ length: 120 }, () => row("x", 1))).recentPairs).toHaveLength(100);

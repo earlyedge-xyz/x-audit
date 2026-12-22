@@ -95,10 +95,15 @@ const LEVEL = 1.15;
 const ZERO_SCORE = Math.log(10);
 const times = (r: number) => (r >= 10 ? String(Math.round(r)) : r.toFixed(1).replace(/\.0$/, ""));
 
-/** The `n` most different numbers between you and the competitor, at most one per family, biggest difference first. */
-export function pickComparisons(you: CompareSide, them: CompareSide, n = 3): Comparison[] {
-  const other = `@${them.profile.handle}`;
-  const scored = METRICS.flatMap((m) => {
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * The `n` most different numbers between you and the other side, at most one per family, biggest
+ * difference first. `otherLabel` names the other side (default its @handle; e.g. "the peer top quarter").
+ */
+export function pickComparisons(you: CompareSide, them: CompareSide, n = 3, otherLabel?: string, skip: readonly string[] = []): Comparison[] {
+  const other = otherLabel ?? `@${them.profile.handle}`;
+  const scored = METRICS.filter((m) => !skip.includes(m.key)).flatMap((m) => {
     const a = m.get(you);
     const b = m.get(them);
     if (a == null || b == null || !Number.isFinite(a) || !Number.isFinite(b) || (a <= 0 && b <= 0)) return [];
@@ -111,7 +116,7 @@ export function pickComparisons(you: CompareSide, them: CompareSide, n = 3): Com
     if (leader === "level") headline = `Level with ${other} on ${m.noun}`;
     else if (lo === 0) headline = m.zero ? m.zero(leader, m.fmt(hi), other) : leader === "them" ? `${other}: ${m.fmt(hi)}, you: 0` : `You: ${m.fmt(hi)}, ${other}: 0`;
     else headline = m.lead(leader, times(ratio), other);
-    return [{ m, score, c: { key: m.key, label: m.label, you: m.fmt(a), them: m.fmt(b), youValue: a, themValue: b, leader, headline } }];
+    return [{ m, score, c: { key: m.key, label: m.label, you: m.fmt(a), them: m.fmt(b), youValue: a, themValue: b, leader, headline: capital(headline) } }];
   });
   // Stable sort keeps list order for ties (most familiar numbers first).
   scored.sort((x, y) => y.score - x.score);
@@ -124,4 +129,36 @@ export function pickComparisons(you: CompareSide, them: CompareSide, n = 3): Com
     if (out.length === n) break;
   }
   return out;
+}
+
+/** Fewer posts than this in 30 days and the competitor is too quiet to benchmark against. */
+export const QUIET_COMPETITOR_POSTS = 5;
+
+type Quartiles = { medianViews: Band; viewsPerFollower: Band; postsPerWeek: Band; repliesPerDay: Band; engagementPerView: Band; medianLikes: Band } | null;
+type Band = { median: number; p75: number } | null;
+
+/** A stand-in side built from the peer top quarter (75th percentile) of each metric. */
+export function peerTopQuarterSide(q: NonNullable<Quartiles>): CompareSide {
+  return {
+    profile: { handle: "peers", followers: null },
+    metrics: {
+      postsPerWeek: q.postsPerWeek?.p75 ?? 0,
+      medianViews: q.medianViews?.p75 ?? null,
+      medianLikes: q.medianLikes?.p75 ?? null,
+      engagementPerView: q.engagementPerView?.p75 ?? null,
+      repliesPerDay: q.repliesPerDay?.p75 ?? null,
+      bestPostId: null,
+    },
+    posts: [],
+  };
+}
+
+/** Views per follower for the peer side comes straight from the quartiles (it has no follower count). */
+export function compareAgainstPeers(you: CompareSide, q: NonNullable<Quartiles>, label: string, n = 3): Comparison[] {
+  const side = peerTopQuarterSide(q);
+  const vpf = q.viewsPerFollower?.p75;
+  // Give the stand-in a notional follower count that reproduces the peer top-quarter reach rate.
+  if (vpf && side.metrics.medianViews) side.profile.followers = side.metrics.medianViews / vpf;
+  // Followers and best post have no peer-quartile equivalent: the stand-in side has neither.
+  return pickComparisons(you, side, n, label, ["followers", "bestPost"]);
 }

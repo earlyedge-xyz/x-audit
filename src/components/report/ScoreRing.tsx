@@ -1,4 +1,4 @@
-import { scoreTone } from "@/lib/intelligence/scoreTone";
+import { scoreTone } from "@/lib/intelligence/display";
 
 const TONE_COLOR = { good: "var(--color-accent)", fair: "var(--color-warn)", poor: "var(--color-danger)" };
 

@@ -7,6 +7,7 @@ export interface PeerMetrics {
   displayName: string | null;
   curated: boolean;
   metrics: AccountMetrics;
+  followers?: number | null;
 }
 
 export interface Benchmark {
@@ -98,7 +99,6 @@ export function measuredGapSizes(target: AccountMetrics, peers: PeerMetrics[]): 
   // Peers without reply data (e.g. from the weekly refresh) are left out, never counted as 0.
   const peerReplies = median(peers.map((p) => p.metrics.repliesPerDay).filter((v): v is number => v != null));
   return [
-    gap("hooks", shortfall(target.medianViews, target.p75Views)),
     gap("cadence", shortfall(target.postsPerWeek, peerCadence)),
     ...(target.repliesPerDay != null && peerReplies != null ? [gap("replies", shortfall(target.repliesPerDay, peerReplies))] : []),
     gap("repostCrowding", Math.max(0, Math.min(1, target.repostShare ?? 0))),

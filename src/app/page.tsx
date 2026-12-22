@@ -1,7 +1,7 @@
 import { AuditForm } from "@/components/AuditForm";
 import { SiteHeader } from "@/components/SiteHeader";
-import { CATEGORY_DEFS } from "@/lib/audit/schema";
-import { featuredHandles } from "@/lib/intelligence";
+import { calibration, featuredHandles } from "@/lib/intelligence";
+import { PILLARS } from "@/lib/score/rubric";
 
 export default function Home() {
   const turnstileSiteKey =
@@ -19,15 +19,19 @@ export default function Home() {
             Find out why your X account <span className="text-accent">isn&apos;t converting.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-neutral-300">
-            Enter your handle and a competitor&apos;s. We review your recent posts on live X data and send back a scored audit with blunt
+            Enter your handle and a competitor&apos;s. We measure your last 30 days on live X data, score you and them out of 100, and send back an audit with blunt
             fixes and a 14-day plan you can ship.
           </p>
 
-          <ul className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
-            {CATEGORY_DEFS.map((c) => (
-              <li key={c.key} className="flex items-center justify-between rounded-xl border border-line bg-panel/70 px-4 py-3">
-                <span className="text-sm text-neutral-200">{c.label}</span>
-                <span className="font-mono text-xs text-accent">{c.weight} pts</span>
+          <p className="mt-10 font-mono text-xs uppercase tracking-widest text-muted">Scored out of 100 · 5 pillars · follower-normalised</p>
+          <ul className="mt-3 grid max-w-xl gap-3 sm:grid-cols-2">
+            {PILLARS.map((p) => (
+              <li key={p.key} className="rounded-xl border border-line bg-panel/70 px-4 py-3">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-neutral-200">{p.label}</span>
+                  <span className="font-mono text-xs text-accent">{calibration.pillarWeights[p.key]} pts</span>
+                </span>
+                <span className="mt-1 block text-xs text-muted">{p.blurb}</span>
               </li>
             ))}
           </ul>

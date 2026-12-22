@@ -4,7 +4,6 @@ import type { AnalysisSection } from "./schema";
 
 const base: AnalysisSection = {
   summary: "s",
-  categories: [],
   gaps: [],
   rewrites: [],
   topics: [],

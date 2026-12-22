@@ -1,7 +1,7 @@
-import { gradeFor } from "@/lib/audit/scoring";
 import { calibration, findPeer } from "@/lib/intelligence";
 import { percentile } from "@/lib/metrics/account";
 import type { AuditSummaryRow } from "@/lib/repositories/types";
+import { tierFor } from "@/lib/score/pillars";
 
 export const SUMMARY_WINDOW_DAYS = 7;
 const MAX_PAIRS = 100;
@@ -15,7 +15,10 @@ export interface AuditSummary {
   totalAudits: number;
   /** Audited accounts (targets and competitors, lowercase) missing from cohorts.json, most audited first. */
   unclassifiedHandles: string[];
-  /** Score stats are null when there were no audits. `tiers` has every current grade. */
+  /**
+   * Only audits scored with the measured 5-pillar rubric, so it can cover fewer than totalAudits
+   * (Grok-only and older reports used another scale). Stats are null when there are none.
+   */
   scoreDistribution: { min: number | null; median: number | null; p25: number | null; p75: number | null; max: number | null; tiers: Record<string, number> };
   /** Newest first, at most 100. */
   recentPairs: { targetHandle: string; competitorHandle: string; overallScore: number; createdAt: string }[];
@@ -23,9 +26,11 @@ export interface AuditSummary {
 
 /** `rows`: completed audits in the window, newest first. */
 export function summariseAudits(rows: AuditSummaryRow[]): AuditSummary {
-  const scores = rows.map((r) => r.overallScore);
-  const tiers = Object.fromEntries(calibration.tiers.map((t) => [t.grade, 0]));
-  for (const s of scores) tiers[gradeFor(s)]++;
+  // Those audits store a tier name as their grade; the others store a letter.
+  const labels = new Set<string>(calibration.tiers.map((t) => t.label));
+  const scores = rows.filter((r) => labels.has(r.grade)).map((r) => r.overallScore);
+  const tiers: Record<string, number> = Object.fromEntries(calibration.tiers.map((t) => [t.label, 0]));
+  for (const s of scores) tiers[tierFor(s)]++;
   const unclassified = new Map<string, number>();
   for (const h of rows.flatMap((r) => [r.targetHandle, r.competitorHandle])) {
     if (!findPeer(h)) unclassified.set(h, (unclassified.get(h) ?? 0) + 1);

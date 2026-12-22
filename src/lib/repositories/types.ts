@@ -24,7 +24,7 @@ export interface StoredAudit {
   pipeline: string;
 }
 
-export type AuditSummaryRow = Pick<StoredAudit, "targetHandle" | "competitorHandle" | "overallScore" | "provider" | "createdAt">;
+export type AuditSummaryRow = Pick<StoredAudit, "targetHandle" | "competitorHandle" | "overallScore" | "grade" | "provider" | "createdAt">;
 
 export interface AuditRequestLog {
   auditId: string | null;

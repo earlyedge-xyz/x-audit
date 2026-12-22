@@ -63,11 +63,11 @@ describe("severity and gaps", () => {
     expect(severityFor(0.2)).toBe("medium");
     expect(severityFor(0.19)).toBe("low");
   });
-  it("measures hooks, cadence, replies and repost crowding", () => {
+  it("measures cadence, replies and repost crowding, never the account against its own best posts", () => {
     const peers = [peer("a", { postsPerWeek: 10, repliesPerDay: 4 }), peer("b", { postsPerWeek: 14, repliesPerDay: 2 }), peer("c", { postsPerWeek: 2, repliesPerDay: 0 })];
     const gaps = measuredGapSizes(m({ medianViews: 500, p75Views: 1000, postsPerWeek: 5, repliesPerDay: 1, repostShare: 0.25 }), peers);
     const by = Object.fromEntries(gaps.map((g) => [g.type, g]));
-    expect(by.hooks).toMatchObject({ shortfall: 0.5, severity: "high" });
+    expect(by.hooks).toBeUndefined();
     expect(by.cadence.shortfall).toBeCloseTo(0.5, 10);
     expect(by.replies.shortfall).toBeCloseTo(0.5, 10);
     expect(by.repostCrowding).toMatchObject({ shortfall: 0.25, severity: "medium" });

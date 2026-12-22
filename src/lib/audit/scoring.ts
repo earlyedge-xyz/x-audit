@@ -1,14 +1,15 @@
 import { calibration } from "@/lib/intelligence";
 import { CATEGORY_DEFS, type ProviderAudit, type ScoredCategory } from "./schema";
 
+/** Letter grade for the Grok-only report. Measured reports use tierFor (lib/score/pillars). */
 export function gradeFor(score: number): string {
-  const { tiers } = calibration;
+  const { tiers } = calibration.grokOnlyRubric;
   return (tiers.find((t) => score >= t.min) ?? tiers[tiers.length - 1]).grade;
 }
 
 /** The rubric as prompt text, e.g. "85-95 category leader; … under 50 weak". */
-export function rubricText(field: "label" | "detail"): string {
-  return calibration.rubric.map((b) => `${b.min === 0 ? `under ${b.max + 1}` : `${b.min}-${b.max}`} = ${b[field]}`).join("; ");
+export function rubricText(): string {
+  return calibration.grokOnlyRubric.rubric.map((b) => `${b.min === 0 ? `under ${b.max + 1}` : `${b.min}-${b.max}`} = ${b.detail}`).join("; ");
 }
 
 /** Converts per-category 0–100 scores into weighted points; computes overall deterministically. */

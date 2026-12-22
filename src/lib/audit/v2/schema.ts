@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { AuditReportSchema, QuickWinSchema, ScoredCategorySchema } from "@/lib/audit/schema";
-import { AFFILIATE_ROLES, PILLAR_KEYS } from "@/lib/intelligence/schemas";
+import { AFFILIATE_ROLES, PILLAR_KEYS, TIER_LABELS } from "@/lib/intelligence/schemas";
 
 export const PIPELINE_VERSION = "v2";
 
@@ -18,6 +18,9 @@ export const ScrapedPostSchema = z.object({
   reposts: z.number(),
   quotes: z.number(),
   bookmarks: z.number(),
+  format: z.enum(["text", "thread", "media", "quote", "link"]).optional(),
+  inReplyTo: z.string().nullable().optional(),
+  conversationId: z.string().nullable().optional(),
 });
 
 export const ScrapedProfileSchema = z.object({
@@ -26,6 +29,8 @@ export const ScrapedProfileSchema = z.object({
   bio: z.string().nullable(),
   followers: z.number().nullable(),
   avatarUrl: z.string().nullable(),
+  affiliateOf: z.string().nullable().optional(),
+  affiliatesCount: z.number().nullable().optional(),
 });
 
 export const AccountMetricsSchema = z.object({
@@ -42,6 +47,13 @@ export const AccountMetricsSchema = z.object({
   repliesPerDay: z.number().nullable(),
   medianReplyViews: z.number().nullable(),
   repostShare: z.number().nullable(),
+  reposts30d: z.number().nullable().optional(),
+  spikeShare: z.number().nullable().optional(),
+  medianEngagementRate: z.number().nullable().optional(),
+  repliesPer1kViews: z.number().nullable().optional(),
+  hookPassRate: z.number().nullable().optional(),
+  formats: z.array(z.object({ format: z.enum(["text", "thread", "media", "quote", "link"]), posts: z.number(), medianViews: z.number().nullable() })).optional(),
+  replyMix: z.object({ external: z.number(), underOwnPosts: z.number(), ownThreads: z.number() }).nullable().optional(),
   postsCapped: z.boolean().default(false),
 });
 
@@ -52,6 +64,8 @@ export const AccountSectionSchema = z.object({
   posts: z.array(ScrapedPostSchema),
   /** false when reply numbers couldn't be fetched (then they are unknown, not zero). */
   repliesFetched: z.boolean(),
+  /** Best and weakest reply to another account's conversation (for the reply breakdown). */
+  replyExamples: z.array(ScrapedPostSchema).default([]),
 });
 export type AccountSection = z.infer<typeof AccountSectionSchema>;
 
@@ -72,6 +86,55 @@ export const GapSizeSchema = z.object({
   severity: z.enum(["high", "medium", "low"]),
 });
 
+export const AccountScoreSchema = z.object({
+  total: z.number(),
+  tier: z.enum(TIER_LABELS),
+  pillars: z.array(
+    z.object({
+      key: z.enum(PILLAR_KEYS),
+      label: z.string(),
+      score: z.number(),
+      max: z.number(),
+      parts: z.array(z.object({ label: z.string(), value: z.string(), points: z.number(), max: z.number() })),
+      notes: z.array(z.string()),
+    }),
+  ),
+});
+const AffiliateCheckSchema = z.object({
+  checked: z.boolean(),
+  list: z.array(
+    z.object({
+      handle: z.string(),
+      displayName: z.string().nullable(),
+      avatarUrl: z.string().nullable(),
+      followers: z.number().nullable(),
+      posts30d: z.number().nullable(),
+      amplifications: z.number().nullable(),
+      source: z.enum(["curated", "x-affiliate", "bio"]),
+      role: z.enum(AFFILIATE_ROLES).optional(),
+      note: z.string().optional(),
+    }),
+  ),
+  xAffiliatesCount: z.number().nullable(),
+});
+export const FindingSchema = z.object({
+  type: z.enum(["repostBloat", "spikeDependency", "lowReachRate", "weakReplyDiscovery", "underusedFormat", "noAffiliateAmplification"]),
+  title: z.string(),
+  evidence: z.string(),
+  severity: z.enum(["high", "medium", "low"]),
+  fix: z.string(),
+});
+const Band = z.object({ median: z.number(), p75: z.number() }).nullable();
+const PeerQuartilesSchema = z.object({
+  count: z.number(),
+  medianViews: Band,
+  viewsPerFollower: Band,
+  postsPerWeek: Band,
+  repliesPerDay: Band,
+  engagementPerView: Band,
+  medianLikes: Band,
+});
+
 /** DefiLlama data shown in a report. Every place this is rendered credits DefiLlama with a link. */
 export const FundamentalsSchema = z.object({
   source: z.literal("defillama"),
@@ -87,16 +150,6 @@ export const FundamentalsSchema = z.object({
   rows: z.array(z.object({ handle: z.string(), project: z.string(), slug: z.string(), tvl: z.number(), medianViews: z.number(), you: z.boolean() })),
 });
 export type Fundamentals = z.infer<typeof FundamentalsSchema>;
-
-/** Accounts linked to a project: our curated map merged with handles its bio mentions. */
-export const AffiliateItemSchema = z.object({
-  handle: z.string(),
-  /** null when only the bio mentions it. */
-  role: z.enum(AFFILIATE_ROLES).nullable(),
-  note: z.string().nullable(),
-  inBio: z.boolean(),
-});
-export type AffiliateItem = z.infer<typeof AffiliateItemSchema>;
 
 export const MeasuredSectionSchema = z.object({
   target: AccountSectionSchema,
@@ -127,8 +180,13 @@ export const MeasuredSectionSchema = z.object({
   gapSizes: z.array(GapSizeSchema),
   /** DefiLlama TVL vs X views among peers DefiLlama tracks; null when not enough data. */
   fundamentals: FundamentalsSchema.nullable().default(null),
-  /** Affiliates & ecosystem; empty on reports made before this section existed. */
-  affiliates: z.object({ target: z.array(AffiliateItemSchema), competitor: z.array(AffiliateItemSchema) }).default({ target: [], competitor: [] }),
+  /** 100-point scores from measured data (null on reports made before the 5-pillar rubric). */
+  scores: z.object({ target: AccountScoreSchema, competitor: AccountScoreSchema }).nullable().default(null),
+  affiliates: z.object({ target: AffiliateCheckSchema, competitor: AffiliateCheckSchema }).nullable().default(null),
+  /** The target's measured failure modes, most severe first. */
+  findings: z.array(FindingSchema).default([]),
+  /** Median and top quarter of curated peers (benchmarks the comparisons when the competitor barely posts). */
+  peerQuartiles: PeerQuartilesSchema.nullable().default(null),
 });
 export type MeasuredSection = z.infer<typeof MeasuredSectionSchema>;
 
@@ -146,12 +204,10 @@ const Topic = z.object({
   competitorPostIds: z.array(z.string()),
   peerPostIds: z.array(z.string()),
 });
-const CategoryScore = z.object({ key: z.enum(PILLAR_KEYS), score: z.number().int().min(0).max(100), verdict: z.string().min(1) });
 
 /** What the model must return (bounds enforced; we retry once if it doesn't fit). */
 export const AnalysisOutputSchema = z.object({
   summary: z.string().min(1),
-  categories: z.array(CategoryScore).length(4),
   gaps: z.array(GapItem).min(3).max(7),
   rewrites: z.array(Rewrite).max(3),
   topics: z.array(Topic).max(8),

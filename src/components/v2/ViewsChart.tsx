@@ -41,10 +41,16 @@ export function ViewsChart({ m }: { m: MeasuredSection }) {
 
   return (
     <figure className="rounded-2xl border border-line bg-panel p-4 sm:p-6">
-      <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-neutral-300">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS.you }} />@{m.target.profile.handle} (you)</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS.them }} />@{m.competitor.profile.handle}</span>
-        {bench != null && <span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-neutral-500" />{benchmarkLabel(m.benchmark)}: {formatViews(bench)} / post</span>}
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-300">
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS.you }} aria-hidden="true" />@{m.target.profile.handle} (you)</span>
+        <span className="text-neutral-600" aria-hidden="true">·</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS.them }} aria-hidden="true" />@{m.competitor.profile.handle}</span>
+        {bench != null && (
+          <>
+            <span className="text-neutral-600" aria-hidden="true">·</span>
+            <span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-neutral-500" aria-hidden="true" />{benchmarkLabel(m.benchmark)}: {formatViews(bench)} / post</span>
+          </>
+        )}
       </div>
       <div className="relative">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Views per post over the last 30 days, you versus your competitor">

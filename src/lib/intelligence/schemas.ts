@@ -7,8 +7,12 @@ import { CATEGORIES, CHAINS } from "@/lib/peers/taxonomy";
  * misspelt or unexpected key in a bot PR fails `npm run validate:intelligence`.
  */
 
-/** The four scoring pillars, in display order. Labels live in lib/audit/schema.ts, weights in calibration.json. */
-export const PILLAR_KEYS = ["positioning", "hooks", "narrativeGap", "cadence"] as const;
+/** The five scoring pillars, in display order. Labels live in lib/score/rubric.ts, weights in calibration.json. */
+export const PILLAR_KEYS = ["reach", "engagement", "content", "replies", "affiliates"] as const;
+/** Tier names, best first. Fixed (reports store them and colours depend on them); their cutoffs are in calibration.json. */
+export const TIER_LABELS = ["Elite", "Strong", "Competitive", "Developing", "Weak"] as const;
+/** Categories Grok scores in the Grok-only report (used when post data can't be fetched). */
+export const GROK_ONLY_KEYS = ["positioning", "hooks", "narrativeGap", "cadence"] as const;
 /** Vertical for hook patterns that work anywhere. */
 export const GENERAL_VERTICAL = "general";
 
@@ -110,35 +114,101 @@ export const WinningHooksFileSchema = z.strictObject({ updatedAt: UpdatedAt, pat
 
 const Score = z.number().int().min(0).max(100);
 
-export const CalibrationFileSchema = z
-  .strictObject({
-    updatedAt: UpdatedAt,
-    /** Grade cutoffs, highest first. The last one starts at 0. */
-    tiers: z.array(z.strictObject({ grade: Text(3), min: Score })).min(2),
-    /** Points per pillar; they add up to 100. */
-    pillarWeights: z.strictObject(Object.fromEntries(PILLAR_KEYS.map((k) => [k, Score])) as Record<(typeof PILLAR_KEYS)[number], typeof Score>),
-    /** Score bands quoted to the model when it scores a pillar, highest first. */
-    rubric: z.array(z.strictObject({ min: Score, max: Score, label: Text(80), detail: Text(300) }).refine((b) => b.min <= b.max, { message: "min must not exceed max" })).min(1),
-    thresholds: z.strictObject({
-      /** Shortfall (0-1) at which a measured gap counts as high / medium. */
-      gapSeverity: z.strictObject({ high: z.number().gt(0).max(1), medium: z.number().gt(0).max(1) }).refine((s) => s.high > s.medium, { message: "high must be above medium" }),
-      /** Peers needed before their top quarter is used as the benchmark. */
-      minBenchmarkPeers: z.number().int().min(2).max(20),
-      /** Overall score from which the ring is green / amber (red below). */
-      scoreColors: z.strictObject({ good: Score, fair: Score }).refine((s) => s.good > s.fair, { message: "good must be above fair" }),
-    }),
-    /** Why the values are what they are. For people and the bot; never sent to the model. */
-    notes: z.string().max(1000),
-  })
-  .superRefine((c, ctx) => {
-    c.tiers.forEach((t, i) => {
-      if (i && t.min >= c.tiers[i - 1].min) ctx.addIssue({ code: "custom", path: ["tiers", i, "min"], message: "tiers must go from highest to lowest" });
-    });
-    for (const i of duplicates(c.tiers.map((t) => t.grade))) ctx.addIssue({ code: "custom", path: ["tiers", i, "grade"], message: "duplicate grade" });
-    if (c.tiers.at(-1)?.min !== 0) ctx.addIssue({ code: "custom", path: ["tiers"], message: "the lowest tier must start at 0" });
-    const total = PILLAR_KEYS.reduce((s, k) => s + c.pillarWeights[k], 0);
-    if (total !== 100) ctx.addIssue({ code: "custom", path: ["pillarWeights"], message: `weights must add up to 100 (got ${total})` });
+function weights<K extends string>(keys: readonly K[]) {
+  return z.strictObject(Object.fromEntries(keys.map((k) => [k, Score])) as Record<K, typeof Score>).superRefine((w, ctx) => {
+    const total = Object.values<number>(w as Record<string, number>).reduce((s, v) => s + v, 0);
+    if (total !== 100) ctx.addIssue({ code: "custom", message: `weights must add up to 100 (got ${total})` });
   });
+}
+
+/** Cutoffs highest first, the last at 0. */
+function checkDescending(tiers: { min: number }[], ctx: z.RefinementCtx) {
+  tiers.forEach((t, i) => {
+    if (i && t.min >= tiers[i - 1].min) ctx.addIssue({ code: "custom", path: [i, "min"], message: "tiers must go from highest to lowest" });
+  });
+  if (tiers.at(-1)?.min !== 0) ctx.addIssue({ code: "custom", message: "the lowest tier must start at 0" });
+}
+
+/**
+ * How one measure turns into points: none at `zero`, all at `full` (which is the lower of the two
+ * when less is better). `points` is its share of the pillar, scaled to the pillar's weight.
+ */
+const Measure = z
+  .strictObject({ zero: z.number().nonnegative(), full: z.number().nonnegative(), points: z.number().positive() })
+  .refine((m) => m.zero !== m.full, { message: "zero and full must differ" });
+/** Same, on a log scale, so `zero` can't be 0. */
+const LogMeasure = Measure.refine((m) => m.zero > 0 && m.full > m.zero, { message: "must have 0 < zero < full" });
+
+const Limit = z.strictObject({ medium: z.number().nonnegative(), high: z.number().nonnegative() });
+const Above = Limit.refine((l) => l.high > l.medium, { message: "high must be above medium" });
+const Below = Limit.refine((l) => l.high < l.medium, { message: "high must be below medium" });
+const Fraction = z.number().min(0).max(1);
+
+export const CalibrationFileSchema = z.strictObject({
+  updatedAt: UpdatedAt,
+  /** Cutoffs of the five tiers for the overall 0-100 score. */
+  tiers: z
+    .array(z.strictObject({ label: z.enum(TIER_LABELS), min: Score }))
+    .superRefine((tiers, ctx) => {
+      if (tiers.map((t) => t.label).join() !== TIER_LABELS.join()) ctx.addIssue({ code: "custom", message: `must list exactly ${TIER_LABELS.join(", ")}, in that order` });
+      checkDescending(tiers, ctx);
+    }),
+  /** Points per pillar; they add up to 100. */
+  pillarWeights: weights(PILLAR_KEYS),
+  measures: z.strictObject({
+    reachRate: LogMeasure,
+    spikeShare: Measure,
+    engagementRate: LogMeasure,
+    repliesPer1kViews: LogMeasure,
+    repostShare: Measure,
+    hookPassRate: Measure,
+    formatRoi: Measure,
+    repliesPerDay: Measure,
+    replyReach: LogMeasure,
+    externalReplyShare: Measure,
+    activeAffiliates: Measure,
+    amplifyingAffiliates: Measure,
+    affiliateAudience: Measure,
+  }),
+  /** Where a measured finding appears (medium) and turns severe (high). */
+  findings: z.strictObject({
+    repostShare: Above,
+    spikeShare: Above,
+    /** Used only when neither measured peers nor a cohort baseline are available. */
+    reachRate: Below,
+    repliesPerDay: Below,
+    externalReplyShare: Below,
+    formatLift: Above,
+  }),
+  thresholds: z.strictObject({
+    /** Shortfall (0-1) at which a measured gap counts as high / medium. */
+    gapSeverity: Above,
+    /** Peers needed before their numbers are used as a benchmark. */
+    minBenchmarkPeers: z.number().int().min(2).max(20),
+    /** Posts needed before a format's median counts. */
+    minFormatPosts: z.number().int().min(2).max(20),
+    /** A winning format is underused below this share of posts. */
+    underusedFormatShare: Fraction,
+    /** Share of the pillar given when replies couldn't be read. */
+    unknownRepliesFraction: Fraction,
+    /** Share of the pillar given when no affiliates were found or checked. */
+    noAffiliatesFraction: Fraction,
+  }),
+  /** The older 4-category rubric, scored by Grok when post data can't be fetched. */
+  grokOnlyRubric: z.strictObject({
+    tiers: z.array(z.strictObject({ grade: Text(3), min: Score })).min(2).superRefine((tiers, ctx) => {
+      for (const i of duplicates(tiers.map((t) => t.grade))) ctx.addIssue({ code: "custom", path: [i, "grade"], message: "duplicate grade" });
+      checkDescending(tiers, ctx);
+    }),
+    pillarWeights: weights(GROK_ONLY_KEYS),
+    /** Score bands quoted to the model, highest first. */
+    rubric: z.array(z.strictObject({ min: Score, max: Score, label: Text(80), detail: Text(300) }).refine((b) => b.min <= b.max, { message: "min must not exceed max" })).min(1),
+    /** Score from which it's shown green / amber (red below). */
+    scoreColors: z.strictObject({ good: Score, fair: Score }).refine((s) => s.good > s.fair, { message: "good must be above fair" }),
+  }),
+  /** Why the values are what they are. For people and the bot; never sent to the model. */
+  notes: z.string().max(1000),
+});
 
 export type Peer = z.infer<typeof PeerSchema>;
 export type Baselines = z.infer<typeof BaselinesSchema>;

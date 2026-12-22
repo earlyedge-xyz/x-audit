@@ -58,10 +58,3 @@ export function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
-/** One-line description of each measured gap, given the shortfall in percent. */
-export const GAP_COPY: Record<string, (pct: number) => string> = {
-  hooks: (p) => `Your typical post gets ${p}% fewer views than your own best quarter of posts.`,
-  cadence: (p) => `You post ${p}% less often than the peer median.`,
-  replies: (p) => `You reply ${p}% less than the peer median.`,
-  repostCrowding: (p) => `${p}% of your feed is reposts, which earn you no views of your own.`,
-};

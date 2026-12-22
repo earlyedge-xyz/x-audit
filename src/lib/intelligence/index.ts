@@ -23,7 +23,7 @@ import {
 
 /**
  * Typed access to data/audit-intelligence/ (bundled at build time). Server code only: client
- * components take what they need as props, or use ./scoreTone, so the peer list isn't shipped
+ * components take what they need as props, or use ./display, so the peer list isn't shipped
  * to browsers.
  */
 

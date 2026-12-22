@@ -53,7 +53,7 @@ export class MemoryRepo implements AuditRepository {
     return [...this.audits.values()]
       .filter((a) => a.status === "complete" && a.createdAt >= since)
       .sort((x, y) => y.createdAt.getTime() - x.createdAt.getTime())
-      .map(({ targetHandle, competitorHandle, overallScore, provider, createdAt }) => ({ targetHandle, competitorHandle, overallScore, provider, createdAt }));
+      .map(({ targetHandle, competitorHandle, overallScore, grade, provider, createdAt }) => ({ targetHandle, competitorHandle, overallScore, grade, provider, createdAt }));
   }
   async logRequest(e: AuditRequestLog) {
     this.requests.push({ ...e, createdAt: new Date() });
