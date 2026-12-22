@@ -1,19 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { makeData } from "@/test/fixtures";
+import { affiliatesFor } from "@/lib/intelligence";
 import { detectAffiliates, summariseAffiliate } from "./affiliates";
 
 const profile = (bio: string, affiliateOf: string | null = null) => ({ handle: "Ondo", displayName: "Ondo", bio, followers: 1000, avatarUrl: null, affiliateOf });
 
 describe("detectAffiliates", () => {
   it("reads X's affiliate label first, then @handles in the bio", () => {
-    expect(detectAffiliates(profile("Founder @nathanallman. Docs: docs.ondo.finance. Built by @OndoLabs", "ondofoundation"))).toEqual([
+    expect(detectAffiliates(profile("Founder @nathanallman. Docs: docs.ondo.finance. Built by @OndoLabs", "ondofoundation"), [], [])).toEqual([
       { handle: "ondofoundation", source: "x-affiliate" },
       { handle: "nathanallman", source: "bio" },
       { handle: "ondolabs", source: "bio" },
     ]);
   });
   it("skips the account itself, the competitor, emails and generic handles, and caps at 3", () => {
-    expect(detectAffiliates(profile("@ondo @orca_so hi@ondo.finance on @solana @a1 @a2 @a3 @a4"), ["orca_so"]).map((a) => a.handle)).toEqual(["a1", "a2", "a3"]);
+    expect(detectAffiliates(profile("@ondo @orca_so hi@ondo.finance on @solana @a1 @a2 @a3 @a4"), ["orca_so"], []).map((a) => a.handle)).toEqual(["a1", "a2", "a3"]);
   });
 });
 
@@ -26,7 +27,8 @@ describe("curated affiliates", () => {
     ]);
   });
   it("are read from affiliates.json by default", () => {
-    expect(detectAffiliates({ ...profile(""), handle: "JupiterExchange" })).toContainEqual(expect.objectContaining({ handle: "jupiterlend", role: "sub-brand" }));
+    const listed = affiliatesFor("JupiterExchange").map((a) => ({ handle: a.handle.toLowerCase(), source: "curated", role: a.role, note: a.note }));
+    expect(detectAffiliates({ ...profile(""), handle: "JupiterExchange" })).toEqual(listed.slice(0, 3));
   });
 });
 

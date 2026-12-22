@@ -6,8 +6,9 @@ import { buildAnalysisPrompt, hookPatternLines } from "@/lib/audit/v2/prompt";
 import { gradeFor, rubricText } from "@/lib/audit/scoring";
 import { summariseAudits } from "@/lib/audit/summary";
 import { tierFor } from "@/lib/score/pillars";
+import { makePeer } from "@/test/fixtures";
 import { FALLBACK_CALIBRATION } from "./fallback";
-import { affiliatesFor, calibration, cohortFor, cohorts, featuredHandles, hooksFor, loadOrFallback, type HookPattern } from ".";
+import { affiliatesFor, allPeers, calibration, cohortFor, featuredHandles, hooksFor, loadOrFallback, type Cohort, type HookPattern, type Peer } from ".";
 import { CalibrationFileSchema, INTELLIGENCE_FILES, intelligenceErrors, type IntelligenceFile } from "./schemas";
 
 const read = () =>
@@ -58,9 +59,24 @@ describe("loader", () => {
 });
 
 describe("cohortFor", () => {
+  const cohort = (id: string, ...peers: Partial<Peer>[]): Cohort => ({
+    id,
+    label: id,
+    updatedAt: "2026-01-01",
+    baselines: { medianReachRate: null, topQuartileReachRate: null, medianEngagementRate: null, medianPostsPerWeek: null, medianRepliesPerDay: null },
+    peers: peers.map((p, i) => makePeer({ handle: `${id.replace("-", "_")}_${i}`, ...p })),
+  });
+  // RWA sits in one cohort; liquid staking is split by chain.
+  const cohorts = [
+    cohort("rwa", { handle: "Listed_RWA", chain: "ethereum", category: "rwa" }),
+    cohort("solana-defi", { chain: "solana", category: "dex" }, { chain: "solana", category: "lst-restaking" }),
+    cohort("eth-defi", { chain: "ethereum", category: "lst-restaking" }),
+    cohort("base-defi", { chain: "base", category: "dex" }),
+  ];
   const id = (handle: string, chain: string, category: string) => cohortFor({ handle, chain, category }, cohorts)?.id ?? null;
   it("uses the account's own cohort, whatever its tags", () => {
-    expect(id("@OndoFinance", "solana", "dex")).toBe("rwa");
+    expect(id("@listed_rwa", "solana", "dex")).toBe("rwa");
+    expect(id("@not_listed", "solana", "dex")).toBe("solana-defi");
   });
   it("places unlisted accounts with similar peers", () => {
     expect(id("new1", "solana", "dex")).toBe("solana-defi");
@@ -90,19 +106,21 @@ describe("prompt", () => {
 
 describe("affiliates", () => {
   it("looks up case-insensitively and ignores object built-ins", () => {
-    expect(affiliatesFor("@JupiterExchange").map((a) => a.handle)).toContain("JupiterLend");
+    const [key, entry] = Object.entries<{ affiliates: unknown[] }>(read()["affiliates.json"])[0];
+    expect(affiliatesFor(`@${key.toUpperCase()}`)).toEqual(entry.affiliates);
     expect(affiliatesFor("constructor")).toEqual([]);
   });
 });
 
 describe("summariseAudits", () => {
-  const row = (targetHandle: string, overallScore: number, grade = "Weak") => ({ targetHandle, competitorHandle: "orca_so", overallScore, grade, provider: "v2", createdAt: new Date("2026-12-20T00:00:00Z") });
+  const listed = allPeers[0].handle;
+  const row = (targetHandle: string, overallScore: number, grade = "Weak") => ({ targetHandle, competitorHandle: listed, overallScore, grade, provider: "v2", createdAt: new Date("2026-12-20T00:00:00Z") });
   it("summarises scores, tiers and unknown handles", () => {
-    const s = summariseAudits([row("new_a", 40), row("kamino", 60), row("new_b", 80), row("new_b", 100)]);
+    const s = summariseAudits([row("new_a", 40), row(listed, 60), row("new_b", 80), row("new_b", 100)]);
     expect(s).toMatchObject({ windowDays: 7, totalAudits: 4, unclassifiedHandles: ["new_b", "new_a"] });
     expect(s.scoreDistribution).toMatchObject({ min: 40, p25: 55, median: 70, p75: 85, max: 100 });
     expect(Object.values(s.scoreDistribution.tiers).reduce((a, b) => a + b, 0)).toBe(4);
-    expect(s.recentPairs[0]).toEqual({ targetHandle: "new_a", competitorHandle: "orca_so", overallScore: 40, createdAt: "2026-12-20T00:00:00.000Z" });
+    expect(s.recentPairs[0]).toEqual({ targetHandle: "new_a", competitorHandle: listed, overallScore: 40, createdAt: "2026-12-20T00:00:00.000Z" });
   });
   it("leaves other scoring scales out of the distribution, but not out of the pairs", () => {
     const s = summariseAudits([row("a", 90, "Elite"), row("b", 10, "F")]);

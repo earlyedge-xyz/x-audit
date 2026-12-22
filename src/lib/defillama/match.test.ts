@@ -1,6 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { makePeer } from "@/test/fixtures";
 import { curatedDefiLlamaId, namesAgree, pickByHandle } from "./match";
 import type { DefiLlamaProject } from "./aggregate";
+
+vi.mock("@/lib/intelligence", async (orig) => ({
+  ...(await orig<typeof import("@/lib/intelligence")>()),
+  allPeers: [makePeer({ handle: "Linked_Fi", defillamaId: "parent#linked" }), makePeer({ handle: "no_project", defillamaId: null })],
+}));
 
 const project = (o: Partial<DefiLlamaProject>): DefiLlamaProject => ({
   id: "1", parentId: null, name: "X", slug: "x", twitter: null, url: null, llamaCategory: "Lending", category: "lending-credit", chain: "solana", tvl: 1_000_000, ...o,
@@ -25,10 +31,10 @@ describe("namesAgree", () => {
 
 describe("curatedDefiLlamaId", () => {
   it("uses the checked id from the peer list, case-insensitively", () => {
-    expect(curatedDefiLlamaId("KAMINO")).toEqual({ inSeed: true, id: "parent#kamino-finance" });
+    expect(curatedDefiLlamaId("LINKED_FI")).toEqual({ inSeed: true, id: "parent#linked" });
   });
   it("says when a seed account has no DefiLlama project, and when the handle isn't in the seed", () => {
-    expect(curatedDefiLlamaId("phantom")).toEqual({ inSeed: true, id: null });
+    expect(curatedDefiLlamaId("no_project")).toEqual({ inSeed: true, id: null });
     expect(curatedDefiLlamaId("someone_new")).toEqual({ inSeed: false, id: null });
   });
 });
@@ -46,8 +52,9 @@ describe("pickByHandle", () => {
     expect(pickByHandle(list, "nobody", "Acme")).toBeNull();
   });
   it("never hands out a project the peer list assigns to another account", () => {
-    // DefiLlama lists Fluid under "0xfluid"; the peer list links it to @Fluid_Protocol.
-    const fluid = project({ id: "parent#fluid", parentId: null, name: "Fluid", twitter: "0xfluid" });
-    expect(pickByHandle([fluid], "0xfluid", "Fluid")).toBeNull();
+    // DefiLlama lists it under "0xlinked"; the peer list links it to @Linked_Fi.
+    const linked = project({ id: "parent#linked", name: "Linked", twitter: "0xlinked" });
+    expect(pickByHandle([linked], "0xlinked", "Linked")).toBeNull();
+    expect(pickByHandle([{ ...linked, id: "parent#other" }], "0xlinked", "Linked")).not.toBeNull();
   });
 });

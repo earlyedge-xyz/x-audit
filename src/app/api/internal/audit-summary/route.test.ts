@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { allPeers } from "@/lib/intelligence";
 import { NextRequest } from "next/server";
 import { MemoryRepo } from "@/test/memoryRepo";
 import type { StoredAudit } from "@/lib/repositories/types";
@@ -9,7 +10,7 @@ const { GET } = await import("./route");
 
 const call = (auth?: string) => GET(new NextRequest("http://x/api/internal/audit-summary", { headers: auth ? { authorization: auth } : {} }));
 const audit = (id: string, over: Partial<StoredAudit> = {}) =>
-  ({ id, targetHandle: id, competitorHandle: "orca_so", overallScore: 70, grade: "Competitive", provider: "v2", status: "complete", createdAt: new Date(), ...over }) as StoredAudit;
+  ({ id, targetHandle: id, competitorHandle: allPeers[0].handle, overallScore: 70, grade: "Competitive", provider: "v2", status: "complete", createdAt: new Date(), ...over }) as StoredAudit;
 
 beforeEach(async () => {
   const repo = new MemoryRepo();
