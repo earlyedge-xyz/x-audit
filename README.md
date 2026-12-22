@@ -57,7 +57,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all of these on every push.
 | `APIFY_TOKEN` | yes (unless mock) | Apify API token (Apify Console → Settings → API & Integrations). Without it, audits fall back to the Grok-only report. |
 | `CRON_SECRET` | yes | Protects `/api/cron/refresh-peers`. Vercel sends it automatically to cron jobs. |
 | `APIFY_MONTHLY_BUDGET_USD` | no | Monthly Apify spend cap (default 5, the free plan) |
-| `APIFY_REFRESH_RESERVE_USD` | no | Part of the budget kept back for the weekly peer refresh (default 2) |
+| `APIFY_REFRESH_RESERVE_USD` | no | Part of the budget kept back for the peer refresh (default 2) |
 | `APIFY_REPLIES_MODE` | no | Actor mode used to fetch replies (default `profileReplies`) |
 | `APIFY_ACTOR_ID` | no | Defaults to `xquik~x-tweet-scraper` |
 
@@ -108,7 +108,7 @@ src/
     api/audit/route.ts                POST: fast checks, create row, run pipeline in after()
     api/audit/[id]/status/route.ts    GET: polled by the live page
     api/audit/[id]/retry/route.ts     POST: re-run only the analysis of a failed audit
-    api/cron/refresh-peers/route.ts   weekly peer refresh (vercel.json)
+    api/cron/refresh-peers/route.ts   daily cron: DefiLlama (weekly) + peer refresh (vercel.json)
   components/v2/                      live report sections (chart, sliders, gaps, rewrites, topic map…)
   lib/
     metrics/                          pure maths: per-account metrics, benchmark, lost reach, rank, gap sizes, projections
@@ -128,11 +128,11 @@ src/
 
 **Lost reach** = max(0, benchmark − your median views per post) × your posts in the last 30 days. Benchmark = 75th percentile of curated peers' median views (needs 3 peers; with 3–4 it says "based on N peers"; with fewer, the competitor stands in and is labelled).
 
-**Apify budget:** spend is logged per month in `apify_usage`. Audits and peer discovery stop at budget − refresh reserve; the weekly refresh may use the whole budget. Every run sets `maxTotalChargeUsd`.
+**Apify budget:** spend is logged per month in `apify_usage`. Audits and peer discovery stop at budget − refresh reserve; the peer refresh may use the whole budget. Every run sets `maxTotalChargeUsd`.
 
 ### Peers
 
-The seed list (`src/lib/peers/peers.seed.json`, ~100 projects by chain and category) is loaded by the first cron run. Accounts that return nothing are deactivated by the refresh. Review the list:
+The seed list (`src/lib/peers/peers.seed.json`, ~100 projects by chain and category) is loaded by the first cron run. The cron runs daily and refreshes accounts whose data is over 6 days old, 8 per Apify run and 3 runs at once (the scraper takes ~7 s per account and a run is cut off at ~85 s). An account is deactivated only if Apify says it is missing or it returns nothing when fetched on its own; the result is logged as `[cron/refresh-peers]` in Vercel logs (`deactivated` lists them, usually renamed handles). Review the list:
 
 ```sql
 SELECT handle, chain, category, curated, active, source FROM tracked_accounts ORDER BY chain, category, handle;
@@ -140,7 +140,7 @@ SELECT handle, chain, category, curated, active, source FROM tracked_accounts OR
 
 Fix a tag or drop an account: `UPDATE tracked_accounts SET category = 'dex' WHERE handle = 'orca_so';` / `UPDATE tracked_accounts SET active = 0 WHERE handle = '...';`
 
-Peers suggested by Grok (when a group has fewer than 5) are stored as `source = 'discovered', curated = 0, active = 0`. They appear only in that founder's report. To approve one so it counts for everyone and joins the weekly refresh:
+Peers suggested by Grok (when a group has fewer than 5) are stored as `source = 'discovered', curated = 0, active = 0`. They appear only in that founder's report. To approve one so it counts for everyone and joins the peer refresh:
 
 ```sql
 SELECT handle, chain, category, datetime(added_at/1000,'unixepoch') FROM tracked_accounts WHERE source = 'discovered' AND curated = 0;
@@ -160,7 +160,7 @@ Apify spend this month: `SELECT purpose, SUM(cost_usd), SUM(rows) FROM apify_usa
 Reports compare a project's TVL rank with its X reach rank ("fundamentals vs attention"), and projects we don't track are put in a peer group by their DefiLlama category. DefiLlama agreed to this use on these terms, which the code must keep:
 
 - **Credit every use.** Anything derived from DefiLlama (TVL, ranks, categories) is rendered by the components in `src/components/v2/DefiLlama.tsx`, which always show "Data: DefiLlama" with a link, and the report footer names DefiLlama whenever a report used its data. Tests in `DefiLlama.test.tsx` and the smoke test fail if the credit is missing. Don't pass DefiLlama numbers to the AI analysis: its text is shown without a credit.
-- **Fetch about once a week.** Only the weekly cron calls DefiLlama (`src/lib/defillama/refresh.ts`, skipped if the last fetch is under 6 days old). Audits read the cached copy in `defillama_projects`, never the API.
+- **Fetch about once a week.** Only the cron calls DefiLlama (`src/lib/defillama/refresh.ts`, skipped if the last fetch is under 6 days old). Audits read the cached copy in `defillama_projects`, never the API.
 - **No DefiLlama data in this repo.** Tests use made-up fixtures.
 
 Linking an X account to a DefiLlama project: peer-list accounts use the website-checked `defillamaId` in `peers.seed.json` (DefiLlama's own handle field is sometimes stale, e.g. Kamino). Other accounts need an exact handle match, agreeing names, a DeFi category and TVL ≥ $100K; otherwise the report shows no DefiLlama data. When adding a DeFi project to the seed, add its `defillamaId` (the `parent#…` id or protocol id from `api.llama.fi/protocols`), checked against its website.

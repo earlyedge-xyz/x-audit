@@ -16,7 +16,7 @@ function authorised(req: NextRequest): boolean {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-/** Weekly (Vercel cron, see vercel.json): DefiLlama snapshot, then seed the peer list and refresh peer snapshots. */
+/** Daily (Vercel cron, see vercel.json): DefiLlama snapshot (weekly; skipped if under 6 days old), then seed the peer list and refresh peers not refreshed in 6 days. */
 export async function GET(req: NextRequest) {
   if (!authorised(req)) return NextResponse.json({ error: "unauthorised" }, { status: 401 });
   try {
