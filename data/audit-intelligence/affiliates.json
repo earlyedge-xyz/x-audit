@@ -13,9 +13,94 @@
     "updatedAt": "2026-12-22",
     "affiliates": [
       {
-        "handle": "jito_sol",
+        "handle": "jito",
         "role": "sub-brand",
-        "note": "Jito's liquid staking product"
+        "note": "Jito's main account (formerly @jito_sol)"
+      }
+    ]
+  },
+  "ondo": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "OndoPerps",
+        "role": "sub-brand",
+        "note": "Ondo Perps, powered by Ondo technology; linked from the @Ondo bio"
+      }
+    ]
+  },
+  "parcl": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "ParclLabs",
+        "role": "ecosystem",
+        "note": "Parcl Labs price feeds and indices; @Parcl bio says \"Powered by @ParclLabs\""
+      }
+    ]
+  },
+  "sanctumso": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "sanctumIR",
+        "role": "sub-brand",
+        "note": "Sanctum investor relations; listed in the @sanctumso bio"
+      }
+    ]
+  },
+  "puffer_finance": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "Puffer_UniFi",
+        "role": "sub-brand",
+        "note": "Puffer's blockchain stack; affiliated to Puffer Finance on X"
+      },
+      {
+        "handle": "Puffer_Preconf",
+        "role": "sub-brand",
+        "note": "Puffer Preconf AVS; affiliated to Puffer Finance on X"
+      }
+    ]
+  },
+  "suilendprotocol": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "steammfi",
+        "role": "sub-brand",
+        "note": "STEAMM superfluid AMM by Suilend; affiliated to Suilend on X"
+      },
+      {
+        "handle": "springsui_",
+        "role": "sub-brand",
+        "note": "SpringSui liquid staking by Suilend; named in the @suilendprotocol bio"
+      }
+    ]
+  },
+  "backpack": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "BackpackOnchain",
+        "role": "sub-brand",
+        "note": "Backpack Onchain; affiliated to Backpack on X"
+      },
+      {
+        "handle": "MadLads",
+        "role": "sub-brand",
+        "note": "Mad Lads collection by Backpack; affiliated to Backpack on X"
+      }
+    ]
+  },
+  "layerzero_core": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "LayerZero_Fndn",
+        "role": "ecosystem",
+        "note": "LayerZero Foundation; affiliated to LayerZero on X"
       }
     ]
   }
