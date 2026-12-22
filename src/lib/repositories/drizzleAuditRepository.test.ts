@@ -84,3 +84,27 @@ describe("DrizzleAuditRepository v2", () => {
     expect(await repo.apifySpend("2026-12")).toEqual({ audit: 0.75, "peer-refresh": 1, "peer-discovery": 0 });
   });
 });
+
+describe("DrizzleAuditRepository DefiLlama snapshot", () => {
+  const p = (id: string, over = {}) => ({
+    id, parentId: null, name: `P ${id}`, slug: id, twitter: "acme_fi", url: null, llamaCategory: "Lending", category: "lending-credit" as const, chain: "solana" as const, tvl: 1000, ...over,
+  });
+
+  it("starts empty, then replaces the whole snapshot and finds by id or handle", async () => {
+    expect(await repo.defiLlamaFetchedAt()).toBeNull();
+    await repo.replaceDefiLlamaProjects([p("a"), p("b", { twitter: "other" })], new Date(5000));
+    await repo.replaceDefiLlamaProjects([p("a", { tvl: 2000 }), p("c", { twitter: null, category: null })], new Date(9000));
+    expect((await repo.defiLlamaFetchedAt())?.getTime()).toBe(9000);
+    expect((await repo.getDefiLlamaProjects(["a", "b", "c"])).map((x) => [x.id, x.tvl]).sort()).toEqual([["a", 2000], ["c", 1000]]);
+    expect((await repo.findDefiLlamaByTwitter("@ACME_FI")).map((x) => x.id)).toEqual(["a"]);
+    expect(await repo.getDefiLlamaProjects([])).toEqual([]);
+    const [c] = await repo.getDefiLlamaProjects(["c"]);
+    expect(c).toEqual(p("c", { twitter: null, category: null }));
+  });
+
+  it("stores thousands of rows", async () => {
+    const many = Array.from({ length: 2500 }, (_, i) => p(`m${i}`));
+    await repo.replaceDefiLlamaProjects(many, new Date(10_000));
+    expect((await repo.getDefiLlamaProjects(["m0", "m2499"])).length).toBe(2);
+  });
+});

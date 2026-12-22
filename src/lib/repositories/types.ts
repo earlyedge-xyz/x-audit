@@ -1,3 +1,4 @@
+import type { DefiLlamaProject } from "@/lib/defillama/aggregate";
 import type { MetricsMode } from "@/lib/audit/schema";
 import type { StoredReport } from "@/lib/audit/storedReport";
 import type { AccountData, AccountMetrics } from "@/lib/metrics/types";
@@ -78,6 +79,14 @@ export interface AuditRepository {
   listTrackedAccounts(filter: { chain?: string; category?: string; curated?: boolean; active?: boolean }): Promise<TrackedAccount[]>;
   upsertTrackedAccount(a: TrackedAccount): Promise<void>;
   setTrackedActive(handles: string[], active: boolean): Promise<void>;
+
+  /** Replaces the whole DefiLlama snapshot. */
+  replaceDefiLlamaProjects(projects: DefiLlamaProject[], fetchedAt: Date): Promise<void>;
+  getDefiLlamaProjects(ids: string[]): Promise<DefiLlamaProject[]>;
+  /** Projects DefiLlama lists under this X handle (case-insensitive). */
+  findDefiLlamaByTwitter(handle: string): Promise<DefiLlamaProject[]>;
+  /** When the snapshot was taken, or null if there is none. */
+  defiLlamaFetchedAt(): Promise<Date | null>;
 
   recordApifyUsage(e: { month: string; purpose: ApifyPurpose; rows: number; costUsd: number }): Promise<void>;
   apifySpend(month: string): Promise<Record<ApifyPurpose, number>>;

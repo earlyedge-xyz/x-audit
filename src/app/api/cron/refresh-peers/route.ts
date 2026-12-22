@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
+import { refreshDefiLlama } from "@/lib/defillama/refresh";
 import { refreshPeers } from "@/lib/peers/refresh";
 import { getAuditRepository } from "@/lib/repositories";
 
@@ -15,11 +16,16 @@ function authorised(req: NextRequest): boolean {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-/** Weekly (Vercel cron, see vercel.json): seed the peer list and refresh peer snapshots. */
+/** Weekly (Vercel cron, see vercel.json): DefiLlama snapshot, then seed the peer list and refresh peer snapshots. */
 export async function GET(req: NextRequest) {
   if (!authorised(req)) return NextResponse.json({ error: "unauthorised" }, { status: 401 });
   try {
-    const result = await refreshPeers(getAuditRepository());
+    const started = Date.now();
+    const repo = getAuditRepository();
+    // Never throws; a failure keeps last week's snapshot and the peer refresh still runs.
+    const defillama = await refreshDefiLlama(repo);
+    // The peer refresh's time budget counts from the start of this run, so the route stays under maxDuration.
+    const result = { defillama, ...(await refreshPeers(repo, new Date(), started)) };
     console.info("[cron/refresh-peers]", JSON.stringify(result));
     return NextResponse.json(result);
   } catch (err) {

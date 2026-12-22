@@ -68,7 +68,7 @@ if (first.body?.id) {
   check("GET /audit/[id] → 200", page.status === 200, `got ${page.status}`);
   check("report shows handles", html.includes(`@Smoke_${run}`) && html.includes("@OndoFinance"));
   check('report shows "views missing" or "You lead"', html.includes("views missing") || html.includes("You lead"));
-  for (const s of ["Where you stand", "Main issues", "numbers that stand out", "Before", "Book a call", "Sample report", "Copy link", "View on X"]) {
+  for (const s of ["Where you stand", "Main issues", "numbers that stand out", "DefiLlama", "Your product is ahead of your posts", "Before", "Book a call", "Sample report", "Copy link", "View on X"]) {
     check(`report contains "${s}"`, html.includes(s));
   }
 

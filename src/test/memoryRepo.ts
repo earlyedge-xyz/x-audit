@@ -1,4 +1,5 @@
 import { normalizeHandle } from "@/lib/audit/handles";
+import type { DefiLlamaProject } from "@/lib/defillama/aggregate";
 import type { AccountData, AccountMetrics } from "@/lib/metrics/types";
 import {
   APIFY_PURPOSES,
@@ -20,6 +21,7 @@ export class MemoryRepo implements AuditRepository {
   tracked = new Map<string, TrackedAccount>();
   usage: { month: string; purpose: ApifyPurpose; rows: number; costUsd: number }[] = [];
   statusLog: string[] = [];
+  llama: { projects: DefiLlamaProject[]; fetchedAt: Date | null } = { projects: [], fetchedAt: null };
 
   async createAudit(a: StoredAudit) {
     this.audits.set(a.id, structuredClone(a));
@@ -83,5 +85,19 @@ export class MemoryRepo implements AuditRepository {
     const out = Object.fromEntries(APIFY_PURPOSES.map((p) => [p, 0])) as Record<ApifyPurpose, number>;
     for (const u of this.usage) if (u.month === month) out[u.purpose] += u.costUsd;
     return out;
+  }
+
+  async replaceDefiLlamaProjects(projects: DefiLlamaProject[], fetchedAt: Date) {
+    this.llama = { projects: structuredClone(projects), fetchedAt };
+  }
+  async getDefiLlamaProjects(ids: string[]) {
+    return this.llama.projects.filter((p) => ids.includes(p.id));
+  }
+  async findDefiLlamaByTwitter(handle: string) {
+    const h = handle.replace(/^@/, "").toLowerCase();
+    return this.llama.projects.filter((p) => p.twitter === h);
+  }
+  async defiLlamaFetchedAt() {
+    return this.llama.fetchedAt;
   }
 }

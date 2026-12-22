@@ -1,6 +1,7 @@
 import { canSpend } from "@/lib/apify/budget";
 import { fetchAccounts } from "@/lib/apify/client";
 import { normalizeHandle } from "@/lib/audit/handles";
+import { fundamentalsFor } from "@/lib/defillama/resolve";
 import { computeAccountMetrics } from "@/lib/metrics/account";
 import { computeBenchmark, computeLostReach, measuredGapSizes, peerRank, type PeerMetrics } from "@/lib/metrics/benchmark";
 import type { AccountData } from "@/lib/metrics/types";
@@ -8,7 +9,7 @@ import { classifyAccount } from "@/lib/peers/classify";
 import { selectPeers, PEER_SNAPSHOT_MAX_AGE_MS } from "@/lib/peers/group";
 import { scopeLabel } from "@/lib/peers/taxonomy";
 import type { AuditRepository } from "@/lib/repositories/types";
-import type { AccountSection, MeasuredSection, PeerSummary } from "./schema";
+import type { AccountSection, Fundamentals, MeasuredSection, PeerSummary } from "./schema";
 
 export class BudgetExhaustedError extends Error {
   constructor() {
@@ -98,6 +99,7 @@ export function assembleMeasured(o: {
   peers: PeerMetrics[];
   suggested: PeerMetrics[];
   peerPosts: MeasuredSection["peerPosts"];
+  fundamentals?: Fundamentals | null;
 }): MeasuredSection {
   const curated = o.peers.filter((p) => p.curated);
   let benchmark: MeasuredSection["benchmark"] = computeBenchmark(curated, o.competitor.metrics, o.competitor.profile.handle);
@@ -123,6 +125,7 @@ export function assembleMeasured(o: {
     lostReach: computeLostReach(o.target.metrics, benchmark),
     rank: peerRank(o.target.metrics, benchPeers),
     gapSizes,
+    fundamentals: o.fundamentals ?? null,
   };
 }
 
@@ -142,5 +145,6 @@ export async function measure(target: string, competitor: string, repo: AuditRep
     suggested: [],
     peerPosts: await topPeerPosts(peers, repo),
   });
+  measured.fundamentals = await fundamentalsFor(measured, repo);
   return { measured, peers };
 }

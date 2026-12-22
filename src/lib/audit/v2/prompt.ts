@@ -34,11 +34,13 @@ function metricLine(label: string, s: MeasuredSection["target"]): string {
 }
 
 export function buildAnalysisPrompt(m: MeasuredSection): string {
+  // AI text is shown without a credit, so a peer group chosen from DefiLlama's category isn't named to it.
+  const group = m.classification.source === "defillama" ? "similar projects" : m.scopeLabel;
   const cats = CATEGORY_DEFS.map((c) => `- ${c.key} (${c.label})`).join("\n");
   const gaps = m.gapSizes.map((g) => `- ${g.type}: shortfall ${Math.round(g.shortfall * 100)}%`).join("\n");
   const bench =
     m.benchmark.basis === "peers"
-      ? `Top quarter of ${m.benchmark.peerCount} ${m.scopeLabel} gets ${fmt(m.benchmark.value)} views/post.`
+      ? `Top quarter of ${m.benchmark.peerCount} ${group} gets ${fmt(m.benchmark.value)} views/post.`
       : m.benchmark.basis === "competitor"
         ? `Not enough peers; the competitor's median (${fmt(m.benchmark.value)} views/post) is the benchmark.`
         : "No benchmark available.";
@@ -46,7 +48,7 @@ export function buildAnalysisPrompt(m: MeasuredSection): string {
 
 ${metricLine("TARGET", m.target)}
 ${metricLine("COMPETITOR", m.competitor)}
-Peer group: ${m.scopeLabel}. ${bench}${m.rank ? ` Target ranks ${m.rank.rank} of ${m.rank.of} on median views per post.` : ""}
+Peer group: ${group}. ${bench}${m.rank ? ` Target ranks ${m.rank.rank} of ${m.rank.of} on median views per post.` : ""}
 
 Measured gap sizes (fixed gap types; "topics" is sized from your topic map):
 ${gaps}

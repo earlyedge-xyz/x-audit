@@ -2,7 +2,9 @@ import "server-only";
 import { and, count, desc, eq, gte, inArray, sum, type SQL } from "drizzle-orm";
 import { normalizeHandle } from "@/lib/audit/handles";
 import { getDb } from "@/lib/db/client";
-import { accountSnapshots, apifyUsage, auditRequests, audits, trackedAccounts, type AuditRow } from "@/lib/db/schema";
+import { accountSnapshots, apifyUsage, auditRequests, audits, defillamaProjects, trackedAccounts, type AuditRow } from "@/lib/db/schema";
+import type { DefiLlamaProject } from "@/lib/defillama/aggregate";
+import { isCategory, isChain } from "@/lib/peers/taxonomy";
 import type { AccountData, AccountMetrics } from "@/lib/metrics/types";
 import {
   APIFY_PURPOSES,
@@ -190,4 +192,45 @@ export class DrizzleAuditRepository implements AuditRepository {
     for (const r of rows) out[r.purpose] = Number(r.total ?? 0);
     return out;
   }
+
+  async replaceDefiLlamaProjects(projects: DefiLlamaProject[], fetchedAt: Date): Promise<void> {
+    const db = await getDb();
+    const rows = projects.map((p) => ({ ...p, twitter: p.twitter?.toLowerCase() ?? null, fetchedAt }));
+    await db.transaction(async (tx) => {
+      await tx.delete(defillamaProjects);
+      for (let i = 0; i < rows.length; i += 200) await tx.insert(defillamaProjects).values(rows.slice(i, i + 200));
+    });
+  }
+
+  async getDefiLlamaProjects(ids: string[]): Promise<DefiLlamaProject[]> {
+    if (!ids.length) return [];
+    const db = await getDb();
+    return (await db.select().from(defillamaProjects).where(inArray(defillamaProjects.id, ids))).map(toProject);
+  }
+
+  async findDefiLlamaByTwitter(handle: string): Promise<DefiLlamaProject[]> {
+    const db = await getDb();
+    return (await db.select().from(defillamaProjects).where(eq(defillamaProjects.twitter, handle.replace(/^@/, "").toLowerCase()))).map(toProject);
+  }
+
+  async defiLlamaFetchedAt(): Promise<Date | null> {
+    const db = await getDb();
+    const [r] = await db.select({ at: defillamaProjects.fetchedAt }).from(defillamaProjects).orderBy(desc(defillamaProjects.fetchedAt)).limit(1);
+    return r?.at ?? null;
+  }
+}
+
+function toProject(r: typeof defillamaProjects.$inferSelect): DefiLlamaProject {
+  return {
+    id: r.id,
+    parentId: r.parentId,
+    name: r.name,
+    slug: r.slug,
+    twitter: r.twitter,
+    url: r.url,
+    llamaCategory: r.llamaCategory,
+    category: isCategory(r.category) ? r.category : null,
+    chain: isChain(r.chain) ? r.chain : "other",
+    tvl: r.tvl,
+  };
 }

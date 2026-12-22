@@ -24,8 +24,8 @@ export interface RefreshResult {
  * tracked account and save snapshots. Accounts that return nothing at all (missing, renamed
  * or silent for 30 days) are deactivated so they stop counting as peers.
  */
-export async function refreshPeers(repo: AuditRepository, now = new Date()): Promise<RefreshResult> {
-  const started = Date.now();
+/** `started`: when the cron run began, so work done before this (DefiLlama) counts against the time budget. */
+export async function refreshPeers(repo: AuditRepository, now = new Date(), started = Date.now()): Promise<RefreshResult> {
   const seeded = await ensureSeeded(repo);
   const active = await repo.listTrackedAccounts({ active: true, curated: true });
   const result: RefreshResult = { seeded, refreshed: 0, deactivated: [], skipped: null, pending: 0 };

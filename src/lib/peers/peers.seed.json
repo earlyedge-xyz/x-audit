@@ -1,650 +1,758 @@
 [
- {
-  "handle": "KaminoFinance",
-  "displayName": "Kamino",
-  "chain": "solana",
-  "category": "lending-credit"
- },
- {
-  "handle": "marginfi",
-  "displayName": "marginfi",
-  "chain": "solana",
-  "category": "lending-credit"
- },
- {
-  "handle": "save_finance",
-  "displayName": "Save",
-  "chain": "solana",
-  "category": "lending-credit"
- },
- {
-  "handle": "LoopscaleLabs",
-  "displayName": "Loopscale",
-  "chain": "solana",
-  "category": "lending-credit"
- },
- {
-  "handle": "JupiterLend",
-  "displayName": "Jupiter Lend",
-  "chain": "solana",
-  "category": "lending-credit"
- },
- {
-  "handle": "JupiterExchange",
-  "displayName": "Jupiter",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "orca_so",
-  "displayName": "Orca",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "RaydiumProtocol",
-  "displayName": "Raydium",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "MeteoraAG",
-  "displayName": "Meteora",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "PhoenixTrade",
-  "displayName": "Phoenix",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "Lifinity_io",
-  "displayName": "Lifinity",
-  "chain": "solana",
-  "category": "dex"
- },
- {
-  "handle": "DriftProtocol",
-  "displayName": "Drift",
-  "chain": "solana",
-  "category": "perps"
- },
- {
-  "handle": "ZetaMarkets",
-  "displayName": "Zeta",
-  "chain": "solana",
-  "category": "perps"
- },
- {
-  "handle": "FlashTrade_",
-  "displayName": "Flash Trade",
-  "chain": "solana",
-  "category": "perps"
- },
- {
-  "handle": "AdrenaProtocol",
-  "displayName": "Adrena",
-  "chain": "solana",
-  "category": "perps"
- },
- {
-  "handle": "jito_sol",
-  "displayName": "Jito",
-  "chain": "solana",
-  "category": "lst-restaking"
- },
- {
-  "handle": "MarinadeFinance",
-  "displayName": "Marinade",
-  "chain": "solana",
-  "category": "lst-restaking"
- },
- {
-  "handle": "sanctumso",
-  "displayName": "Sanctum",
-  "chain": "solana",
-  "category": "lst-restaking"
- },
- {
-  "handle": "solblaze_org",
-  "displayName": "BlazeStake",
-  "chain": "solana",
-  "category": "lst-restaking"
- },
- {
-  "handle": "solayer_labs",
-  "displayName": "Solayer",
-  "chain": "solana",
-  "category": "lst-restaking"
- },
- {
-  "handle": "exponent_fi",
-  "displayName": "Exponent",
-  "chain": "solana",
-  "category": "yield"
- },
- {
-  "handle": "carrot_fi",
-  "displayName": "Carrot",
-  "chain": "solana",
-  "category": "yield"
- },
- {
-  "handle": "parcl",
-  "displayName": "Parcl",
-  "chain": "solana",
-  "category": "rwa"
- },
- {
-  "handle": "etherfuse",
-  "displayName": "Etherfuse",
-  "chain": "solana",
-  "category": "rwa"
- },
- {
-  "handle": "solana",
-  "displayName": "Solana",
-  "chain": "solana",
-  "category": "infra"
- },
- {
-  "handle": "heliuslabs",
-  "displayName": "Helius",
-  "chain": "solana",
-  "category": "infra"
- },
- {
-  "handle": "jito_labs",
-  "displayName": "Jito Labs",
-  "chain": "solana",
-  "category": "infra"
- },
- {
-  "handle": "phantom",
-  "displayName": "Phantom",
-  "chain": "solana",
-  "category": "wallet"
- },
- {
-  "handle": "solflare",
-  "displayName": "Solflare",
-  "chain": "solana",
-  "category": "wallet"
- },
- {
-  "handle": "Backpack",
-  "displayName": "Backpack",
-  "chain": "solana",
-  "category": "wallet"
- },
- {
-  "handle": "MagicEden",
-  "displayName": "Magic Eden",
-  "chain": "solana",
-  "category": "nft-gaming"
- },
- {
-  "handle": "tensor_hq",
-  "displayName": "Tensor",
-  "chain": "solana",
-  "category": "nft-gaming"
- },
- {
-  "handle": "aave",
-  "displayName": "Aave",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "compoundfinance",
-  "displayName": "Compound",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "MorphoLabs",
-  "displayName": "Morpho",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "sparkdotfi",
-  "displayName": "Spark",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "eulerfinance",
-  "displayName": "Euler",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "maplefinance",
-  "displayName": "Maple",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "Fluid_Protocol",
-  "displayName": "Fluid",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "GearboxProtocol",
-  "displayName": "Gearbox",
-  "chain": "ethereum",
-  "category": "lending-credit"
- },
- {
-  "handle": "Uniswap",
-  "displayName": "Uniswap",
-  "chain": "ethereum",
-  "category": "dex"
- },
- {
-  "handle": "CurveFinance",
-  "displayName": "Curve",
-  "chain": "ethereum",
-  "category": "dex"
- },
- {
-  "handle": "Balancer",
-  "displayName": "Balancer",
-  "chain": "ethereum",
-  "category": "dex"
- },
- {
-  "handle": "CoWSwap",
-  "displayName": "CoW Swap",
-  "chain": "ethereum",
-  "category": "dex"
- },
- {
-  "handle": "LidoFinance",
-  "displayName": "Lido",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "eigenlayer",
-  "displayName": "EigenLayer",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "Rocket_Pool",
-  "displayName": "Rocket Pool",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "ether_fi",
-  "displayName": "ether.fi",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "RenzoProtocol",
-  "displayName": "Renzo",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "KelpDAO",
-  "displayName": "Kelp",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "swellnetworkio",
-  "displayName": "Swell",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "puffer_finance",
-  "displayName": "Puffer",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "symbioticfi",
-  "displayName": "Symbiotic",
-  "chain": "ethereum",
-  "category": "lst-restaking"
- },
- {
-  "handle": "ethena_labs",
-  "displayName": "Ethena",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "SkyEcosystem",
-  "displayName": "Sky",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "fraxfinance",
-  "displayName": "Frax",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "LiquityProtocol",
-  "displayName": "Liquity",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "usualmoney",
-  "displayName": "Usual",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "Resolv_xyz",
-  "displayName": "Resolv",
-  "chain": "ethereum",
-  "category": "stablecoin"
- },
- {
-  "handle": "pendle_fi",
-  "displayName": "Pendle",
-  "chain": "ethereum",
-  "category": "yield"
- },
- {
-  "handle": "yearnfi",
-  "displayName": "Yearn",
-  "chain": "ethereum",
-  "category": "yield"
- },
- {
-  "handle": "ConvexFinance",
-  "displayName": "Convex",
-  "chain": "ethereum",
-  "category": "yield"
- },
- {
-  "handle": "sommfinance",
-  "displayName": "Sommelier",
-  "chain": "ethereum",
-  "category": "yield"
- },
- {
-  "handle": "OndoFinance",
-  "displayName": "Ondo",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "centrifuge",
-  "displayName": "Centrifuge",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "Securitize",
-  "displayName": "Securitize",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "OpenEden_X",
-  "displayName": "OpenEden",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "superstatefunds",
-  "displayName": "Superstate",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "goldfinch_fi",
-  "displayName": "Goldfinch",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "backed_fi",
-  "displayName": "Backed",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "MatrixdockRWA",
-  "displayName": "Matrixdock",
-  "chain": "ethereum",
-  "category": "rwa"
- },
- {
-  "handle": "ethereum",
-  "displayName": "Ethereum",
-  "chain": "ethereum",
-  "category": "infra"
- },
- {
-  "handle": "MetaMask",
-  "displayName": "MetaMask",
-  "chain": "ethereum",
-  "category": "wallet"
- },
- {
-  "handle": "rainbowdotme",
-  "displayName": "Rainbow",
-  "chain": "ethereum",
-  "category": "wallet"
- },
- {
-  "handle": "zerion",
-  "displayName": "Zerion",
-  "chain": "ethereum",
-  "category": "wallet"
- },
- {
-  "handle": "MoonwellDeFi",
-  "displayName": "Moonwell",
-  "chain": "base",
-  "category": "lending-credit"
- },
- {
-  "handle": "AerodromeFi",
-  "displayName": "Aerodrome",
-  "chain": "base",
-  "category": "dex"
- },
- {
-  "handle": "avantisfi",
-  "displayName": "Avantis",
-  "chain": "base",
-  "category": "perps"
- },
- {
-  "handle": "base",
-  "displayName": "Base",
-  "chain": "base",
-  "category": "infra"
- },
- {
-  "handle": "ExtraFi_io",
-  "displayName": "Extra Finance",
-  "chain": "base",
-  "category": "yield"
- },
- {
-  "handle": "GMX_IO",
-  "displayName": "GMX",
-  "chain": "arbitrum",
-  "category": "perps"
- },
- {
-  "handle": "CamelotDEX",
-  "displayName": "Camelot",
-  "chain": "arbitrum",
-  "category": "dex"
- },
- {
-  "handle": "Dolomite_io",
-  "displayName": "Dolomite",
-  "chain": "arbitrum",
-  "category": "lending-credit"
- },
- {
-  "handle": "arbitrum",
-  "displayName": "Arbitrum",
-  "chain": "arbitrum",
-  "category": "infra"
- },
- {
-  "handle": "JonesDAO_io",
-  "displayName": "Jones DAO",
-  "chain": "arbitrum",
-  "category": "yield"
- },
- {
-  "handle": "PancakeSwap",
-  "displayName": "PancakeSwap",
-  "chain": "bnb",
-  "category": "dex"
- },
- {
-  "handle": "VenusProtocol",
-  "displayName": "Venus",
-  "chain": "bnb",
-  "category": "lending-credit"
- },
- {
-  "handle": "lista_dao",
-  "displayName": "Lista DAO",
-  "chain": "bnb",
-  "category": "stablecoin"
- },
- {
-  "handle": "AsterDEX",
-  "displayName": "Aster",
-  "chain": "bnb",
-  "category": "perps"
- },
- {
-  "handle": "BNBCHAIN",
-  "displayName": "BNB Chain",
-  "chain": "bnb",
-  "category": "infra"
- },
- {
-  "handle": "SuiNetwork",
-  "displayName": "Sui",
-  "chain": "sui",
-  "category": "infra"
- },
- {
-  "handle": "CetusProtocol",
-  "displayName": "Cetus",
-  "chain": "sui",
-  "category": "dex"
- },
- {
-  "handle": "navi_protocol",
-  "displayName": "NAVI",
-  "chain": "sui",
-  "category": "lending-credit"
- },
- {
-  "handle": "Scallop_io",
-  "displayName": "Scallop",
-  "chain": "sui",
-  "category": "lending-credit"
- },
- {
-  "handle": "suilendprotocol",
-  "displayName": "Suilend",
-  "chain": "sui",
-  "category": "lending-credit"
- },
- {
-  "handle": "bluefinapp",
-  "displayName": "Bluefin",
-  "chain": "sui",
-  "category": "perps"
- },
- {
-  "handle": "aftermath_fi",
-  "displayName": "Aftermath",
-  "chain": "sui",
-  "category": "lst-restaking"
- },
- {
-  "handle": "chainlink",
-  "displayName": "Chainlink",
-  "chain": "multichain",
-  "category": "infra"
- },
- {
-  "handle": "PythNetwork",
-  "displayName": "Pyth",
-  "chain": "multichain",
-  "category": "infra"
- },
- {
-  "handle": "LayerZero_Core",
-  "displayName": "LayerZero",
-  "chain": "multichain",
-  "category": "infra"
- },
- {
-  "handle": "wormhole",
-  "displayName": "Wormhole",
-  "chain": "multichain",
-  "category": "infra"
- },
- {
-  "handle": "circle",
-  "displayName": "Circle",
-  "chain": "multichain",
-  "category": "stablecoin"
- },
- {
-  "handle": "Tether_to",
-  "displayName": "Tether",
-  "chain": "multichain",
-  "category": "stablecoin"
- },
- {
-  "handle": "1inch",
-  "displayName": "1inch",
-  "chain": "multichain",
-  "category": "dex"
- },
- {
-  "handle": "plumenetwork",
-  "displayName": "Plume",
-  "chain": "multichain",
-  "category": "rwa"
- },
- {
-  "handle": "HyperliquidX",
-  "displayName": "Hyperliquid",
-  "chain": "multichain",
-  "category": "perps"
- },
- {
-  "handle": "dYdX",
-  "displayName": "dYdX",
-  "chain": "multichain",
-  "category": "perps"
- },
- {
-  "handle": "synthetix_io",
-  "displayName": "Synthetix",
-  "chain": "multichain",
-  "category": "perps"
- }
+  {
+    "handle": "KaminoFinance",
+    "displayName": "Kamino",
+    "chain": "solana",
+    "category": "lending-credit",
+    "defillamaId": "parent#kamino-finance"
+  },
+  {
+    "handle": "marginfi",
+    "displayName": "marginfi",
+    "chain": "solana",
+    "category": "lending-credit",
+    "defillamaId": "parent#marginfi"
+  },
+  {
+    "handle": "save_finance",
+    "displayName": "Save",
+    "chain": "solana",
+    "category": "lending-credit",
+    "defillamaId": "parent#save-protocol"
+  },
+  {
+    "handle": "LoopscaleLabs",
+    "displayName": "Loopscale",
+    "chain": "solana",
+    "category": "lending-credit",
+    "defillamaId": "parent#loopscale"
+  },
+  {
+    "handle": "JupiterLend",
+    "displayName": "Jupiter Lend",
+    "chain": "solana",
+    "category": "lending-credit",
+    "defillamaId": "6600"
+  },
+  {
+    "handle": "JupiterExchange",
+    "displayName": "Jupiter",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#jupiter"
+  },
+  {
+    "handle": "orca_so",
+    "displayName": "Orca",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#orca"
+  },
+  {
+    "handle": "RaydiumProtocol",
+    "displayName": "Raydium",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#raydium"
+  },
+  {
+    "handle": "MeteoraAG",
+    "displayName": "Meteora",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#meteora"
+  },
+  {
+    "handle": "PhoenixTrade",
+    "displayName": "Phoenix",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#phoenix"
+  },
+  {
+    "handle": "Lifinity_io",
+    "displayName": "Lifinity",
+    "chain": "solana",
+    "category": "dex",
+    "defillamaId": "parent#lifinity"
+  },
+  {
+    "handle": "DriftProtocol",
+    "displayName": "Drift",
+    "chain": "solana",
+    "category": "perps",
+    "defillamaId": "parent#drift"
+  },
+  {
+    "handle": "ZetaMarkets",
+    "displayName": "Zeta",
+    "chain": "solana",
+    "category": "perps",
+    "defillamaId": "1804"
+  },
+  {
+    "handle": "FlashTrade_",
+    "displayName": "Flash Trade",
+    "chain": "solana",
+    "category": "perps",
+    "defillamaId": "4107"
+  },
+  {
+    "handle": "AdrenaProtocol",
+    "displayName": "Adrena",
+    "chain": "solana",
+    "category": "perps",
+    "defillamaId": "5353"
+  },
+  {
+    "handle": "jito_sol",
+    "displayName": "Jito",
+    "chain": "solana",
+    "category": "lst-restaking",
+    "defillamaId": "parent#jito"
+  },
+  {
+    "handle": "MarinadeFinance",
+    "displayName": "Marinade",
+    "chain": "solana",
+    "category": "lst-restaking",
+    "defillamaId": "parent#marinade-finance"
+  },
+  {
+    "handle": "sanctumso",
+    "displayName": "Sanctum",
+    "chain": "solana",
+    "category": "lst-restaking",
+    "defillamaId": "parent#sanctum"
+  },
+  {
+    "handle": "solblaze_org",
+    "displayName": "BlazeStake",
+    "chain": "solana",
+    "category": "lst-restaking",
+    "defillamaId": "2931"
+  },
+  {
+    "handle": "solayer_labs",
+    "displayName": "Solayer",
+    "chain": "solana",
+    "category": "lst-restaking",
+    "defillamaId": "parent#solayer"
+  },
+  {
+    "handle": "exponent_fi",
+    "displayName": "Exponent",
+    "chain": "solana",
+    "category": "yield",
+    "defillamaId": "parent#exponent"
+  },
+  {
+    "handle": "carrot_fi",
+    "displayName": "Carrot",
+    "chain": "solana",
+    "category": "yield",
+    "defillamaId": null
+  },
+  {
+    "handle": "parcl",
+    "displayName": "Parcl",
+    "chain": "solana",
+    "category": "rwa",
+    "defillamaId": "parent#parcl"
+  },
+  {
+    "handle": "etherfuse",
+    "displayName": "Etherfuse",
+    "chain": "solana",
+    "category": "rwa",
+    "defillamaId": "6990"
+  },
+  {
+    "handle": "solana",
+    "displayName": "Solana",
+    "chain": "solana",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "heliuslabs",
+    "displayName": "Helius",
+    "chain": "solana",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "jito_labs",
+    "displayName": "Jito Labs",
+    "chain": "solana",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "phantom",
+    "displayName": "Phantom",
+    "chain": "solana",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "solflare",
+    "displayName": "Solflare",
+    "chain": "solana",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "Backpack",
+    "displayName": "Backpack",
+    "chain": "solana",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "MagicEden",
+    "displayName": "Magic Eden",
+    "chain": "solana",
+    "category": "nft-gaming",
+    "defillamaId": null
+  },
+  {
+    "handle": "tensor_hq",
+    "displayName": "Tensor",
+    "chain": "solana",
+    "category": "nft-gaming",
+    "defillamaId": null
+  },
+  {
+    "handle": "aave",
+    "displayName": "Aave",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#aave"
+  },
+  {
+    "handle": "compoundfinance",
+    "displayName": "Compound",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#compound-finance"
+  },
+  {
+    "handle": "MorphoLabs",
+    "displayName": "Morpho",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#morpho"
+  },
+  {
+    "handle": "sparkdotfi",
+    "displayName": "Spark",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#spark"
+  },
+  {
+    "handle": "eulerfinance",
+    "displayName": "Euler",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#euler"
+  },
+  {
+    "handle": "maplefinance",
+    "displayName": "Maple",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#maple-finance"
+  },
+  {
+    "handle": "Fluid_Protocol",
+    "displayName": "Fluid",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "parent#fluid"
+  },
+  {
+    "handle": "GearboxProtocol",
+    "displayName": "Gearbox",
+    "chain": "ethereum",
+    "category": "lending-credit",
+    "defillamaId": "1108"
+  },
+  {
+    "handle": "Uniswap",
+    "displayName": "Uniswap",
+    "chain": "ethereum",
+    "category": "dex",
+    "defillamaId": "parent#uniswap"
+  },
+  {
+    "handle": "CurveFinance",
+    "displayName": "Curve",
+    "chain": "ethereum",
+    "category": "dex",
+    "defillamaId": "parent#curve-finance"
+  },
+  {
+    "handle": "Balancer",
+    "displayName": "Balancer",
+    "chain": "ethereum",
+    "category": "dex",
+    "defillamaId": "parent#balancer"
+  },
+  {
+    "handle": "CoWSwap",
+    "displayName": "CoW Swap",
+    "chain": "ethereum",
+    "category": "dex",
+    "defillamaId": "2643"
+  },
+  {
+    "handle": "LidoFinance",
+    "displayName": "Lido",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "parent#lido"
+  },
+  {
+    "handle": "eigenlayer",
+    "displayName": "EigenLayer",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "3107"
+  },
+  {
+    "handle": "Rocket_Pool",
+    "displayName": "Rocket Pool",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "900"
+  },
+  {
+    "handle": "ether_fi",
+    "displayName": "ether.fi",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "parent#ether-fi"
+  },
+  {
+    "handle": "RenzoProtocol",
+    "displayName": "Renzo",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "3933"
+  },
+  {
+    "handle": "KelpDAO",
+    "displayName": "Kelp",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "3946"
+  },
+  {
+    "handle": "swellnetworkio",
+    "displayName": "Swell",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "parent#swell"
+  },
+  {
+    "handle": "puffer_finance",
+    "displayName": "Puffer",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "parent#puffer-finance"
+  },
+  {
+    "handle": "symbioticfi",
+    "displayName": "Symbiotic",
+    "chain": "ethereum",
+    "category": "lst-restaking",
+    "defillamaId": "4757"
+  },
+  {
+    "handle": "ethena_labs",
+    "displayName": "Ethena",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#ethena"
+  },
+  {
+    "handle": "SkyEcosystem",
+    "displayName": "Sky",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#maker"
+  },
+  {
+    "handle": "fraxfinance",
+    "displayName": "Frax",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#frax-finance"
+  },
+  {
+    "handle": "LiquityProtocol",
+    "displayName": "Liquity",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#liquity"
+  },
+  {
+    "handle": "usualmoney",
+    "displayName": "Usual",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#usual"
+  },
+  {
+    "handle": "Resolv_xyz",
+    "displayName": "Resolv",
+    "chain": "ethereum",
+    "category": "stablecoin",
+    "defillamaId": "parent#resolv"
+  },
+  {
+    "handle": "pendle_fi",
+    "displayName": "Pendle",
+    "chain": "ethereum",
+    "category": "yield",
+    "defillamaId": "parent#pendle"
+  },
+  {
+    "handle": "yearnfi",
+    "displayName": "Yearn",
+    "chain": "ethereum",
+    "category": "yield",
+    "defillamaId": "parent#yearn"
+  },
+  {
+    "handle": "ConvexFinance",
+    "displayName": "Convex",
+    "chain": "ethereum",
+    "category": "yield",
+    "defillamaId": "319"
+  },
+  {
+    "handle": "sommfinance",
+    "displayName": "Sommelier",
+    "chain": "ethereum",
+    "category": "yield",
+    "defillamaId": "2139"
+  },
+  {
+    "handle": "OndoFinance",
+    "displayName": "Ondo",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#ondo-finance"
+  },
+  {
+    "handle": "centrifuge",
+    "displayName": "Centrifuge",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#centrifuge"
+  },
+  {
+    "handle": "Securitize",
+    "displayName": "Securitize",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#securitize"
+  },
+  {
+    "handle": "OpenEden_X",
+    "displayName": "OpenEden",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#openeden"
+  },
+  {
+    "handle": "superstatefunds",
+    "displayName": "Superstate",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#superstate"
+  },
+  {
+    "handle": "goldfinch_fi",
+    "displayName": "Goldfinch",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "703"
+  },
+  {
+    "handle": "backed_fi",
+    "displayName": "Backed",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": null
+  },
+  {
+    "handle": "MatrixdockRWA",
+    "displayName": "Matrixdock",
+    "chain": "ethereum",
+    "category": "rwa",
+    "defillamaId": "parent#matrixdock"
+  },
+  {
+    "handle": "ethereum",
+    "displayName": "Ethereum",
+    "chain": "ethereum",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "MetaMask",
+    "displayName": "MetaMask",
+    "chain": "ethereum",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "rainbowdotme",
+    "displayName": "Rainbow",
+    "chain": "ethereum",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "zerion",
+    "displayName": "Zerion",
+    "chain": "ethereum",
+    "category": "wallet",
+    "defillamaId": null
+  },
+  {
+    "handle": "MoonwellDeFi",
+    "displayName": "Moonwell",
+    "chain": "base",
+    "category": "lending-credit",
+    "defillamaId": "parent#moonwell"
+  },
+  {
+    "handle": "AerodromeFi",
+    "displayName": "Aerodrome",
+    "chain": "base",
+    "category": "dex",
+    "defillamaId": "parent#aero-protocol"
+  },
+  {
+    "handle": "avantisfi",
+    "displayName": "Avantis",
+    "chain": "base",
+    "category": "perps",
+    "defillamaId": null
+  },
+  {
+    "handle": "base",
+    "displayName": "Base",
+    "chain": "base",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "ExtraFi_io",
+    "displayName": "Extra Finance",
+    "chain": "base",
+    "category": "yield",
+    "defillamaId": "parent#extra-finance"
+  },
+  {
+    "handle": "GMX_IO",
+    "displayName": "GMX",
+    "chain": "arbitrum",
+    "category": "perps",
+    "defillamaId": "parent#gmx"
+  },
+  {
+    "handle": "CamelotDEX",
+    "displayName": "Camelot",
+    "chain": "arbitrum",
+    "category": "dex",
+    "defillamaId": "parent#camelot"
+  },
+  {
+    "handle": "Dolomite_io",
+    "displayName": "Dolomite",
+    "chain": "arbitrum",
+    "category": "lending-credit",
+    "defillamaId": "2187"
+  },
+  {
+    "handle": "arbitrum",
+    "displayName": "Arbitrum",
+    "chain": "arbitrum",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "JonesDAO_io",
+    "displayName": "Jones DAO",
+    "chain": "arbitrum",
+    "category": "yield",
+    "defillamaId": "1433"
+  },
+  {
+    "handle": "PancakeSwap",
+    "displayName": "PancakeSwap",
+    "chain": "bnb",
+    "category": "dex",
+    "defillamaId": "parent#pancakeswap"
+  },
+  {
+    "handle": "VenusProtocol",
+    "displayName": "Venus",
+    "chain": "bnb",
+    "category": "lending-credit",
+    "defillamaId": "parent#venus-finance"
+  },
+  {
+    "handle": "lista_dao",
+    "displayName": "Lista DAO",
+    "chain": "bnb",
+    "category": "stablecoin",
+    "defillamaId": "parent#lista-dao"
+  },
+  {
+    "handle": "AsterDEX",
+    "displayName": "Aster",
+    "chain": "bnb",
+    "category": "perps",
+    "defillamaId": "parent#astherus"
+  },
+  {
+    "handle": "BNBCHAIN",
+    "displayName": "BNB Chain",
+    "chain": "bnb",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "SuiNetwork",
+    "displayName": "Sui",
+    "chain": "sui",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "CetusProtocol",
+    "displayName": "Cetus",
+    "chain": "sui",
+    "category": "dex",
+    "defillamaId": "parent#cetus"
+  },
+  {
+    "handle": "navi_protocol",
+    "displayName": "NAVI",
+    "chain": "sui",
+    "category": "lending-credit",
+    "defillamaId": "parent#navi-protocol"
+  },
+  {
+    "handle": "Scallop_io",
+    "displayName": "Scallop",
+    "chain": "sui",
+    "category": "lending-credit",
+    "defillamaId": "parent#scallop"
+  },
+  {
+    "handle": "suilendprotocol",
+    "displayName": "Suilend",
+    "chain": "sui",
+    "category": "lending-credit",
+    "defillamaId": "parent#suilend-protocol"
+  },
+  {
+    "handle": "bluefinapp",
+    "displayName": "Bluefin",
+    "chain": "sui",
+    "category": "perps",
+    "defillamaId": "parent#bluefin"
+  },
+  {
+    "handle": "aftermath_fi",
+    "displayName": "Aftermath",
+    "chain": "sui",
+    "category": "lst-restaking",
+    "defillamaId": "parent#aftermath-finance"
+  },
+  {
+    "handle": "chainlink",
+    "displayName": "Chainlink",
+    "chain": "multichain",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "PythNetwork",
+    "displayName": "Pyth",
+    "chain": "multichain",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "LayerZero_Core",
+    "displayName": "LayerZero",
+    "chain": "multichain",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "wormhole",
+    "displayName": "Wormhole",
+    "chain": "multichain",
+    "category": "infra",
+    "defillamaId": null
+  },
+  {
+    "handle": "circle",
+    "displayName": "Circle",
+    "chain": "multichain",
+    "category": "stablecoin",
+    "defillamaId": null
+  },
+  {
+    "handle": "Tether_to",
+    "displayName": "Tether",
+    "chain": "multichain",
+    "category": "stablecoin",
+    "defillamaId": "5009"
+  },
+  {
+    "handle": "1inch",
+    "displayName": "1inch",
+    "chain": "multichain",
+    "category": "dex",
+    "defillamaId": "parent#1inch"
+  },
+  {
+    "handle": "plumenetwork",
+    "displayName": "Plume",
+    "chain": "multichain",
+    "category": "rwa",
+    "defillamaId": null
+  },
+  {
+    "handle": "HyperliquidX",
+    "displayName": "Hyperliquid",
+    "chain": "multichain",
+    "category": "perps",
+    "defillamaId": "parent#hyperliquid"
+  },
+  {
+    "handle": "dYdX",
+    "displayName": "dYdX",
+    "chain": "multichain",
+    "category": "perps",
+    "defillamaId": "parent#dydx"
+  },
+  {
+    "handle": "synthetix_io",
+    "displayName": "Synthetix",
+    "chain": "multichain",
+    "category": "perps",
+    "defillamaId": "parent#synthetix"
+  }
 ]

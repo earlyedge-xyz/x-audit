@@ -14,6 +14,7 @@ import type { AuditV2Report } from "@/lib/audit/v2/schema";
 import { AnalysisPlaceholder } from "./AnalysisPlaceholder";
 import { Comparisons } from "./Comparisons";
 import { CostBanner, RhythmCalculator } from "./CostSection";
+import { attentionLags, FundamentalsCard, FundamentalsTable, PeerGroupCredit, ReportSources } from "./DefiLlama";
 import { sectionState } from "./copy";
 import { ErrorPanel } from "./ErrorPanel";
 import { GapList } from "./GapList";
@@ -147,6 +148,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                 <span className="rounded border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
                   {r.sample ? "Sample data" : "Measured from X"}
                 </span>
+                {m?.rank && <PeerGroupCredit m={m} sample={r.sample} />}
               </div>
               <ProgressLine status={state.status} postsFound={m ? m.target.metrics.posts30d : null} />
             </div>
@@ -192,6 +194,9 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
               ) : (
                 <div className="grid gap-4">
                   <CostBanner m={m} />
+                  {m.fundamentals && attentionLags(m.fundamentals) && (
+                    <FundamentalsCard f={m.fundamentals} target={target} scopeLabel={m.scopeLabel} sample={r.sample} />
+                  )}
                   {a ? (
                     <GapList gaps={a.gaps} sizes={m.gapSizes} posts={posts} />
                   ) : (
@@ -225,7 +230,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                     <span className="group-open:hidden">See all the data</span>
                     <span className="hidden group-open:inline">Hide the data</span>
                   </span>
-                  <span className="mt-1 block text-sm text-muted">Profiles, reach calculator, views on every post, peer ranking, topic map{r.categories ? ", score breakdown" : ""}</span>
+                  <span className="mt-1 block text-sm text-muted">Profiles, reach calculator, views on every post, peer ranking{m.fundamentals ? ", TVL vs reach" : ""}, topic map{r.categories ? ", score breakdown" : ""}</span>
                 </span>
                 <Icon name="chevron" className="h-5 w-5 text-muted transition-transform duration-200 group-open:rotate-180" />
               </summary>
@@ -250,8 +255,14 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                 </Section>
 
                 <Section id="peers" eyebrow="Peer ranking" title="Where you stand">
-                  <PeerTable m={m} />
+                  <PeerTable m={m} sample={r.sample} />
                 </Section>
+
+                {m.fundamentals && (
+                  <Section id="fundamentals" eyebrow="Fundamentals vs attention" title="On-chain size vs X reach">
+                    <FundamentalsTable f={m.fundamentals} sample={r.sample} />
+                  </Section>
+                )}
 
                 <Section id="topics" eyebrow="Topic map" title="Who owns which conversation">
                   {a ? <TopicMap topics={a.topics} posts={posts} competitor={competitor} /> : !analysisFailed && <AnalysisPlaceholder label="Mapping topics…" />}
@@ -283,9 +294,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
           </div>
         </div>
 
-        <p className="mt-8 text-xs text-neutral-400">
-          Numbers are measured from public X posts (original posts only; reposts excluded). Written analysis is AI-generated from those posts.
-        </p>
+        <ReportSources m={m ?? null} sample={r.sample} />
       </main>
       <StickyCta target={target} />
     </div>

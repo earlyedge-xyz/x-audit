@@ -1,9 +1,10 @@
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
 import { formatViews } from "./copy";
+import { PeerGroupCredit } from "./DefiLlama";
 
 type Row = { handle: string; name: string | null; median: number | null; perWeek: number; you?: boolean; competitor?: boolean; suggested?: boolean };
 
-export function PeerTable({ m }: { m: MeasuredSection }) {
+export function PeerTable({ m, sample = false }: { m: MeasuredSection; sample?: boolean }) {
   const rows: Row[] = [
     { handle: m.target.profile.handle, name: m.target.profile.displayName, median: m.target.metrics.medianViews, perWeek: m.target.metrics.postsPerWeek, you: true },
     { handle: m.competitor.profile.handle, name: m.competitor.profile.displayName, median: m.competitor.metrics.medianViews, perWeek: m.competitor.metrics.postsPerWeek, competitor: true },
@@ -31,6 +32,9 @@ export function PeerTable({ m }: { m: MeasuredSection }) {
           <>We don&apos;t track enough {m.scopeLabel} yet, so this compares you with your competitor{m.peers.suggested.length ? " and suggested peers" : ""}.</>
         )}
       </p>
+      <div className="-mt-3 mb-4">
+        <PeerGroupCredit m={m} sample={sample} />
+      </div>
       <div className="overflow-x-auto rounded-2xl border border-line">
         <table className="w-full min-w-[480px] text-sm">
           <thead className="bg-panel font-mono text-xs uppercase tracking-widest text-muted">

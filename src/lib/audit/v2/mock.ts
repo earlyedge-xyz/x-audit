@@ -3,6 +3,7 @@ import { computeAccountMetrics } from "@/lib/metrics/account";
 import type { PeerMetrics } from "@/lib/metrics/benchmark";
 import type { AccountData, ScrapedPost } from "@/lib/metrics/types";
 import { topicsGapSize, postIndex } from "./analyse";
+import { computeFundamentals } from "@/lib/defillama/fundamentals";
 import { assembleMeasured, toAccountSection } from "./measure";
 import type { AnalysisSection, MeasuredSection } from "./schema";
 
@@ -90,7 +91,7 @@ export function mockMeasure(target: string, competitor: string, now = new Date()
     .flatMap((d) => [...d.posts].sort((a, b) => b.views! - a.views!).slice(0, 2).map((p) => ({ ...p, handle: d.profile.handle })))
     .sort((a, b) => b.views! - a.views!)
     .slice(0, 10);
-  return assembleMeasured({
+  const measured = assembleMeasured({
     target: toAccountSection(t, now),
     competitor: toAccountSection(c, now),
     classification: { chain: "solana", category: "lending-credit", source: "tracked" },
@@ -99,6 +100,16 @@ export function mockMeasure(target: string, competitor: string, now = new Date()
     suggested: [],
     peerPosts,
   });
+  // Made-up TVLs (sample mode never calls DefiLlama): the target is big on-chain but quiet on X.
+  const sampleProject = (handle: string, tvl: number) => ({
+    id: `sample-${handle}`, parentId: null, name: `Sample ${handle}`, slug: `sample-${handle}`, twitter: null, url: null, llamaCategory: "Lending", category: "lending-credit" as const, chain: "solana" as const, tvl,
+  });
+  measured.fundamentals = computeFundamentals(
+    { handle: measured.target.profile.handle, medianViews: measured.target.metrics.medianViews, project: sampleProject(target, 900e6), matchedBy: "peer-list" },
+    measured.peers.list.map((p, i) => ({ handle: p.handle, medianViews: p.medianViews, project: sampleProject(p.handle, [40e6, 120e6, 60e6, 300e6, 20e6, 1.2e9, 75e6, 15e6, 250e6][i % 9]) })),
+    now,
+  );
+  return measured;
 }
 
 export function mockAnalyse(m: MeasuredSection) {

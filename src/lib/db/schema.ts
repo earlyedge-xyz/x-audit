@@ -93,6 +93,30 @@ export const apifyUsage = sqliteTable(
   (t) => [index("apify_usage_month_purpose_idx").on(t.month, t.purpose)],
 );
 
+/**
+ * Weekly snapshot of DefiLlama projects (DeFi categories, TVL ≥ $100K, plus curated ids).
+ * Used with DefiLlama's permission; every report that shows this data credits DefiLlama.
+ */
+export const defillamaProjects = sqliteTable(
+  "defillama_projects",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    /** Lowercase handle as DefiLlama lists it (sometimes stale). */
+    twitter: text("twitter"),
+    url: text("url"),
+    parentId: text("parent_id"),
+    llamaCategory: text("llama_category"),
+    /** Our category, null for non-DeFi. */
+    category: text("category"),
+    chain: text("chain").notNull(),
+    tvl: real("tvl").notNull(),
+    fetchedAt: integer("fetched_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("defillama_projects_twitter_idx").on(t.twitter)],
+);
+
 export type AuditRow = typeof audits.$inferSelect;
 export type NewAuditRow = typeof audits.$inferInsert;
 export type AuditRequestRow = typeof auditRequests.$inferSelect;

@@ -281,6 +281,7 @@ export async function runPipeline(id: string, repo: AuditRepository = getAuditRe
               peers,
               suggested,
               peerPosts: m.peerPosts,
+              fundamentals: m.fundamentals,
             });
             report.measured.gapSizes.push(...topics);
             await save({ report });

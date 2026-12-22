@@ -72,10 +72,26 @@ export const GapSizeSchema = z.object({
   severity: z.enum(["high", "medium", "low"]),
 });
 
+/** DefiLlama data shown in a report. Every place this is rendered credits DefiLlama with a link. */
+export const FundamentalsSchema = z.object({
+  source: z.literal("defillama"),
+  /** When DefiLlama's data was fetched (ISO). */
+  fetchedAt: z.string(),
+  /** How the target was linked: our checked peer list, or its X handle on DefiLlama plus a name check. */
+  matchedBy: z.enum(["peer-list", "handle"]),
+  project: z.object({ name: z.string(), slug: z.string() }),
+  tvl: z.number(),
+  tvlRank: z.object({ rank: z.number(), of: z.number() }),
+  viewsRank: z.object({ rank: z.number(), of: z.number() }),
+  /** Accounts in the comparison, biggest TVL first. */
+  rows: z.array(z.object({ handle: z.string(), project: z.string(), slug: z.string(), tvl: z.number(), medianViews: z.number(), you: z.boolean() })),
+});
+export type Fundamentals = z.infer<typeof FundamentalsSchema>;
+
 export const MeasuredSectionSchema = z.object({
   target: AccountSectionSchema,
   competitor: AccountSectionSchema,
-  classification: z.object({ chain: z.string(), category: z.string(), source: z.enum(["tracked", "model"]) }),
+  classification: z.object({ chain: z.string(), category: z.string(), source: z.enum(["tracked", "defillama", "model"]) }),
   /** Plain-language peer group, e.g. "Solana lending & credit projects". */
   scopeLabel: z.string(),
   peers: z.object({
@@ -99,6 +115,8 @@ export const MeasuredSectionSchema = z.object({
     .nullable(),
   rank: z.object({ rank: z.number(), of: z.number() }).nullable(),
   gapSizes: z.array(GapSizeSchema),
+  /** DefiLlama TVL vs X views among peers DefiLlama tracks; null when not enough data. */
+  fundamentals: FundamentalsSchema.nullable().default(null),
 });
 export type MeasuredSection = z.infer<typeof MeasuredSectionSchema>;
 

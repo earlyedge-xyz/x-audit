@@ -155,6 +155,20 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://x-audit-phi.vercel.app/api/
 
 Apify spend this month: `SELECT purpose, SUM(cost_usd), SUM(rows) FROM apify_usage WHERE month = strftime('%Y-%m','now') GROUP BY purpose;`
 
+### DefiLlama data (used with permission)
+
+Reports compare a project's TVL rank with its X reach rank ("fundamentals vs attention"), and projects we don't track are put in a peer group by their DefiLlama category. DefiLlama agreed to this use on these terms, which the code must keep:
+
+- **Credit every use.** Anything derived from DefiLlama (TVL, ranks, categories) is rendered by the components in `src/components/v2/DefiLlama.tsx`, which always show "Data: DefiLlama" with a link, and the report footer names DefiLlama whenever a report used its data. Tests in `DefiLlama.test.tsx` and the smoke test fail if the credit is missing. Don't pass DefiLlama numbers to the AI analysis: its text is shown without a credit.
+- **Fetch about once a week.** Only the weekly cron calls DefiLlama (`src/lib/defillama/refresh.ts`, skipped if the last fetch is under 6 days old). Audits read the cached copy in `defillama_projects`, never the API.
+- **No DefiLlama data in this repo.** Tests use made-up fixtures.
+
+Linking an X account to a DefiLlama project: peer-list accounts use the website-checked `defillamaId` in `peers.seed.json` (DefiLlama's own handle field is sometimes stale, e.g. Kamino). Other accounts need an exact handle match, agreeing names, a DeFi category and TVL ≥ $100K; otherwise the report shows no DefiLlama data. When adding a DeFi project to the seed, add its `defillamaId` (the `parent#…` id or protocol id from `api.llama.fi/protocols`), checked against its website.
+
+```sql
+SELECT COUNT(*), datetime(MAX(fetched_at)/1000,'unixepoch') FROM defillama_projects;
+```
+
 ### Seeing who's auditing themselves
 
 ```sql

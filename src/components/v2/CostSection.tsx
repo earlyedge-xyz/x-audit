@@ -4,6 +4,7 @@ import { useState } from "react";
 import { projectReach } from "@/lib/metrics/benchmark";
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
 import { costHeadline, formatViews, GAP_COPY } from "./copy";
+import { PeerGroupCredit } from "./DefiLlama";
 
 /** What the gap costs, in views a month, with the maths in one line. */
 export function CostBanner({ m }: { m: MeasuredSection }) {
@@ -21,6 +22,11 @@ export function CostBanner({ m }: { m: MeasuredSection }) {
     <div className={"rounded-2xl border p-5 sm:p-6 " + (l.leading ? "border-accent/40 bg-accent/5" : "border-danger/40 bg-danger/5")}>
       <p className={"text-2xl font-bold tracking-tight sm:text-3xl " + (l.leading ? "text-accent" : "text-white")}>{c.headline}</p>
       <p className="mt-2 leading-relaxed text-neutral-300">{c.maths}</p>
+      {m.benchmark.basis === "peers" && (
+        <div className="mt-2">
+          <PeerGroupCredit m={m} />
+        </div>
+      )}
       {l.leading && topGaps.length > 0 && (
         <ul className="mt-3 space-y-1 text-sm text-neutral-300">
           <li className="font-semibold text-white">Where you still leave reach on the table:</li>
