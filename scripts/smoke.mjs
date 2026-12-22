@@ -4,6 +4,8 @@
  *   MOCK_AUDIT=true MOCK_AUDIT_DELAY_MS=0 npm run build && npm start
  *   BASE_URL=http://localhost:3000 SMOKE_RATE_LIMIT=1 npm run smoke
  */
+import { readFileSync } from "node:fs";
+
 const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const run = Math.random().toString(36).slice(2, 8);
 const ip = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
@@ -25,8 +27,10 @@ async function audit(target, competitor, fwdIp = ip) {
 
 const home = await fetch(`${BASE}/`);
 const homeHtml = await home.text();
+const { cohorts } = JSON.parse(readFileSync(new URL("../data/audit-intelligence/cohorts.json", import.meta.url), "utf8"));
+const featured = cohorts.flatMap((c) => c.peers).filter((p) => p.featured).map((p) => p.handle);
 check("GET / → 200", home.status === 200, `got ${home.status}`);
-check("landing has inputs and suggestion chips", homeHtml.includes("targetHandle") && homeHtml.includes("pendle_fi"));
+check("landing has inputs and suggestion chips", homeHtml.includes("targetHandle") && featured.some((h) => homeHtml.includes(h)));
 
 const bad = await audit("not a handle!!", "orca_so");
 check("invalid handle → 400 INVALID_INPUT", bad.status === 400 && bad.body?.error?.code === "INVALID_INPUT", JSON.stringify(bad));

@@ -1,12 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
+import { makePeer } from "@/test/fixtures";
 import { MemoryRepo } from "@/test/memoryRepo";
 import { refreshDefiLlama } from "./refresh";
+
+vi.mock("@/lib/intelligence", async (orig) => ({
+  ...(await orig<typeof import("@/lib/intelligence")>()),
+  allPeers: [makePeer({ defillamaId: "6600" })],
+}));
 
 const raw = {
   protocols: [
     { id: "10", parentId: null, name: "Acme Lend", slug: "acme-lend", category: "Lending", twitter: "Acme", url: "https://acme.fi", tvl: 5_000_000, chainTvls: { Solana: 5_000_000 }, parentProtocol: "parent#acme" },
     { id: "20", parentId: null, name: "Wallet", slug: "wallet", category: "Wallets", twitter: "w", url: "", tvl: 9_000_000, chainTvls: {} },
-    // A curated id from cohorts.json (Jupiter Lend), kept on its own even as a child.
+    // A curated id (see the mocked peer list), kept on its own even as a child.
     { id: "6600", parentId: null, name: "Jupiter Lend", slug: "jupiter-lend", category: "Lending", twitter: "JupiterExchange", url: "", tvl: 7_000_000, chainTvls: { Solana: 7_000_000 }, parentProtocol: "parent#jupiter" },
   ],
   parents: [{ id: "parent#acme", parentId: null, name: "Acme", twitter: "Acme", url: "https://acme.fi" }],

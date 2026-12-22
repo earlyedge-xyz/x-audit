@@ -7,6 +7,8 @@ import type { StoredAudit } from "@/lib/repositories/types";
 const mocks = vi.hoisted(() => ({ fetchAccounts: vi.fn(), grokJson: vi.fn(), providerRun: vi.fn() }));
 vi.mock("@/lib/apify/client", async (orig) => ({ ...(await orig<typeof import("@/lib/apify/client")>()), fetchAccounts: mocks.fetchAccounts }));
 vi.mock("@/lib/grok/json", async (orig) => ({ ...(await orig<typeof import("@/lib/grok/json")>()), grokJson: mocks.grokJson }));
+// No curated affiliates, so affiliates.json can't add accounts to fetch.
+vi.mock("@/lib/intelligence", async (orig) => ({ ...(await orig<typeof import("@/lib/intelligence")>()), affiliatesFor: () => [] }));
 vi.mock("@/lib/providers", () => ({
   isMockMode: () => false,
   getAuditProvider: () => ({ name: "grok-x-search-v3", mode: "qualitative", runAudit: mocks.providerRun }),

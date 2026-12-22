@@ -11,9 +11,9 @@ describe("peer seed list", () => {
   it("ensureSeeded inserts once and never overrides edits", async () => {
     const repo = new MemoryRepo();
     expect(await ensureSeeded(repo)).toBe(seed.length);
-    await repo.setTrackedActive(["orca_so"], false);
+    await repo.setTrackedActive([seed[0].handle], false);
     expect(await ensureSeeded(repo)).toBe(0);
-    expect(repo.tracked.get("orca_so")).toMatchObject({ active: false, curated: true, source: "seed" });
+    expect(repo.tracked.get(seed[0].handle.toLowerCase())).toMatchObject({ active: false, curated: true, source: "seed" });
   });
 
   it("follows chain/category edits in the file without reactivating anyone", async () => {
