@@ -23,7 +23,7 @@ function accounts(handles: string[]): Map<string, AccountData> {
   for (const h of handles) {
     const k = h.toLowerCase();
     const posts = Array.from({ length: 10 }, (_, i) => makePost(`${k.length}${i}${k.charCodeAt(0)}`, 1000 * (i + 1), iso(i * 2 + 1)));
-    m.set(k, makeData(h, posts, { repliesFetched: true }));
+    m.set(k, { ...makeData(h, posts, { repliesFetched: true }), amplified: {} });
   }
   return m;
 }
@@ -120,6 +120,28 @@ describe("runPipeline", () => {
     const second = await startAudit({ ...params, competitorHandle: "MarginFi" }, repo);
     await runPipeline(second.id, repo);
     expect(mocks.fetchAccounts.mock.calls[1][0]).toEqual(["MarginFi"]);
+  });
+
+  it("refetches snapshots saved before post formats were recorded", async () => {
+    for (const h of ["Kamino", "orca_so"]) {
+      const old = { ...accounts([h]).get(h.toLowerCase())! };
+      delete old.amplified;
+      await repo.saveSnapshot(h, "audit", old, (await import("@/lib/metrics/account")).computeAccountMetrics(old, new Date()));
+    }
+    const { id } = await startAudit(params, repo);
+    await runPipeline(id, repo);
+    expect(mocks.fetchAccounts.mock.calls[0][0]).toEqual(["Kamino", "orca_so"]);
+  });
+
+  it("re-runs a cached report made before the 100-point scoring", async () => {
+    const a = await startAudit(params, repo);
+    await runPipeline(a.id, repo);
+    const stored = repo.audits.get(a.id)!;
+    const report = stored.report as import("./schema").AuditV2Report;
+    repo.audits.set(a.id, { ...stored, report: { ...report, measured: { ...report.measured!, scores: undefined as never } } });
+    const b = await startAudit(params, repo);
+    expect(b.cached).toBe(false);
+    expect(b.id).not.toBe(a.id);
   });
 
   it("runPipeline budget exhausted", async () => {

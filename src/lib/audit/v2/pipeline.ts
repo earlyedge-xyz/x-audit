@@ -79,7 +79,9 @@ export async function startAudit(
   const log = (auditId: string | null, cached: boolean, status: "created" | "cached" | "error", overallScore: number | null = null, errorCode?: string) =>
     repo.logRequest({ auditId, targetHandle: tKey, competitorHandle: cKey, overallScore, cached, status, errorCode, ipHash: p.ipHash });
 
-  const cached = await repo.findRecentAudit(tKey, cKey, new Date(now.getTime() - CACHE_TTL_MS), provider);
+  const recent = await repo.findRecentAudit(tKey, cKey, new Date(now.getTime() - CACHE_TTL_MS), provider);
+  // Reports made before the 100-point scoring are re-run rather than served again.
+  const cached = recent && hasPillarScores(recent.report) ? recent : null;
   if (cached) {
     await log(cached.id, true, "cached", cached.overallScore);
     return { id: cached.id, cached: true };
@@ -320,4 +322,9 @@ export async function retryAnalysis(id: string, repo: AuditRepository = getAudit
   if (!(await beginRetry(id, repo))) return false;
   await continueAnalysis(id, repo);
   return true;
+}
+
+function hasPillarScores(report: unknown): boolean {
+  const m = (report as { measured?: { scores?: { target?: { pillars?: unknown[] } } } } | null)?.measured;
+  return Array.isArray(m?.scores?.target?.pillars);
 }

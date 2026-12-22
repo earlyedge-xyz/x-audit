@@ -69,13 +69,16 @@ export function toAccountSection(data: AccountData, now: Date): AccountSection {
   };
 }
 
-/** Snapshots ≤ 24 h old are reused, but only full audit fetches (peer refreshes have no replies). */
+/**
+ * Snapshots ≤ 24 h old are reused, but only full audit fetches (peer refreshes have no replies) saved
+ * with post formats and reply targets (`amplified` marks those; older snapshots would score formats wrong).
+ */
 async function loadAccounts(handles: string[], repo: AuditRepository, now: Date): Promise<Map<string, AccountData>> {
   const out = new Map<string, AccountData>();
   const missing: string[] = [];
   for (const h of handles) {
     const snap = await repo.latestSnapshot(h, SNAPSHOT_REUSE_MS);
-    if (snap && snap.data.repliesFetched === true) out.set(normalizeHandle(h), { ...snap.data, profile: { ...snap.data.profile, handle: h } });
+    if (snap && snap.data.repliesFetched === true && snap.data.amplified !== undefined) out.set(normalizeHandle(h), { ...snap.data, profile: { ...snap.data.profile, handle: h } });
     else missing.push(h);
   }
   if (!missing.length) return out;
