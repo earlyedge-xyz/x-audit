@@ -1,3 +1,4 @@
+import { calibration } from "@/lib/intelligence";
 import { median, percentile } from "./account";
 import type { AccountMetrics } from "./types";
 
@@ -17,13 +18,12 @@ export interface Benchmark {
   handles: string[];
 }
 
-export const MIN_BENCHMARK_PEERS = 3;
-const MONTH_WEEKS = 4.3;
+export const MIN_BENCHMARK_PEERS = calibration.thresholds.minBenchmarkPeers;
 
 const hasMedian = (p: PeerMetrics): p is PeerMetrics & { metrics: { medianViews: number } } =>
   typeof p.metrics.medianViews === "number";
 
-/** Top quarter (75th percentile) of curated peers' median views; competitor as a labelled stand-in under 3 peers. */
+/** Top quarter (75th percentile) of curated peers' median views; competitor as a labelled stand-in when there are too few. */
 export function computeBenchmark(curatedPeers: PeerMetrics[], competitor: AccountMetrics | null, competitorHandle?: string): Benchmark {
   const usable = curatedPeers.filter((p) => p.curated && hasMedian(p));
   if (usable.length >= MIN_BENCHMARK_PEERS) {
@@ -79,8 +79,9 @@ export interface GapSize {
 }
 
 export function severityFor(shortfall: number): Severity {
-  if (shortfall >= 0.5) return "high";
-  if (shortfall >= 0.2) return "medium";
+  const { high, medium } = calibration.thresholds.gapSeverity;
+  if (shortfall >= high) return "high";
+  if (shortfall >= medium) return "medium";
   return "low";
 }
 
@@ -102,14 +103,4 @@ export function measuredGapSizes(target: AccountMetrics, peers: PeerMetrics[]): 
     ...(target.repliesPerDay != null && peerReplies != null ? [gap("replies", shortfall(target.repliesPerDay, peerReplies))] : []),
     gap("repostCrowding", Math.max(0, Math.min(1, target.repostShare ?? 0))),
   ];
-}
-
-function monthlyReach(postsPerWeek: number, repliesPerDay: number, m: AccountMetrics): number {
-  return postsPerWeek * MONTH_WEEKS * (m.medianViews ?? 0) + repliesPerDay * 30 * (m.medianReplyViews ?? 0);
-}
-
-/** What-if projection for the sliders: monthly views at the chosen rhythm, and the change vs today. */
-export function projectReach(m: AccountMetrics, o: { postsPerWeek: number; repliesPerDay: number }): { monthlyViews: number; deltaVsToday: number } {
-  const monthlyViews = monthlyReach(o.postsPerWeek, o.repliesPerDay, m);
-  return { monthlyViews, deltaVsToday: monthlyViews - monthlyReach(m.postsPerWeek, m.repliesPerDay ?? 0, m) };
 }

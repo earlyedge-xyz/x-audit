@@ -7,6 +7,7 @@ import { AuditReportSchema } from "@/lib/audit/schema";
 import { isV2Report } from "@/lib/audit/storedReport";
 import { AuditV2ReportSchema } from "@/lib/audit/v2/schema";
 import { effectiveStatus, MESSAGES } from "@/lib/audit/v2/pipeline";
+import { featuredHandles } from "@/lib/intelligence";
 import { getAuditRepository } from "@/lib/repositories";
 
 export const runtime = "nodejs";
@@ -70,6 +71,7 @@ export default async function AuditPage({ params }: { params: Params }) {
     <LiveReport
       id={id}
       initial={{ status: audit.status, report: audit.report, stageError: audit.stageError }}
+      suggestions={featuredHandles()}
       turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null}
     />
   );

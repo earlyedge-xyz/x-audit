@@ -23,6 +23,7 @@ In mock mode you can test the error UX with these handles: `suspended_test`, `pr
 ### Verification
 
 ```bash
+npm run validate:intelligence
 npm run typecheck
 npm run lint
 npm test
@@ -56,6 +57,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs all of these on every push.
 | `NEXT_PUBLIC_SITE_URL` | no | Absolute URL, used for metadata |
 | `APIFY_TOKEN` | yes (unless mock) | Apify API token (Apify Console → Settings → API & Integrations). Without it, audits fall back to the Grok-only report. |
 | `CRON_SECRET` | yes | Protects `/api/cron/refresh-peers`. Vercel sends it automatically to cron jobs. |
+| `INTERNAL_BENCHMARK_TOKEN` | for the bot | Protects `GET /api/internal/audit-summary` (off, 503, when unset) |
 | `APIFY_MONTHLY_BUDGET_USD` | no | Monthly Apify spend cap (default 5, the free plan) |
 | `APIFY_REFRESH_RESERVE_USD` | no | Part of the budget kept back for the peer refresh (default 2) |
 | `APIFY_REPLIES_MODE` | no | Actor mode used to fetch replies (default `profileReplies`) |
@@ -111,9 +113,10 @@ src/
     api/cron/refresh-peers/route.ts   daily cron: DefiLlama (weekly) + peer refresh (vercel.json)
   components/v2/                      live report sections (chart, sliders, gaps, rewrites, topic map…)
   lib/
+    intelligence/                     schemas + loader for data/audit-intelligence (peers, affiliates, hooks, calibration)
     metrics/                          pure maths: per-account metrics, benchmark, lost reach, rank, gap sizes, projections
     apify/                            Apify client, item normaliser, monthly budget
-    peers/                            taxonomy, seed list (peers.seed.json), classifier, peer selection, refresh
+    peers/                            taxonomy, peer list sync, classifier, peer selection, refresh
     audit/v2/                         report schema, measure, analyse (Grok, no search), pipeline, sample data
     providers/                        v1 Grok x_search provider (used as the fallback) + v1 mock
     repositories/                     AuditRepository interface + Drizzle implementation
@@ -132,15 +135,15 @@ src/
 
 ### Peers
 
-The seed list (`src/lib/peers/peers.seed.json`, ~100 projects by chain and category) is loaded by the first cron run. The cron runs daily and refreshes accounts whose data is over 6 days old, 8 per Apify run and 3 runs at once (the scraper takes ~7 s per account and a run is cut off at ~85 s). An account is deactivated only if Apify says it is missing or it returns nothing when fetched on its own; the result is logged as `[cron/refresh-peers]` in Vercel logs (`deactivated` lists them, usually renamed handles). Review the list:
+The peer list (`data/audit-intelligence/cohorts.json`, ~100 projects by chain and category, kept fresh by weekly bot PRs) is synced to `tracked_accounts` by every cron run: new peers are added, chain/category/name follow the file, and peers removed from it are retired. The cron runs daily and refreshes accounts whose data is over 6 days old, 8 per Apify run and 3 runs at once (the scraper takes ~7 s per account and a run is cut off at ~85 s). An account is deactivated only if Apify says it is missing or it returns nothing when fetched on its own; the result is logged as `[cron/refresh-peers]` in Vercel logs (`deactivated` lists them, usually renamed handles). Review the list:
 
 ```sql
 SELECT handle, chain, category, curated, active, source FROM tracked_accounts ORDER BY chain, category, handle;
 ```
 
-Fix a tag or drop an account: `UPDATE tracked_accounts SET category = 'dex' WHERE handle = 'orca_so';` / `UPDATE tracked_accounts SET active = 0 WHERE handle = '...';`
+Fix a tag or drop an account in `cohorts.json` (tags edited in SQL are overwritten by the next cron run). To switch one off right away: `UPDATE tracked_accounts SET active = 0 WHERE handle = '...';` (the sync never turns it back on).
 
-Peers suggested by Grok (when a group has fewer than 5) are stored as `source = 'discovered', curated = 0, active = 0`. They appear only in that founder's report. To approve one so it counts for everyone and joins the peer refresh:
+Peers suggested by Grok (when a group has fewer than 5) are stored as `source = 'discovered', curated = 0, active = 0`. They appear only in that founder's report. To approve one so it counts for everyone and joins the peer refresh, add it to `cohorts.json`, or use SQL:
 
 ```sql
 SELECT handle, chain, category, datetime(added_at/1000,'unixepoch') FROM tracked_accounts WHERE source = 'discovered' AND curated = 0;
@@ -163,7 +166,7 @@ Reports compare a project's TVL rank with its X reach rank ("fundamentals vs att
 - **Fetch about once a week.** Only the cron calls DefiLlama (`src/lib/defillama/refresh.ts`, skipped if the last fetch is under 6 days old). Audits read the cached copy in `defillama_projects`, never the API.
 - **No DefiLlama data in this repo.** Tests use made-up fixtures.
 
-Linking an X account to a DefiLlama project: peer-list accounts use the website-checked `defillamaId` in `peers.seed.json` (DefiLlama's own handle field is sometimes stale, e.g. Kamino). Other accounts need an exact handle match, agreeing names, a DeFi category and TVL ≥ $100K; otherwise the report shows no DefiLlama data. When adding a DeFi project to the seed, add its `defillamaId` (the `parent#…` id or protocol id from `api.llama.fi/protocols`), checked against its website.
+Linking an X account to a DefiLlama project: peer-list accounts use the website-checked `defillamaId` in `cohorts.json` (DefiLlama's own handle field is sometimes stale, e.g. Kamino). Other accounts need an exact handle match, agreeing names, a DeFi category and TVL ≥ $100K; otherwise the report shows no DefiLlama data. When adding a DeFi project to `cohorts.json`, add its `defillamaId` (the `parent#…` id or protocol id from `api.llama.fi/protocols`), checked against its website.
 
 ```sql
 SELECT COUNT(*), datetime(MAX(fetched_at)/1000,'unixepoch') FROM defillama_projects;

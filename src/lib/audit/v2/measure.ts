@@ -2,6 +2,7 @@ import { canSpend } from "@/lib/apify/budget";
 import { fetchAccounts } from "@/lib/apify/client";
 import { normalizeHandle } from "@/lib/audit/handles";
 import { fundamentalsFor } from "@/lib/defillama/resolve";
+import { mergeAffiliates } from "@/lib/intelligence/affiliates";
 import { computeAccountMetrics } from "@/lib/metrics/account";
 import { computeBenchmark, computeLostReach, measuredGapSizes, peerRank, type PeerMetrics } from "@/lib/metrics/benchmark";
 import type { AccountData } from "@/lib/metrics/types";
@@ -126,6 +127,10 @@ export function assembleMeasured(o: {
     rank: peerRank(o.target.metrics, benchPeers),
     gapSizes,
     fundamentals: o.fundamentals ?? null,
+    affiliates: {
+      target: mergeAffiliates(o.target.profile.handle, o.target.profile.bio),
+      competitor: mergeAffiliates(o.competitor.profile.handle, o.competitor.profile.bio),
+    },
   };
 }
 

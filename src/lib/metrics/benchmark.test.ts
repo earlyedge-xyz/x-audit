@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { computeBenchmark, computeLostReach, measuredGapSizes, peerRank, projectReach, severityFor, type PeerMetrics } from "./benchmark";
+import { computeBenchmark, computeLostReach, measuredGapSizes, peerRank, severityFor, type PeerMetrics } from "./benchmark";
+import { projectReach } from "./projection";
 import type { AccountMetrics } from "./types";
 
 function m(over: Partial<AccountMetrics> = {}): AccountMetrics {

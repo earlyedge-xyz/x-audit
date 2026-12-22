@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { projectReach } from "@/lib/metrics/benchmark";
+import { projectReach } from "@/lib/metrics/projection";
 import type { MeasuredSection } from "@/lib/audit/v2/schema";
 import { costHeadline, formatViews, GAP_COPY } from "./copy";
 import { PeerGroupCredit } from "./DefiLlama";

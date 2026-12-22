@@ -1,15 +1,17 @@
 import { z } from "zod";
+import { calibration } from "@/lib/intelligence";
+import { PILLAR_KEYS } from "@/lib/intelligence/schemas";
 
-/** The four weighted categories (weights total 100). Order is the display order. */
-export const CATEGORY_DEFS = [
-  { key: "positioning", label: "Positioning & Bio Clarity", weight: 25 },
-  { key: "hooks", label: "Hook & Content Quality", weight: 30 },
-  { key: "narrativeGap", label: "Competitor Narrative Gap", weight: 25 },
-  { key: "cadence", label: "Cadence & Conversation Mix", weight: 20 },
-] as const;
+export type CategoryKey = (typeof PILLAR_KEYS)[number];
+const CATEGORY_LABELS: Record<CategoryKey, string> = {
+  positioning: "Positioning & Bio Clarity",
+  hooks: "Hook & Content Quality",
+  narrativeGap: "Competitor Narrative Gap",
+  cadence: "Cadence & Conversation Mix",
+};
 
-export type CategoryKey = (typeof CATEGORY_DEFS)[number]["key"];
-const CATEGORY_KEYS = CATEGORY_DEFS.map((c) => c.key) as [CategoryKey, ...CategoryKey[]];
+/** The four weighted categories (weights come from calibration.json and total 100). Order is the display order. */
+export const CATEGORY_DEFS = PILLAR_KEYS.map((key) => ({ key, label: CATEGORY_LABELS[key], weight: calibration.pillarWeights[key] }));
 
 export const MetricsModeSchema = z.enum(["qualitative", "exact"]);
 export type MetricsMode = z.infer<typeof MetricsModeSchema>;
@@ -30,7 +32,7 @@ export const AccountProfileSchema = z.object({
 export type AccountProfile = z.infer<typeof AccountProfileSchema>;
 
 export const CategoryScoreSchema = z.object({
-  key: z.enum(CATEGORY_KEYS),
+  key: z.enum(PILLAR_KEYS),
   /** 0–100 quality score for this category; weighted points are derived server-side. */
   score: z.number().int().min(0).max(100),
   verdict: z.string().min(1),

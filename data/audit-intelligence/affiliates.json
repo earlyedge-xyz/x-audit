@@ -1,0 +1,22 @@
+{
+  "jupiterexchange": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "JupiterLend",
+        "role": "sub-brand",
+        "note": "Jupiter's lending product"
+      }
+    ]
+  },
+  "jito_labs": {
+    "updatedAt": "2026-12-22",
+    "affiliates": [
+      {
+        "handle": "jito_sol",
+        "role": "sub-brand",
+        "note": "Jito's liquid staking product"
+      }
+    ]
+  }
+}

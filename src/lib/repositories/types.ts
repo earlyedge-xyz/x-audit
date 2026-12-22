@@ -24,6 +24,8 @@ export interface StoredAudit {
   pipeline: string;
 }
 
+export type AuditSummaryRow = Pick<StoredAudit, "targetHandle" | "competitorHandle" | "overallScore" | "provider" | "createdAt">;
+
 export interface AuditRequestLog {
   auditId: string | null;
   targetHandle: string;
@@ -69,6 +71,8 @@ export interface AuditRepository {
   findRecentAudit(targetHandle: string, competitorHandle: string, since: Date, provider: string): Promise<StoredAudit | null>;
   /** A still-running audit for this pair started at or after `since`. */
   findInFlightAudit(targetHandle: string, competitorHandle: string, since: Date, provider: string): Promise<StoredAudit | null>;
+  /** Completed audits created at or after `since`, newest first, without their reports. */
+  listCompletedAudits(since: Date): Promise<AuditSummaryRow[]>;
   logRequest(entry: AuditRequestLog): Promise<void>;
   /** Uncached audits (that hit the provider) from this IP since `since`. */
   countUncachedRequestsSince(ipHash: string, since: Date): Promise<number>;

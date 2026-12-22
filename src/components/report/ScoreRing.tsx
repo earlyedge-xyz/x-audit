@@ -1,7 +1,9 @@
+import { scoreTone } from "@/lib/intelligence/scoreTone";
+
+const TONE_COLOR = { good: "var(--color-accent)", fair: "var(--color-warn)", poor: "var(--color-danger)" };
+
 export function scoreColor(score: number): string {
-  if (score >= 75) return "var(--color-accent)";
-  if (score >= 55) return "var(--color-warn)";
-  return "var(--color-danger)";
+  return TONE_COLOR[scoreTone(score)];
 }
 
 /** `responsive`: small on phones so the headline numbers stay above the fold, full size from md up. */

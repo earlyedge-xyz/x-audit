@@ -12,12 +12,15 @@ jobs:
       MOCK_AUDIT_DELAY_MS: "0"
       DATABASE_URL: "file:./data/ci.db"
       NEXT_TELEMETRY_DISABLED: "1"
+      INTERNAL_BENCHMARK_TOKEN: "ci-token"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: Validate audit intelligence data
+        run: npm run validate:intelligence
       - name: Typecheck
         run: npm run typecheck
       - name: Lint

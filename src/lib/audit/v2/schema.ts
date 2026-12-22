@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { AuditReportSchema, CATEGORY_DEFS, QuickWinSchema, ScoredCategorySchema } from "@/lib/audit/schema";
+import { AuditReportSchema, QuickWinSchema, ScoredCategorySchema } from "@/lib/audit/schema";
+import { AFFILIATE_ROLES, PILLAR_KEYS } from "@/lib/intelligence/schemas";
 
 export const PIPELINE_VERSION = "v2";
 
-const CATEGORY_KEYS = CATEGORY_DEFS.map((c) => c.key) as [string, ...string[]];
 export const GAP_TYPES = ["hooks", "cadence", "replies", "repostCrowding", "topics"] as const;
 
 export const ScrapedPostSchema = z.object({
@@ -88,6 +88,16 @@ export const FundamentalsSchema = z.object({
 });
 export type Fundamentals = z.infer<typeof FundamentalsSchema>;
 
+/** Accounts linked to a project: our curated map merged with handles its bio mentions. */
+export const AffiliateItemSchema = z.object({
+  handle: z.string(),
+  /** null when only the bio mentions it. */
+  role: z.enum(AFFILIATE_ROLES).nullable(),
+  note: z.string().nullable(),
+  inBio: z.boolean(),
+});
+export type AffiliateItem = z.infer<typeof AffiliateItemSchema>;
+
 export const MeasuredSectionSchema = z.object({
   target: AccountSectionSchema,
   competitor: AccountSectionSchema,
@@ -117,6 +127,8 @@ export const MeasuredSectionSchema = z.object({
   gapSizes: z.array(GapSizeSchema),
   /** DefiLlama TVL vs X views among peers DefiLlama tracks; null when not enough data. */
   fundamentals: FundamentalsSchema.nullable().default(null),
+  /** Affiliates & ecosystem; empty on reports made before this section existed. */
+  affiliates: z.object({ target: z.array(AffiliateItemSchema), competitor: z.array(AffiliateItemSchema) }).default({ target: [], competitor: [] }),
 });
 export type MeasuredSection = z.infer<typeof MeasuredSectionSchema>;
 
@@ -134,7 +146,7 @@ const Topic = z.object({
   competitorPostIds: z.array(z.string()),
   peerPostIds: z.array(z.string()),
 });
-const CategoryScore = z.object({ key: z.enum(CATEGORY_KEYS), score: z.number().int().min(0).max(100), verdict: z.string().min(1) });
+const CategoryScore = z.object({ key: z.enum(PILLAR_KEYS), score: z.number().int().min(0).max(100), verdict: z.string().min(1) });
 
 /** What the model must return (bounds enforced; we retry once if it doesn't fit). */
 export const AnalysisOutputSchema = z.object({

@@ -1,0 +1,81 @@
+{
+  "updatedAt": "2026-12-22",
+  "tiers": [
+    {
+      "grade": "A+",
+      "min": 95
+    },
+    {
+      "grade": "A",
+      "min": 88
+    },
+    {
+      "grade": "B+",
+      "min": 80
+    },
+    {
+      "grade": "B",
+      "min": 72
+    },
+    {
+      "grade": "C+",
+      "min": 64
+    },
+    {
+      "grade": "C",
+      "min": 55
+    },
+    {
+      "grade": "D",
+      "min": 45
+    },
+    {
+      "grade": "F",
+      "min": 0
+    }
+  ],
+  "pillarWeights": {
+    "positioning": 25,
+    "hooks": 30,
+    "narrativeGap": 25,
+    "cadence": 20
+  },
+  "rubric": [
+    {
+      "min": 85,
+      "max": 95,
+      "label": "category leader",
+      "detail": "category leader (clear positioning, consistently strong hooks, large engaged audience, owns its narratives)"
+    },
+    {
+      "min": 70,
+      "max": 84,
+      "label": "strong with fixable gaps",
+      "detail": "strong, established protocol with a few fixable gaps; well-known protocols with 100K+ followers and real engagement usually land 70-90"
+    },
+    {
+      "min": 50,
+      "max": 69,
+      "label": "average",
+      "detail": "average, generic or inconsistent"
+    },
+    {
+      "min": 0,
+      "max": 49,
+      "label": "weak",
+      "detail": "weak, unclear or mostly inactive"
+    }
+  ],
+  "thresholds": {
+    "gapSeverity": {
+      "high": 0.5,
+      "medium": 0.2
+    },
+    "minBenchmarkPeers": 3,
+    "scoreColors": {
+      "good": 75,
+      "fair": 55
+    }
+  },
+  "notes": "Initial values, moved unchanged from code."
+}

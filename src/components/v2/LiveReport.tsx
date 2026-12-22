@@ -11,6 +11,7 @@ import { StickyCta } from "@/components/report/StickyCta";
 import { V1Report, Section } from "@/components/report/V1Report";
 import type { AuditStatus } from "@/lib/repositories/types";
 import type { AuditV2Report } from "@/lib/audit/v2/schema";
+import { Affiliates } from "./Affiliates";
 import { AnalysisPlaceholder } from "./AnalysisPlaceholder";
 import { Comparisons } from "./Comparisons";
 import { CostBanner, RhythmCalculator } from "./CostSection";
@@ -49,7 +50,7 @@ function SampleBanner({ target, competitor }: { target: string; competitor: stri
   );
 }
 
-export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; initial: LiveState; turnstileSiteKey: string | null }) {
+export function LiveReport({ id, initial, turnstileSiteKey, suggestions }: { id: string; initial: LiveState; turnstileSiteKey: string | null; suggestions: string[] }) {
   const [state, setState] = useState<LiveState>(initial);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
@@ -120,6 +121,8 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
   const state7 = sectionState(r);
   const failedEarly = state.status === "failed" && !m;
   const analysisFailed = state.status === "failed" && Boolean(m) && !a;
+  // Reports from before this section exist without it (the status route returns them as stored).
+  const hasAffiliates = Boolean(m?.affiliates?.target.length || m?.affiliates?.competitor.length);
   const best = m?.target.posts.find((p) => p.id === m.target.metrics.bestPostId);
   const worst = m?.target.posts.find((p) => p.id === m.target.metrics.worstPostId);
 
@@ -156,7 +159,7 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
           </div>
         </section>
 
-        {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} turnstileSiteKey={turnstileSiteKey} />}
+        {failedEarly && <ErrorPanel message={state.stageError ?? "Something went wrong."} suggestions={suggestions} turnstileSiteKey={turnstileSiteKey} />}
 
         {analysisFailed && (
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-warn/40 bg-warn/10 p-5 sm:flex-row sm:items-center sm:justify-between" role="alert">
@@ -238,6 +241,11 @@ export function LiveReport({ id, initial, turnstileSiteKey }: { id: string; init
                 <Section id="accounts" eyebrow="The two accounts" title="Profiles">
                   <ProfileCards target={target} competitor={competitor} measured={m} />
                 </Section>
+                {hasAffiliates && (
+                  <Section id="affiliates" eyebrow="Affiliates & ecosystem" title="Accounts around each project">
+                    <Affiliates m={m} />
+                  </Section>
+                )}
                 {state7 !== "empty" && (
                   <Section id="calculator" eyebrow="What if" title="Change your rhythm, see the views">
                     <RhythmCalculator m={m} />

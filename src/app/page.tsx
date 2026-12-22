@@ -1,6 +1,7 @@
 import { AuditForm } from "@/components/AuditForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CATEGORY_DEFS } from "@/lib/audit/schema";
+import { featuredHandles } from "@/lib/intelligence";
 
 export default function Home() {
   const turnstileSiteKey =
@@ -33,7 +34,7 @@ export default function Home() {
         </section>
 
         <section className="lg:pt-4">
-          <AuditForm turnstileSiteKey={turnstileSiteKey} />
+          <AuditForm suggestions={featuredHandles()} turnstileSiteKey={turnstileSiteKey} />
         </section>
       </main>
       <footer className="mx-auto max-w-6xl px-5 pb-10 text-xs text-neutral-600">

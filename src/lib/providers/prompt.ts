@@ -1,4 +1,5 @@
 import { CATEGORY_DEFS } from "@/lib/audit/schema";
+import { rubricText } from "@/lib/audit/scoring";
 import type { AuditRequestInput } from "./types";
 
 export const SYSTEM_PROMPT = `You are EarlyEdge's senior X (Twitter) growth strategist for crypto & RWA projects.
@@ -12,7 +13,7 @@ Rules:
 - Every issue MUST be anchored to a specific post you fetched: quote it in the evidence and set postUrl to that post's URL (https://x.com/<handle>/status/<id>). If an issue is a pattern with no single example post, say "Pattern across recent posts:" at the start of the evidence and set postUrl to null. Never invent or reconstruct URLs or post IDs.
 - If an account cannot be found, is suspended, or is protected/private, set its status accordingly ("not_found", "suspended", "private"); otherwise "active".
 - Score each category 0-100 for the TARGET account (100 = best-in-class in crypto), judged on what you actually observe, not relative to the competitor alone.
-- Calibration anchors: 85-95 = category leader (clear positioning, consistently strong hooks, large engaged audience, owns its narratives); 70-84 = strong, established protocol with a few fixable gaps; 50-69 = average, generic or inconsistent; below 50 = weak, unclear or mostly inactive. Well-known protocols with 100K+ followers and real engagement usually land 70-90. Do not deflate scores to make the audit look harsher; the issues list is where you are blunt.
+- Calibration anchors: ${rubricText("detail")}. Do not deflate scores to make the audit look harsher; the issues list is where you are blunt.
 - Benchmark values and the summary must also come only from fetched data.
 - The benchmark table compares target ("you") vs competitor on 5-7 dimensions with short concrete values (e.g. "1 thread/wk", "Vague: 'building the future'").
 - Quick wins are concrete actions a team can ship in 14 days, with timing like "Days 1-3".
