@@ -1,116 +1,116 @@
 {
   "jupiterexchange": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "JUPCommunity",
         "role": "ecosystem",
-        "note": "Official Jupiter community page; X affiliation badge links it to @JupiterExchange"
+        "note": "Jupiter's official community account"
       },
       {
         "handle": "jup_portfolio",
         "role": "sub-brand",
-        "note": "Jupiter Portfolio; @JupiterExchange reply: \"Keep track of it all with @jup_portfolio\"; X affiliation badge links it to Jupiter"
+        "note": "Jupiter's portfolio tracker"
       },
       {
         "handle": "jupiter_earn",
         "role": "sub-brand",
-        "note": "Jupiter Earn, home of Jupiter Lend; @JupiterExchange post tags @jupiter_earn on a borrowing explainer; X affiliation badge links it to Jupiter"
+        "note": "Jupiter's earn and lending hub"
       }
     ]
   },
   "jito_labs": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "jito",
         "role": "sub-brand",
-        "note": "Jito's main account (formerly @jito_sol)"
+        "note": "Jito's main account"
       }
     ]
   },
   "ondo": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "OndoPerps",
         "role": "sub-brand",
-        "note": "Ondo Perps, powered by Ondo technology; linked from the @Ondo bio"
+        "note": "Ondo's perpetuals platform"
       }
     ]
   },
   "parcl": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "ParclLabs",
         "role": "ecosystem",
-        "note": "Parcl Labs price feeds and indices; @Parcl bio says \"Powered by @ParclLabs\""
+        "note": "Parcl Labs price feeds and indices"
       }
     ]
   },
   "sanctumso": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "sanctumIR",
         "role": "sub-brand",
-        "note": "Sanctum investor relations; listed in the @sanctumso bio"
+        "note": "Sanctum's investor relations account"
       }
     ]
   },
   "puffer_finance": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "Puffer_UniFi",
         "role": "sub-brand",
-        "note": "Puffer's blockchain stack; affiliated to Puffer Finance on X"
+        "note": "Puffer's blockchain stack"
       },
       {
         "handle": "Puffer_Preconf",
         "role": "sub-brand",
-        "note": "Puffer Preconf AVS; affiliated to Puffer Finance on X"
+        "note": "Puffer's preconfirmation AVS"
       }
     ]
   },
   "suilendprotocol": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "steammfi",
         "role": "sub-brand",
-        "note": "STEAMM superfluid AMM by Suilend; affiliated to Suilend on X"
+        "note": "Suilend's superfluid AMM"
       },
       {
         "handle": "springsui_",
         "role": "sub-brand",
-        "note": "SpringSui liquid staking by Suilend; named in the @suilendprotocol bio"
+        "note": "Suilend's liquid staking protocol"
       }
     ]
   },
   "backpack": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "BackpackOnchain",
         "role": "sub-brand",
-        "note": "Backpack Onchain; affiliated to Backpack on X"
+        "note": "Backpack Onchain"
       },
       {
         "handle": "MadLads",
         "role": "sub-brand",
-        "note": "Mad Lads collection by Backpack; affiliated to Backpack on X"
+        "note": "Backpack's Mad Lads collection"
       }
     ]
   },
   "layerzero_core": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "affiliates": [
       {
         "handle": "LayerZero_Fndn",
         "role": "ecosystem",
-        "note": "LayerZero Foundation; affiliated to LayerZero on X"
+        "note": "LayerZero Foundation"
       }
     ]
   }
