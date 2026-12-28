@@ -3,7 +3,7 @@
     {
       "id": "rwa",
       "label": "Real-world assets",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.06,
         "topQuartileReachRate": 0.0766,
@@ -18,7 +18,7 @@
           "chain": "solana",
           "category": "rwa",
           "defillamaId": "parent#parcl",
-          "followers": 210320,
+          "followers": 210144,
           "medianViews": 3341,
           "postsPerWeek": 12.83,
           "repliesPerDay": 1.6
@@ -41,7 +41,7 @@
           "category": "rwa",
           "defillamaId": "parent#ondo-finance",
           "featured": true,
-          "followers": 381249,
+          "followers": 381254,
           "medianViews": 23584.5,
           "postsPerWeek": 13.53,
           "repliesPerDay": 3.17
@@ -52,7 +52,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#centrifuge",
-          "followers": 94264,
+          "followers": 94254,
           "medianViews": 3616,
           "postsPerWeek": 19.36,
           "repliesPerDay": 1.1
@@ -63,7 +63,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#securitize",
-          "followers": 89457,
+          "followers": 89442,
           "medianViews": 5895.5,
           "postsPerWeek": 10.73,
           "repliesPerDay": 2.23
@@ -74,7 +74,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#openeden",
-          "followers": 114510,
+          "followers": 114448,
           "medianViews": 4899,
           "postsPerWeek": 2.8,
           "repliesPerDay": 1.27
@@ -85,7 +85,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#superstate",
-          "followers": 21989,
+          "followers": 21976,
           "medianViews": 1320,
           "postsPerWeek": 8.16,
           "repliesPerDay": 0.37
@@ -96,7 +96,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "703",
-          "followers": 69956,
+          "followers": 69932,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -107,7 +107,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": null,
-          "followers": 27343,
+          "followers": 27322,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -118,7 +118,7 @@
           "chain": "ethereum",
           "category": "rwa",
           "defillamaId": "parent#matrixdock",
-          "followers": 28883,
+          "followers": 28845,
           "medianViews": 417,
           "postsPerWeek": 6.06,
           "repliesPerDay": 0.77
@@ -129,7 +129,7 @@
           "chain": "multichain",
           "category": "rwa",
           "defillamaId": null,
-          "followers": 824596,
+          "followers": 824074,
           "medianViews": 12556,
           "postsPerWeek": 24.89,
           "repliesPerDay": null
@@ -139,7 +139,7 @@
           "displayName": "Sunrise",
           "chain": "solana",
           "category": "rwa",
-          "followers": 33784,
+          "followers": 33761,
           "medianViews": 3128,
           "postsPerWeek": 28.48,
           "repliesPerDay": null
@@ -149,7 +149,7 @@
           "displayName": "USD.AI",
           "chain": "arbitrum",
           "category": "rwa",
-          "followers": 37969,
+          "followers": 37958,
           "medianViews": 4267.5,
           "postsPerWeek": 4.67,
           "repliesPerDay": 1.07
@@ -159,7 +159,7 @@
     {
       "id": "stablecoins",
       "label": "Stablecoins",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0632,
         "topQuartileReachRate": 0.0681,
@@ -175,7 +175,7 @@
           "category": "stablecoin",
           "defillamaId": "parent#ethena",
           "featured": true,
-          "followers": 245908,
+          "followers": 245961,
           "medianViews": 25849,
           "postsPerWeek": 3.03,
           "repliesPerDay": 0.13
@@ -186,7 +186,7 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#maker",
-          "followers": 289141,
+          "followers": 289148,
           "medianViews": 18270,
           "postsPerWeek": 1.4,
           "repliesPerDay": 0.13
@@ -197,7 +197,7 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#frax-finance",
-          "followers": 101206,
+          "followers": 101203,
           "medianViews": 4387,
           "postsPerWeek": 7,
           "repliesPerDay": 0.37
@@ -208,7 +208,7 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#liquity",
-          "followers": 58882,
+          "followers": 58871,
           "medianViews": 2979.5,
           "postsPerWeek": 6.06,
           "repliesPerDay": 1.3
@@ -219,7 +219,7 @@
           "chain": "ethereum",
           "category": "stablecoin",
           "defillamaId": "parent#usual",
-          "followers": 104429,
+          "followers": 104347,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -230,7 +230,7 @@
           "chain": "bnb",
           "category": "stablecoin",
           "defillamaId": "parent#lista-dao",
-          "followers": 340777,
+          "followers": 341589,
           "medianViews": 9748,
           "postsPerWeek": 16.56,
           "repliesPerDay": 0.37
@@ -241,7 +241,7 @@
           "chain": "multichain",
           "category": "stablecoin",
           "defillamaId": null,
-          "followers": 302718,
+          "followers": 303139,
           "medianViews": 19948,
           "postsPerWeek": 7.46,
           "repliesPerDay": 0.1
@@ -252,7 +252,7 @@
           "chain": "multichain",
           "category": "stablecoin",
           "defillamaId": "5009",
-          "followers": 567003,
+          "followers": 567047,
           "medianViews": 39882,
           "postsPerWeek": 3.03,
           "repliesPerDay": 0
@@ -262,7 +262,7 @@
     {
       "id": "solana-defi",
       "label": "Solana DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0596,
         "topQuartileReachRate": 0.0866,
@@ -277,7 +277,7 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#kamino-finance",
-          "followers": 160302,
+          "followers": 160235,
           "medianViews": 12167.5,
           "postsPerWeek": 10.26,
           "repliesPerDay": 3.6
@@ -288,7 +288,7 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#marginfi",
-          "followers": 89961,
+          "followers": 89897,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0.03
@@ -299,7 +299,7 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#save-protocol",
-          "followers": 80404,
+          "followers": 80369,
           "medianViews": 1831,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0.03
@@ -310,7 +310,7 @@
           "chain": "solana",
           "category": "lending-credit",
           "defillamaId": "parent#loopscale",
-          "followers": 36371,
+          "followers": 36336,
           "medianViews": 7011.5,
           "postsPerWeek": 0.93,
           "repliesPerDay": 0.07
@@ -321,7 +321,7 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#jupiter",
-          "followers": 612462,
+          "followers": 612363,
           "medianViews": 29268,
           "postsPerWeek": 8.16,
           "repliesPerDay": 3.7
@@ -333,7 +333,7 @@
           "category": "dex",
           "defillamaId": "parent#orca",
           "featured": true,
-          "followers": 191955,
+          "followers": 193271,
           "medianViews": 6422,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.07
@@ -344,7 +344,7 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#raydium",
-          "followers": 463084,
+          "followers": 463119,
           "medianViews": 15813,
           "postsPerWeek": 21.69,
           "repliesPerDay": 2.8
@@ -355,7 +355,7 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#meteora",
-          "followers": 216553,
+          "followers": 216668,
           "medianViews": 12816.5,
           "postsPerWeek": 7,
           "repliesPerDay": 1.1
@@ -366,7 +366,7 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "parent#phoenix",
-          "followers": 36735,
+          "followers": 36725,
           "medianViews": 2595,
           "postsPerWeek": 10.73,
           "repliesPerDay": 0.27
@@ -377,7 +377,7 @@
           "chain": "solana",
           "category": "dex",
           "defillamaId": "parent#lifinity",
-          "followers": 20396,
+          "followers": 20385,
           "medianViews": 1169,
           "postsPerWeek": 0.23,
           "repliesPerDay": 0
@@ -388,7 +388,7 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "1804",
-          "followers": 3175,
+          "followers": 3172,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -399,7 +399,7 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "4107",
-          "followers": 30515,
+          "followers": 30474,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -410,7 +410,7 @@
           "chain": "solana",
           "category": "perps",
           "defillamaId": "5353",
-          "followers": 8410,
+          "followers": 8399,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -421,7 +421,7 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#jito",
-          "followers": 102278,
+          "followers": 102242,
           "medianViews": 6148,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0.07
@@ -432,7 +432,7 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#marinade-finance",
-          "followers": 74787,
+          "followers": 74747,
           "medianViews": 2260,
           "postsPerWeek": 3.73,
           "repliesPerDay": 0.83
@@ -443,7 +443,7 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#sanctum",
-          "followers": 79611,
+          "followers": 79566,
           "medianViews": 4848.5,
           "postsPerWeek": 3.73,
           "repliesPerDay": 0.93
@@ -454,7 +454,7 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "2931",
-          "followers": 22016,
+          "followers": 22005,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0.1
@@ -465,7 +465,7 @@
           "chain": "solana",
           "category": "lst-restaking",
           "defillamaId": "parent#solayer",
-          "followers": 162522,
+          "followers": 162418,
           "medianViews": 6379,
           "postsPerWeek": 0.47,
           "repliesPerDay": 0
@@ -476,7 +476,7 @@
           "chain": "solana",
           "category": "yield",
           "defillamaId": "parent#exponent",
-          "followers": 14272,
+          "followers": 14300,
           "medianViews": 3810,
           "postsPerWeek": 2.57,
           "repliesPerDay": 1.23
@@ -486,7 +486,7 @@
           "displayName": "Pump.fun",
           "chain": "solana",
           "category": "other",
-          "followers": 757395,
+          "followers": 759313,
           "medianViews": 89991,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0.27
@@ -496,7 +496,7 @@
           "displayName": "Guardis",
           "chain": "solana",
           "category": "other",
-          "followers": 3732,
+          "followers": 3700,
           "medianViews": 1086,
           "postsPerWeek": 8.99,
           "repliesPerDay": null
@@ -506,7 +506,7 @@
     {
       "id": "ethereum-defi",
       "label": "Ethereum DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0375,
         "topQuartileReachRate": 0.059,
@@ -521,7 +521,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#aave",
-          "followers": 701683,
+          "followers": 701759,
           "medianViews": 24689.5,
           "postsPerWeek": 8.94,
           "repliesPerDay": null
@@ -532,7 +532,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#compound-finance",
-          "followers": 3861,
+          "followers": 3881,
           "medianViews": 2197,
           "postsPerWeek": 2.34,
           "repliesPerDay": 0.87
@@ -543,7 +543,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#morpho",
-          "followers": 140134,
+          "followers": 140214,
           "medianViews": 7969,
           "postsPerWeek": 3.73,
           "repliesPerDay": 0.2
@@ -554,7 +554,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#spark",
-          "followers": 64767,
+          "followers": 64753,
           "medianViews": 3869,
           "postsPerWeek": 5.36,
           "repliesPerDay": 1.13
@@ -565,7 +565,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#euler",
-          "followers": 69482,
+          "followers": 69452,
           "medianViews": 4296,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0.83
@@ -576,7 +576,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "parent#maple-finance",
-          "followers": 62510,
+          "followers": 62538,
           "medianViews": 4773.5,
           "postsPerWeek": 7.46,
           "repliesPerDay": 0.27
@@ -587,7 +587,7 @@
           "chain": "ethereum",
           "category": "lending-credit",
           "defillamaId": "1108",
-          "followers": 53757,
+          "followers": 53737,
           "medianViews": 1741,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.13
@@ -598,7 +598,7 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#uniswap",
-          "followers": 1475008,
+          "followers": 1475188,
           "medianViews": 31042,
           "postsPerWeek": 4.9,
           "repliesPerDay": 1.73
@@ -609,7 +609,7 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#curve-finance",
-          "followers": 378623,
+          "followers": 378576,
           "medianViews": 10372,
           "postsPerWeek": 3.5,
           "repliesPerDay": 0.03
@@ -620,7 +620,7 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "parent#balancer",
-          "followers": 150126,
+          "followers": 150086,
           "medianViews": 3945,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0
@@ -631,7 +631,7 @@
           "chain": "ethereum",
           "category": "dex",
           "defillamaId": "2643",
-          "followers": 68648,
+          "followers": 68663,
           "medianViews": 2890,
           "postsPerWeek": 7.7,
           "repliesPerDay": 1.53
@@ -642,7 +642,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#lido",
-          "followers": 230716,
+          "followers": 231770,
           "medianViews": 8520,
           "postsPerWeek": 5.83,
           "repliesPerDay": 1.4
@@ -653,7 +653,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "3107",
-          "followers": 298866,
+          "followers": 298724,
           "medianViews": 7557.5,
           "postsPerWeek": 3.27,
           "repliesPerDay": 0.2
@@ -664,7 +664,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "900",
-          "followers": 46754,
+          "followers": 46748,
           "medianViews": 1777,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0.13
@@ -675,7 +675,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#ether-fi",
-          "followers": 199151,
+          "followers": 199282,
           "medianViews": 9888.5,
           "postsPerWeek": 10.32,
           "repliesPerDay": null
@@ -686,7 +686,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "3946",
-          "followers": 72522,
+          "followers": 72489,
           "medianViews": 1719.5,
           "postsPerWeek": 1.87,
           "repliesPerDay": 1.07
@@ -697,7 +697,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#swell",
-          "followers": 664,
+          "followers": 667,
           "medianViews": 602,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.07
@@ -708,7 +708,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "parent#puffer-finance",
-          "followers": 265042,
+          "followers": 264888,
           "medianViews": 4737,
           "postsPerWeek": 6.53,
           "repliesPerDay": 0.53
@@ -719,7 +719,7 @@
           "chain": "ethereum",
           "category": "lst-restaking",
           "defillamaId": "4757",
-          "followers": 91617,
+          "followers": 91531,
           "medianViews": 2292.5,
           "postsPerWeek": 7.93,
           "repliesPerDay": 0.93
@@ -731,7 +731,7 @@
           "category": "yield",
           "defillamaId": "parent#pendle",
           "featured": true,
-          "followers": 161169,
+          "followers": 161188,
           "medianViews": 7039.5,
           "postsPerWeek": 14.77,
           "repliesPerDay": null
@@ -742,7 +742,7 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "parent#yearn",
-          "followers": 205790,
+          "followers": 205755,
           "medianViews": 4623,
           "postsPerWeek": 4.9,
           "repliesPerDay": 1.5
@@ -753,7 +753,7 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "319",
-          "followers": 52515,
+          "followers": 52502,
           "medianViews": 4021,
           "postsPerWeek": 0.47,
           "repliesPerDay": 0.33
@@ -764,7 +764,7 @@
           "chain": "ethereum",
           "category": "yield",
           "defillamaId": "2139",
-          "followers": 42800,
+          "followers": 42777,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -774,7 +774,7 @@
     {
       "id": "base-defi",
       "label": "Base DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0617,
         "topQuartileReachRate": 0.0883,
@@ -789,7 +789,7 @@
           "chain": "base",
           "category": "lending-credit",
           "defillamaId": "parent#moonwell",
-          "followers": 54155,
+          "followers": 54127,
           "medianViews": 3340,
           "postsPerWeek": 0.93,
           "repliesPerDay": 0.13
@@ -800,7 +800,7 @@
           "chain": "base",
           "category": "yield",
           "defillamaId": "parent#extra-finance",
-          "followers": 19026,
+          "followers": 19014,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -810,7 +810,7 @@
           "displayName": "Hydrex",
           "chain": "base",
           "category": "dex",
-          "followers": 11181,
+          "followers": 11168,
           "medianViews": 1284,
           "postsPerWeek": 3.74,
           "repliesPerDay": 0.2
@@ -820,7 +820,7 @@
           "displayName": "Veranta",
           "chain": "base",
           "category": "perps",
-          "followers": 98425,
+          "followers": 98419,
           "medianViews": 4115,
           "postsPerWeek": 5.37,
           "repliesPerDay": 1.37
@@ -830,7 +830,7 @@
     {
       "id": "arbitrum-defi",
       "label": "Arbitrum DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0339,
         "topQuartileReachRate": 0.0548,
@@ -845,7 +845,7 @@
           "chain": "arbitrum",
           "category": "perps",
           "defillamaId": "parent#gmx",
-          "followers": 218510,
+          "followers": 218468,
           "medianViews": 5743,
           "postsPerWeek": 3.03,
           "repliesPerDay": 0.63
@@ -856,7 +856,7 @@
           "chain": "arbitrum",
           "category": "lending-credit",
           "defillamaId": "2187",
-          "followers": 61667,
+          "followers": 61620,
           "medianViews": 2093.5,
           "postsPerWeek": 3.27,
           "repliesPerDay": 0.47
@@ -866,7 +866,7 @@
           "displayName": "Ostium",
           "chain": "arbitrum",
           "category": "perps",
-          "followers": 59259,
+          "followers": 59201,
           "medianViews": 4482,
           "postsPerWeek": 1.17,
           "repliesPerDay": 0
@@ -876,7 +876,7 @@
     {
       "id": "bnb-defi",
       "label": "BNB Chain DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0159,
         "topQuartileReachRate": 0.0627,
@@ -891,7 +891,7 @@
           "chain": "bnb",
           "category": "dex",
           "defillamaId": "parent#pancakeswap",
-          "followers": 2099898,
+          "followers": 2099479,
           "medianViews": 31056,
           "postsPerWeek": 24.43,
           "repliesPerDay": null
@@ -902,7 +902,7 @@
           "chain": "bnb",
           "category": "lending-credit",
           "defillamaId": "parent#venus-finance",
-          "followers": 219893,
+          "followers": 219798,
           "medianViews": 3503.5,
           "postsPerWeek": 10.26,
           "repliesPerDay": 1.67
@@ -913,7 +913,7 @@
           "chain": "bnb",
           "category": "perps",
           "defillamaId": "parent#astherus",
-          "followers": 314464,
+          "followers": 314424,
           "medianViews": 34404,
           "postsPerWeek": 6.3,
           "repliesPerDay": 1
@@ -923,7 +923,7 @@
     {
       "id": "sui-defi",
       "label": "Sui DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0375,
         "topQuartileReachRate": 0.0428,
@@ -938,7 +938,7 @@
           "chain": "sui",
           "category": "dex",
           "defillamaId": "parent#cetus",
-          "followers": 442370,
+          "followers": 442328,
           "medianViews": 10397,
           "postsPerWeek": 2.1,
           "repliesPerDay": 0.17
@@ -949,7 +949,7 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#navi-protocol",
-          "followers": 123481,
+          "followers": 123393,
           "medianViews": 2786,
           "postsPerWeek": 5.83,
           "repliesPerDay": 0.67
@@ -960,7 +960,7 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#scallop",
-          "followers": 124300,
+          "followers": 124256,
           "medianViews": 4405,
           "postsPerWeek": 4.9,
           "repliesPerDay": 2
@@ -971,7 +971,7 @@
           "chain": "sui",
           "category": "lending-credit",
           "defillamaId": "parent#suilend-protocol",
-          "followers": 117111,
+          "followers": 117006,
           "medianViews": 5143.5,
           "postsPerWeek": 0.93,
           "repliesPerDay": 0.1
@@ -982,7 +982,7 @@
           "chain": "sui",
           "category": "perps",
           "defillamaId": "parent#bluefin",
-          "followers": 152076,
+          "followers": 151993,
           "medianViews": 17750,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.17
@@ -993,7 +993,7 @@
           "chain": "sui",
           "category": "lst-restaking",
           "defillamaId": "parent#aftermath-finance",
-          "followers": 47155,
+          "followers": 47113,
           "medianViews": 1868,
           "postsPerWeek": 4.2,
           "repliesPerDay": 0.47
@@ -1003,7 +1003,7 @@
     {
       "id": "multichain-defi",
       "label": "Multichain DeFi",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0679,
         "topQuartileReachRate": 0.3404,
@@ -1018,7 +1018,7 @@
           "chain": "multichain",
           "category": "dex",
           "defillamaId": "parent#1inch",
-          "followers": 1302862,
+          "followers": 1302521,
           "medianViews": 8575,
           "postsPerWeek": 10.5,
           "repliesPerDay": 2.53
@@ -1029,7 +1029,7 @@
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#hyperliquid",
-          "followers": 447052,
+          "followers": 447617,
           "medianViews": 677575,
           "postsPerWeek": 0.23,
           "repliesPerDay": 0
@@ -1040,7 +1040,7 @@
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#dydx",
-          "followers": 6412,
+          "followers": 6432,
           "medianViews": 2182.5,
           "postsPerWeek": 0.47,
           "repliesPerDay": 0.17
@@ -1051,7 +1051,7 @@
           "chain": "multichain",
           "category": "perps",
           "defillamaId": "parent#synthetix",
-          "followers": 255316,
+          "followers": 255241,
           "medianViews": 7911,
           "postsPerWeek": 0.23,
           "repliesPerDay": 0
@@ -1062,7 +1062,7 @@
           "chain": "multichain",
           "category": "dex",
           "defillamaId": "parent#aero-protocol",
-          "followers": 136758,
+          "followers": 136818,
           "medianViews": 9287,
           "postsPerWeek": 21.01,
           "repliesPerDay": null
@@ -1072,7 +1072,7 @@
     {
       "id": "l1-l2",
       "label": "L1s & L2s",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0253,
         "topQuartileReachRate": 0.0336,
@@ -1088,7 +1088,7 @@
           "category": "infra",
           "defillamaId": null,
           "featured": true,
-          "followers": 4212590,
+          "followers": 4213487,
           "medianViews": 87367,
           "postsPerWeek": 42.29,
           "repliesPerDay": null
@@ -1099,7 +1099,7 @@
           "chain": "ethereum",
           "category": "infra",
           "defillamaId": null,
-          "followers": 4533203,
+          "followers": 4533393,
           "medianViews": 135813,
           "postsPerWeek": 0.47,
           "repliesPerDay": 0.4
@@ -1110,7 +1110,7 @@
           "chain": "base",
           "category": "infra",
           "defillamaId": null,
-          "followers": 1525495,
+          "followers": 1524805,
           "medianViews": 53135,
           "postsPerWeek": 21.27,
           "repliesPerDay": null
@@ -1121,7 +1121,7 @@
           "chain": "arbitrum",
           "category": "infra",
           "defillamaId": null,
-          "followers": 1132078,
+          "followers": 1132015,
           "medianViews": 20531,
           "postsPerWeek": 32.53,
           "repliesPerDay": null
@@ -1132,7 +1132,7 @@
           "chain": "bnb",
           "category": "infra",
           "defillamaId": null,
-          "followers": 3868897,
+          "followers": 3868681,
           "medianViews": 31153,
           "postsPerWeek": 14.23,
           "repliesPerDay": 2.13
@@ -1143,7 +1143,7 @@
           "chain": "sui",
           "category": "infra",
           "defillamaId": null,
-          "followers": 1068285,
+          "followers": 1068151,
           "medianViews": 37766,
           "postsPerWeek": 11.66,
           "repliesPerDay": 2.47
@@ -1153,7 +1153,7 @@
     {
       "id": "infra",
       "label": "Infrastructure",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0444,
         "topQuartileReachRate": 0.1104,
@@ -1168,7 +1168,7 @@
           "chain": "solana",
           "category": "infra",
           "defillamaId": null,
-          "followers": 79493,
+          "followers": 79597,
           "medianViews": 23432,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.4
@@ -1179,7 +1179,7 @@
           "chain": "solana",
           "category": "infra",
           "defillamaId": null,
-          "followers": 31158,
+          "followers": 31135,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0
@@ -1190,7 +1190,7 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": 1386165,
+          "followers": 1386208,
           "medianViews": 45665,
           "postsPerWeek": 10.73,
           "repliesPerDay": 2.63
@@ -1201,7 +1201,7 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": 281386,
+          "followers": 281264,
           "medianViews": 12493,
           "postsPerWeek": 9.56,
           "repliesPerDay": 3.7
@@ -1212,7 +1212,7 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": 706193,
+          "followers": 706028,
           "medianViews": 23494,
           "postsPerWeek": 10.26,
           "repliesPerDay": 0.87
@@ -1223,7 +1223,7 @@
           "chain": "multichain",
           "category": "infra",
           "defillamaId": null,
-          "followers": 363366,
+          "followers": 363177,
           "medianViews": 40101.5,
           "postsPerWeek": 0.47,
           "repliesPerDay": 0.1
@@ -1233,7 +1233,7 @@
     {
       "id": "wallets",
       "label": "Wallets",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0297,
         "topQuartileReachRate": 0.0333,
@@ -1248,7 +1248,7 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 951660,
+          "followers": 951649,
           "medianViews": 27613.5,
           "postsPerWeek": 20.28,
           "repliesPerDay": null
@@ -1259,7 +1259,7 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 262332,
+          "followers": 262314,
           "medianViews": 8993,
           "postsPerWeek": 18.57,
           "repliesPerDay": null
@@ -1270,7 +1270,7 @@
           "chain": "solana",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 325730,
+          "followers": 325721,
           "medianViews": 15239.5,
           "postsPerWeek": 11.66,
           "repliesPerDay": 1.33
@@ -1281,7 +1281,7 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 1415128,
+          "followers": 1414979,
           "medianViews": 25822,
           "postsPerWeek": 3.03,
           "repliesPerDay": 1.23
@@ -1292,7 +1292,7 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 111687,
+          "followers": 111596,
           "medianViews": 3396.5,
           "postsPerWeek": 1.4,
           "repliesPerDay": 0.03
@@ -1303,7 +1303,7 @@
           "chain": "ethereum",
           "category": "wallet",
           "defillamaId": null,
-          "followers": 314498,
+          "followers": 314628,
           "medianViews": 6861,
           "postsPerWeek": 11.39,
           "repliesPerDay": null
@@ -1313,7 +1313,7 @@
     {
       "id": "nft-gaming",
       "label": "NFT & gaming",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
       "baselines": {
         "medianReachRate": 0.0237,
         "topQuartileReachRate": 0.0237,
@@ -1328,7 +1328,7 @@
           "chain": "solana",
           "category": "nft-gaming",
           "defillamaId": null,
-          "followers": 768403,
+          "followers": 768166,
           "medianViews": 18206,
           "postsPerWeek": 0.7,
           "repliesPerDay": 0.03
@@ -1339,7 +1339,7 @@
           "chain": "solana",
           "category": "nft-gaming",
           "defillamaId": null,
-          "followers": 144816,
+          "followers": 144683,
           "medianViews": null,
           "postsPerWeek": 0,
           "repliesPerDay": 0

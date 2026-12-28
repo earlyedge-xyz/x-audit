@@ -1,197 +1,221 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-28",
   "patterns": [
-    {
-      "vertical": "rwa",
-      "format": "text",
-      "patternName": "Three-beat product mechanic",
-      "whyItWorks": "Open with three one-word verbs that spell out the mechanic, then name the product, the chain and who is eligible. The rhythm makes a routine feature launch read like news.",
-      "exampleHandle": "Ondo",
-      "exampleUrl": "https://x.com/Ondo/status/2135022434273378789"
-    },
     {
       "vertical": "rwa",
       "format": "thread",
       "patternName": "Big-name adopter thread opener",
-      "whyItWorks": "Start a thread with a well-known institution and its size, then the product it launched, followed by the key terms (yield, minimum, record-keeping) in one line each. Borrowed credibility plus concrete terms.",
+      "whyItWorks": "Open a numbered thread with a named TradFi asset manager and its AUM launching an onchain fund, then list concrete user terms like daily yield and minimum investment.",
       "exampleHandle": "SuperstateInc",
       "exampleUrl": "https://x.com/SuperstateInc/status/2135390430506405973"
     },
     {
       "vertical": "rwa",
       "format": "media",
-      "patternName": "Asset gets new utility on a new chain",
-      "whyItWorks": "Lead with a specific asset and its manager, say it gains new utility on a named chain, then explain the one new thing holders can do. Turns an integration into a holder benefit.",
+      "patternName": "Index-to-single-stock pairing breakdown",
+      "whyItWorks": "Name the DEX venue, list the concrete asset pairs spanning recognizable equity sectors, and state the direct swap utility on the target chain.",
       "exampleHandle": "centrifuge",
-      "exampleUrl": "https://x.com/centrifuge/status/2133640320248402203"
+      "exampleUrl": "https://x.com/centrifuge/status/2135783655868101011"
+    },
+    {
+      "vertical": "rwa",
+      "format": "media",
+      "patternName": "Institutional partnership with AUM anchor",
+      "whyItWorks": "Announce a joint initiative with a major regional asset manager, immediately anchor their scale in AUM and fund count, then frame the next market frontier.",
+      "exampleHandle": "Ondo",
+      "exampleUrl": "https://x.com/Ondo/status/2135745219073057124"
     },
     {
       "vertical": "stablecoins",
-      "format": "text",
-      "patternName": "Contrast headline",
-      "whyItWorks": "A one-line claim that sets the product against banks on a concrete capability, followed by a read-more link. The us-vs-incumbent framing invites agreement and replies.",
-      "exampleHandle": "tether",
-      "exampleUrl": "https://x.com/tether/status/2135077016244208077"
+      "format": "thread",
+      "patternName": "Multi-pool launch with dual-audience value",
+      "whyItWorks": "Lead a numbered thread with a new asset class trading against your stablecoin, list the concrete tickers and venues, then spell out separate benefits for traders and LPs.",
+      "exampleHandle": "fraxfinance",
+      "exampleUrl": "https://x.com/fraxfinance/status/2135921810202104243"
     },
     {
       "vertical": "stablecoins",
-      "format": "text",
-      "patternName": "Partnership commitment with a dollar figure",
-      "whyItWorks": "Open with both brand names joined by a handshake emoji, state the commitment size, then say what the partner becomes on your network. A large number plus a named partner signals weight.",
-      "exampleHandle": "circle",
-      "exampleUrl": "https://x.com/circle/status/2135362216925044955"
+      "format": "media",
+      "patternName": "Scannable annual report bullet recap",
+      "whyItWorks": "Headline a year-in-review report, then group key metrics into four labeled bullets covering expansion, peak TVL, holder growth, and zero-incident security.",
+      "exampleHandle": "lista_dao",
+      "exampleUrl": "https://x.com/lista_dao/status/2136034873710203184"
     },
     {
       "vertical": "stablecoins",
-      "format": "text",
-      "patternName": "Introducing X: what it records and who it is for",
-      "whyItWorks": "Name the new product in the first line, define it in one sentence, then say who can use it and what it saves them (no need to move funds). Clear definition beats hype for infrastructure launches.",
-      "exampleHandle": "circle",
-      "exampleUrl": "https://x.com/circle/status/2133636171234521216"
-    },
-    {
-      "vertical": "ethereum-defi",
-      "format": "quote",
-      "patternName": "Thesis, traction number, launch",
-      "whyItWorks": "State the strategic direction, back it with a large usage figure from recent months, then announce the launch and a notable partner. The number earns the announcement.",
-      "exampleHandle": "eigencloud",
-      "exampleUrl": "https://x.com/eigencloud/status/2133611798540726516"
-    },
-    {
-      "vertical": "ethereum-defi",
-      "format": "text",
-      "patternName": "Share-of-supply milestone",
-      "whyItWorks": "Lead with the share of an asset's supply now on the platform, then the market size it reached in a week and a ranking claim with its source. A concentration stat is easy to grasp and quote.",
-      "exampleHandle": "pendle_fi",
-      "exampleUrl": "https://x.com/pendle_fi/status/2135235074174202252"
-    },
-    {
-      "vertical": "ethereum-defi",
-      "format": "text",
-      "patternName": "New collateral list",
-      "whyItWorks": "Say how many new assets are live, on which market and chain, then list their tickers and what they can be used for. A concrete list gives readers something to scan and share.",
-      "exampleHandle": "aave",
-      "exampleUrl": "https://x.com/aave/status/2133240377700401651"
-    },
-    {
-      "vertical": "solana-defi",
-      "format": "quote",
-      "patternName": "Cumulative volume milestone",
-      "whyItWorks": "Open with a round cumulative volume figure for a category, then the number of supported assets with recognizable names, then a positioning line. Milestone plus recognizable names.",
-      "exampleHandle": "Raydium",
-      "exampleUrl": "https://x.com/Raydium/status/2133224934306705720"
-    },
-    {
-      "vertical": "solana-defi",
-      "format": "text",
-      "patternName": "Holiday gift with a date",
-      "whyItWorks": "Thank users for the year, promise a holiday gift, and name the day it opens. A dated reveal gives people a reason to come back.",
-      "exampleHandle": "PhoenixTrade",
-      "exampleUrl": "https://x.com/PhoenixTrade/status/2133284074777125096"
+      "format": "media",
+      "patternName": "Round-number milestone with dry humor",
+      "whyItWorks": "Pair a spelled-out supply milestone and category-leader claim with a self-aware one-liner nodding to current crypto discourse.",
+      "exampleHandle": "ethena",
+      "exampleUrl": "https://x.com/ethena/status/2135662321100022077"
     },
     {
       "vertical": "solana-defi",
       "format": "media",
-      "patternName": "New maturities with an end date",
-      "whyItWorks": "Announce new maturities and the date they run through, then the two ways to use them (fixed rate or leveraged exposure) and the partner behind the asset. Specific dates make the offer concrete.",
-      "exampleHandle": "ExponentFinance",
-      "exampleUrl": "https://x.com/ExponentFinance/status/2133660263379554810"
+      "patternName": "Dollar-denominated tiered bonus breakdown",
+      "whyItWorks": "Lead with the total dollar reward pool, then break it into a numbered list of distinct eligibility tiers so different user segments immediately see how they qualify.",
+      "exampleHandle": "MeteoraAG",
+      "exampleUrl": "https://x.com/MeteoraAG/status/2136085382630621341"
     },
     {
-      "vertical": "multichain-defi",
+      "vertical": "solana-defi",
+      "format": "media",
+      "patternName": "Urgent daily-pot boost announcement",
+      "whyItWorks": "Open with an all-caps trigger word and a recurring daily dollar pool, emphasize the limited time window, and end with a three-word action prompt.",
+      "exampleHandle": "Pumpfun",
+      "exampleUrl": "https://x.com/Pumpfun/status/2136913075420934637"
+    },
+    {
+      "vertical": "solana-defi",
+      "format": "media",
+      "patternName": "Post-holiday urgency competition reminder",
+      "whyItWorks": "Contrast a finished seasonal moment with an active prize pool, highlight the top-place payout and single leaderboard, and link directly to standings.",
+      "exampleHandle": "guardis_io",
+      "exampleUrl": "https://x.com/guardis_io/status/2137186739600883989"
+    },
+    {
+      "vertical": "ethereum-defi",
+      "format": "media",
+      "patternName": "Mainstream banking capability in two sentences",
+      "whyItWorks": "Announce a new fiat or banking feature with its geographic scope in sentence one, then explain the everyday user action in plain non-crypto language in sentence two.",
+      "exampleHandle": "aave",
+      "exampleUrl": "https://x.com/aave/status/2135773185249575414"
+    },
+    {
+      "vertical": "ethereum-defi",
+      "format": "media",
+      "patternName": "Growth multiplier plus cumulative milestone",
+      "whyItWorks": "Pair a one-year growth multiple on a partner chain with the headline all-time volume figure in two crisp lines.",
+      "exampleHandle": "Uniswap",
+      "exampleUrl": "https://x.com/Uniswap/status/2136172012301131967"
+    },
+    {
+      "vertical": "arbitrum-defi",
       "format": "text",
-      "patternName": "Share of top-N ranking",
-      "whyItWorks": "State how many of the top 10 pools in a category are now on the platform, then a short wry tag line. A ranking stat plus understatement reads as confidence.",
-      "exampleHandle": "aeroxyz",
-      "exampleUrl": "https://x.com/aeroxyz/status/2133657239919702133"
-    },
-    {
-      "vertical": "multichain-defi",
-      "format": "quote",
-      "patternName": "Major asset launch with rewards live",
-      "whyItWorks": "Announce a well-known asset family going live with rewards, say rates are live, and close with a short call to provide liquidity. Named institutions plus a live yield hook.",
-      "exampleHandle": "aeroxyz",
-      "exampleUrl": "https://x.com/aeroxyz/status/2133321341055160695"
+      "patternName": "First enterprise customer with volume proof",
+      "whyItWorks": "Announce the inaugural B2B customer for a new product line, then validate them with regulatory jurisdictions and daily trading volume before describing the integration.",
+      "exampleHandle": "Ostium",
+      "exampleUrl": "https://x.com/Ostium/status/2135791464290369722"
     },
     {
       "vertical": "bnb-defi",
-      "format": "quote",
-      "patternName": "Numbered holiday gift drop",
-      "whyItWorks": "Frame a product push as a numbered gift in a holiday series, add a playful mascot line, then list the qualifying action and prize pool as bullets. Serialized giveaways reward repeat attention.",
-      "exampleHandle": "PancakeFi",
-      "exampleUrl": "https://x.com/PancakeFi/status/2133458125047169227"
+      "format": "media",
+      "patternName": "Bracketed tokenomics upgrade summary",
+      "whyItWorks": "Use a bracketed priority tag in the headline, summarize the deflationary thesis in three punchy fragments, then list the concrete mechanism changes.",
+      "exampleHandle": "Aster_DEX",
+      "exampleUrl": "https://x.com/Aster_DEX/status/2135707520106946795"
     },
     {
       "vertical": "bnb-defi",
       "format": "text",
-      "patternName": "One-line market thesis",
-      "whyItWorks": "A single declarative sentence about where a market is heading, with no link or call to action. Short conviction statements are easy to quote and reply to.",
+      "patternName": "Three-word conviction statement",
+      "whyItWorks": "Post a blunt, three-word thesis on a major sector narrative with zero links or clutter; simplicity invites quote-posts and replies.",
       "exampleHandle": "PancakeFi",
-      "exampleUrl": "https://x.com/PancakeFi/status/2134212151955046880"
+      "exampleUrl": "https://x.com/PancakeFi/status/2137111251977396265"
+    },
+    {
+      "vertical": "bnb-defi",
+      "format": "text",
+      "patternName": "TradFi friction vs 24/7 onchain contrast",
+      "whyItWorks": "Open with a conversational callout contrasting traditional market hours against your always-on product.",
+      "exampleHandle": "PancakeFi",
+      "exampleUrl": "https://x.com/PancakeFi/status/2136779056754651493"
     },
     {
       "vertical": "sui-defi",
       "format": "media",
-      "patternName": "Beta launch announcement",
-      "whyItWorks": "Open with Introducing plus the product and Beta, say public testing is open, then the key parameters (assets, max leverage) and a start-trading link. Beta framing lowers the barrier to try.",
-      "exampleHandle": "Scallop_io",
-      "exampleUrl": "https://x.com/Scallop_io/status/2133788586147565698"
+      "patternName": "Chain-level tech upgrade brought to users",
+      "whyItWorks": "Tie a live protocol launch directly to a major chain-wide narrative like post-quantum security, translating the technical upgrade into everyday user capability.",
+      "exampleHandle": "CetusProtocol",
+      "exampleUrl": "https://x.com/CetusProtocol/status/2135561712896200823"
+    },
+    {
+      "vertical": "sui-defi",
+      "format": "media",
+      "patternName": "Zero-migration feature launch thread opener",
+      "whyItWorks": "Announce a cutting-edge security upgrade, immediately reassure users they keep their existing address, and tee up an explainer thread.",
+      "exampleHandle": "navi_protocol",
+      "exampleUrl": "https://x.com/navi_protocol/status/2136184799899611631"
+    },
+    {
+      "vertical": "sui-defi",
+      "format": "media",
+      "patternName": "Old pain vs new chain behavior contrast",
+      "whyItWorks": "Start by explaining the tedious multi-step burden users normally face, then contrast it with how the chain eliminates that friction without moving positions.",
+      "exampleHandle": "suilendprotocol",
+      "exampleUrl": "https://x.com/suilendprotocol/status/2135797634224775496"
+    },
+    {
+      "vertical": "multichain-defi",
+      "format": "media",
+      "patternName": "Chain-specific year-end scorecard",
+      "whyItWorks": "Frame a chain-specific recap with a themed title, pair cumulative volume with revenue distributed to stakers, and close with a rank milestone and timeframe.",
+      "exampleHandle": "aeroxyz",
+      "exampleUrl": "https://x.com/aeroxyz/status/2135827814964408558"
+    },
+    {
+      "vertical": "multichain-defi",
+      "format": "media",
+      "patternName": "Headline buyback number plus rules-based thesis",
+      "whyItWorks": "Lead with the exact token buyback quantity in the first line, confirm the tokens were staked, and explain the disciplined rules-based mechanism behind it.",
+      "exampleHandle": "aeroxyz",
+      "exampleUrl": "https://x.com/aeroxyz/status/2135858256203645349"
+    },
+    {
+      "vertical": "multichain-defi",
+      "format": "text",
+      "patternName": "Personalized year-end user recap CTA",
+      "whyItWorks": "Invite holders to enter their ID for a personalized recap, bullet three shareable outputs like badges and personal APR, and link directly to the tool.",
+      "exampleHandle": "aeroxyz",
+      "exampleUrl": "https://x.com/aeroxyz/status/2135487969561817501"
     },
     {
       "vertical": "l1-l2",
       "format": "text",
-      "patternName": "Interview explainer question",
-      "whyItWorks": "Ask a plain question about what happens to user funds in a common flow, then say who you sat down with to answer it. A question headline plus a named expert sets up a video explainer.",
-      "exampleHandle": "base",
-      "exampleUrl": "https://x.com/base/status/2135063124889710843"
-    },
-    {
-      "vertical": "l1-l2",
-      "format": "text",
-      "patternName": "Category expansion: X was just the start",
-      "whyItWorks": "Say the previous launch was only the start, give the count of new assets live, then how each is backed and what holders can do. Builds a series out of repeated listings.",
-      "exampleHandle": "base",
-      "exampleUrl": "https://x.com/base/status/2133199302704955686"
-    },
-    {
-      "vertical": "l1-l2",
-      "format": "quote",
-      "patternName": "Short ecosystem slogan",
-      "whyItWorks": "Quote an ecosystem post with a short, confident one-line slogan about the chain. Very short lines travel well as quotes.",
+      "patternName": "Forward-looking builder roll call",
+      "whyItWorks": "Ask a single, open-ended question inviting builders to pitch what they are shipping in the coming year to spark high-volume replies and ecosystem discovery.",
       "exampleHandle": "solana",
-      "exampleUrl": "https://x.com/solana/status/2133922382540832939"
+      "exampleUrl": "https://x.com/solana/status/2137076016023506954"
     },
     {
-      "vertical": "infra",
+      "vertical": "l1-l2",
+      "format": "text",
+      "patternName": "Seasonal ecosystem campaign roundup thread",
+      "whyItWorks": "Pair a timely holiday hook with a curated thread rounding up active ecosystem campaigns so users have a single discovery hub.",
+      "exampleHandle": "BNBCHAIN",
+      "exampleUrl": "https://x.com/BNBCHAIN/status/2136496935779635619"
+    },
+    {
+      "vertical": "l1-l2",
+      "format": "media",
+      "patternName": "Third-party institutional endorsement clip",
+      "whyItWorks": "Distill an external fund founder's boldest thesis quote into one headline line, tag the speaker and firm, and attach the video clip.",
+      "exampleHandle": "solana",
+      "exampleUrl": "https://x.com/solana/status/2136801701701296372"
+    },
+    {
+      "vertical": "wallets",
       "format": "quote",
-      "patternName": "Regulatory change, why it matters",
-      "whyItWorks": "Lead with a regulator's rule change and a plain explanation of what the old rule did, then frame it as the biggest shift in that market. Explaining outside news positions the account as the expert.",
-      "exampleHandle": "PythNetwork",
-      "exampleUrl": "https://x.com/PythNetwork/status/2134292685037220012"
-    },
-    {
-      "vertical": "wallets",
-      "format": "media",
-      "patternName": "Problem, then product as the fix",
-      "whyItWorks": "Open by naming the pain users put up with, then state the new capability, its reach in countries, and a comparison with how long incumbents took. Problem-first framing makes the feature land.",
-      "exampleHandle": "solflare",
-      "exampleUrl": "https://x.com/solflare/status/2133934173585100835"
-    },
-    {
-      "vertical": "wallets",
-      "format": "media",
-      "patternName": "Zero-fee transfer plus new use",
-      "whyItWorks": "Announce fee-free transfers of an asset class in and out, then a second use for assets users already hold (collateral). Removes a cost objection and adds a reason to move assets.",
-      "exampleHandle": "Backpack",
-      "exampleUrl": "https://x.com/Backpack/status/2133988785515835903"
+      "patternName": "Direct-deposit utility in one headline",
+      "whyItWorks": "Lead with a concrete real-world money action like getting paid in USD straight into the wallet, quote the partner announcement, and keep disclosures concise.",
+      "exampleHandle": "MetaMask",
+      "exampleUrl": "https://x.com/MetaMask/status/2136872354051453222"
     },
     {
       "vertical": "wallets",
       "format": "text",
-      "patternName": "Short playful line",
-      "whyItWorks": "A short, casual line that hints at a social feature, with a link at the end. Low-effort tone and curiosity drive views.",
+      "patternName": "Holiday market-close contrast",
+      "whyItWorks": "Point out in one short sentence that legacy markets are closed for the holiday, then immediately contrast with 24/7 onchain trading of the same assets.",
       "exampleHandle": "MetaMask",
-      "exampleUrl": "https://x.com/MetaMask/status/2133669424594817325"
+      "exampleUrl": "https://x.com/MetaMask/status/2136604700099133597"
+    },
+    {
+      "vertical": "wallets",
+      "format": "media",
+      "patternName": "Geo-specific waitlist with signup bonus",
+      "whyItWorks": "Open with waitlist availability for a high-demand region, pair early access with a capped dollar bonus, and close with a direct in-app action prompt.",
+      "exampleHandle": "phantom",
+      "exampleUrl": "https://x.com/phantom/status/2136965228701340001"
     }
   ]
 }

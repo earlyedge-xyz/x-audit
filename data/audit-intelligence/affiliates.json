@@ -50,12 +50,22 @@
     ]
   },
   "sanctumso": {
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-28",
     "affiliates": [
       {
         "handle": "sanctumIR",
         "role": "sub-brand",
         "note": "Sanctum's investor relations account"
+      },
+      {
+        "handle": "sanctumapp",
+        "role": "sub-brand",
+        "note": "Sanctum's savings app"
+      },
+      {
+        "handle": "SanctumStaking",
+        "role": "sub-brand",
+        "note": "Sanctum's institutional staking arm"
       }
     ]
   },
@@ -111,6 +121,86 @@
         "handle": "LayerZero_Fndn",
         "role": "ecosystem",
         "note": "LayerZero Foundation"
+      }
+    ]
+  },
+  "eigencloud": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "yukonresearch",
+        "role": "sub-brand",
+        "note": "EigenCloud's frontier research lab"
+      },
+      {
+        "handle": "darkbloomai",
+        "role": "sub-brand",
+        "note": "EigenCloud's open inference network"
+      }
+    ]
+  },
+  "ethereum": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "ethereumfndn",
+        "role": "ecosystem",
+        "note": "Ethereum Foundation"
+      }
+    ]
+  },
+  "suinetwork": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "SuiFoundation",
+        "role": "ecosystem",
+        "note": "Sui Foundation"
+      }
+    ]
+  },
+  "fraxfinance": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "Frax",
+        "role": "sub-brand",
+        "note": "Frax's strategic and institutional account"
+      }
+    ]
+  },
+  "marginfi": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "project0",
+        "role": "ecosystem",
+        "note": "DeFi prime broker powering marginfi"
+      }
+    ]
+  },
+  "save_finance": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "suilendprotocol",
+        "role": "ecosystem",
+        "note": "Save's sister lending protocol on Sui"
+      }
+    ]
+  },
+  "centrifuge": {
+    "updatedAt": "2026-12-28",
+    "affiliates": [
+      {
+        "handle": "rwasummit",
+        "role": "ecosystem",
+        "note": "Real-world asset industry summit"
+      },
+      {
+        "handle": "TACoalition",
+        "role": "ecosystem",
+        "note": "Tokenized Asset Coalition"
       }
     ]
   }
